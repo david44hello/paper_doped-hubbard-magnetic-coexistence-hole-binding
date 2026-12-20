@@ -1,0 +1,21 @@
+# Two Holes Bind and Magnetic Phases Coexist in the Repulsive Hubbard Model
+
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (First version: December 20, 2026 UTC; Lean formalization forthcoming; polished version of paper forthcoming)  
+**Preprint:** [Zenodo (`v1`): 10.5281/zenodo.25442553](https://doi.org/10.5281/zenodo.25442553) · [Latest version (Zenodo): 10.5281/zenodo.25442552](https://doi.org/10.5281/zenodo.25442552)  
+**GitHub release tag:** `v1` · **Cryptographic timestamp proofs:** [timestamps/](https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/main/timestamps)
+
+[Read the v1 paper](paper/doped_hubbard_magnetic_coexistence_hole_binding_v1.pdf) · [v1 LaTeX source](paper/doped_hubbard_magnetic_coexistence_hole_binding_v1.tex)
+
+## Summary
+
+We prove local phase coexistence in ground states of the repulsive Hubbard model on the square and simple cubic lattices. In hopping units, take the thermodynamic limit and then let the repulsion $`U`$ tend to infinity with the hole density times $`(U/4)^{d/(d+2)}`$ tending to a small positive number $`c`$. Every translation-averaged local spin limit is a mixture of a saturated ferromagnet and a state minimizing the undoped Heisenberg antiferromagnet's energy density, with the ferromagnetic fraction bounded above and below by positive constants times $`c`$. We compare the doping energy with that of the projected $`t`$–$`J`$ model at $`J = 4/U`$, with error $`O(U^{-2/(d+1)})`$ per hole uniformly in volume and hole number after subtracting the atomic cost, and obtain matching bounds up to constants through the crossover in density. At one hole we determine the exact leading correction to the charge gap by a continuum ball variational principle; a weak pin on the optimal ball yields the first Dirichlet vacancy profile and asymptotically maximal total spin there. Without a pin, two holes bind in ground energy at all sufficiently large finite repulsions on sufficiently large even tori. The magnetic, droplet, and binding results also hold in the projected $`t`$–$`J`$ model.
+
+## Files
+
+- `paper/doped_hubbard_magnetic_coexistence_hole_binding_v1.pdf` — Version v1 preprint (22 pages, US Letter)
+- `paper/doped_hubbard_magnetic_coexistence_hole_binding_v1.tex` — Standalone LaTeX source for version v1
+
+## Rights
+
+All rights reserved.
