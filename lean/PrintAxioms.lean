@@ -1,0 +1,25 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import HubbardCoexistence
+
+#check @HubbardCoexistence.theorem_1_1_local_coexistence_iterated
+#print axioms HubbardCoexistence.theorem_1_1_local_coexistence_iterated
+#check @HubbardCoexistence.theorem_1_1_local_coexistence_joint
+#print axioms HubbardCoexistence.theorem_1_1_local_coexistence_joint
+#check @HubbardCoexistence.theorem_1_2_uniform_comparison
+#print axioms HubbardCoexistence.theorem_1_2_uniform_comparison
+#check @HubbardCoexistence.theorem_1_2_crossover_bounds
+#print axioms HubbardCoexistence.theorem_1_2_crossover_bounds
+#check @HubbardCoexistence.theorem_1_3_one_hole_asymptotic
+#print axioms HubbardCoexistence.theorem_1_3_one_hole_asymptotic
+#check @HubbardCoexistence.theorem_1_3_two_hole_binding
+#print axioms HubbardCoexistence.theorem_1_3_two_hole_binding
+#check @HubbardCoexistence.theorem_1_3_charge_gap_corollary
+#print axioms HubbardCoexistence.theorem_1_3_charge_gap_corollary
+#check @HubbardCoexistence.theorem_1_3_thermo_first_energy_limits
+#print axioms HubbardCoexistence.theorem_1_3_thermo_first_energy_limits
+#check @HubbardCoexistence.theorem_1_3_pinned_vacancy_density
+#print axioms HubbardCoexistence.theorem_1_3_pinned_vacancy_density
+#check @HubbardCoexistence.theorem_1_3_pinned_total_spin
+#print axioms HubbardCoexistence.theorem_1_3_pinned_total_spin
