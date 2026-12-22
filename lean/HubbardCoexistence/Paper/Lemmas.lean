@@ -22,8 +22,10 @@ import Mathlib.Tactic.GCongr
 # The numbered lemmas and propositions of the paper
 
 Real matrices on occupation configurations stand for the operators of `Defs.Fock` (`Phys.Bridge` proves the
-identification): `eHub G U n`, `eTag G U m`, `eTJ G J h` are the bottoms `E`, `T_m`, `F_h` on a finite graph
-`G`, `eFree G U` is the unrestricted bottom `G`, `kin` is the kinetic form `K`, `singletIn x y Q ψ` is the
+identification for the Hubbard operator on every finite graph, and for the projected operator on finite bipartite
+graphs with at most `|V|` holes; the tagged matrix is defined directly): `eHub G U n`, `eTag G U m`, `eTJ G J h`
+are the bottoms `E`, `T_m`, `F_h` on a finite graph
+`G`, `eFree G U` is the unrestricted bottom `G`, `kin` is the kinetic form `K` on the torus, `singletIn x y Q ψ` is the
 singlet expectation on the pair `x, y` in the event `Q`. States are families of vectors in a real inner
 product space, so mixed states are included.
 -/
@@ -51,7 +53,8 @@ theorem lemma_2_1_exclusion.{u} (d κ : ℕ) (hd : 2 ≤ d) : ∃ c : ℝ, 0 < c
     Exclusion.box_exclusion_const hd s c₀ ℓ m ψ hℓ hκ⟩
 
 open Classical in
-/-- **Lemma 3.1 (exchange near a vacancy)**, on the torus. The constant depends on `d` only. -/
+/-- **Lemma 3.1 (exchange near a vacancy)**, on the torus, for `b ≥ 1` and `L ≥ 20 (b + 2)`. The constant depends
+on `d` only. -/
 theorem lemma_3_1_plaquette.{u} (d : ℕ) (hd : 2 ≤ d) : ∃ C : ℝ, 0 < C ∧
     ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H] (L : ℕ) [NeZero L]
       (s : SignRule (Site d L)) (b : ℕ) (ψ : TJConf (Site d L) → H), 1 ≤ b → 20 * (b + 2) ≤ L →
@@ -64,7 +67,7 @@ theorem lemma_3_1_plaquette.{u} (d : ℕ) (hd : 2 ≤ d) : ∃ C : ℝ, 0 < C �
 
 /-- **Lemma 3.1**, on an open set: every finite set `S` of lattice sites, any number `h` of vacancies, and no
 condition on the size. Every missing neighbour of a vacancy costs one unit, so the kinetic form is the hopping
-form plus `2 d h`. -/
+form plus `2 d h` times the squared norm of `ψ`. -/
 theorem lemma_3_1_open_set.{u} (d : ℕ) (hd : 2 ≤ d) : ∃ C : ℝ, 0 < C ∧
     ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H] (S : Finset (Fin d → ℤ))
       (s : SignRule {x // x ∈ S}) (b h : ℕ) (ψ : TJConf {x // x ∈ S} → H), 1 ≤ b →
@@ -86,7 +89,8 @@ theorem prop_3_2_crossover (d : Dim) : ∃ R₀ C₁ c C : ℝ, 0 < R₀ ∧ 0 <
         C * h * max (polaronR d U ^ (-(2 : ℝ))) (holeDensity d L h ^ ((2 : ℝ) / d.toReal)) :=
   tj_crossover d
 
-/-- **Lemma 4.1**, equations (4.1) and (4.2), on every bipartite graph of bounded degree. -/
+/-- **Lemma 4.1**, equations (4.1) and (4.2), on every finite bipartite graph of bounded degree, for `U ≥ U₀` and
+`h ≤ |V|`. -/
 theorem lemma_4_1_density (Δ : ℕ) : ∃ U₀ C : ℝ, 0 < U₀ ∧ 0 < C ∧
     ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (U : ℝ) (h : ℕ),
       DegLe G Δ → Bipartite G → U₀ ≤ U → h ≤ Fintype.card V →
@@ -121,7 +125,7 @@ theorem prop_4_3_sparse (d : Dim) : ∃ U₀ C : ℝ, 0 < U₀ ∧ 0 < C ∧
           U * h / 2 + torusF d L U h - torusF d L U 0 + C * h * U ^ (-(2 : ℝ) / (d.toReal + 1)) :=
   sparse_bound d
 
-/-- **Proposition 5.1 (charge sectors)**, on every graph of bounded degree. -/
+/-- **Proposition 5.1 (charge sectors)**, on every finite graph of bounded degree, for `U ≥ U₀` and `h ≤ |V|`. -/
 theorem prop_5_1_charge_sector (Δ : ℕ) : ∃ U₀ C : ℝ, 0 < U₀ ∧ 0 < C ∧
     ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (U : ℝ) (h : ℕ),
       DegLe G Δ → U₀ ≤ U → h ≤ Fintype.card V →
@@ -131,7 +135,7 @@ theorem prop_5_1_charge_sector (Δ : ℕ) : ∃ U₀ C : ℝ, 0 < U₀ ∧ 0 < C
 /-- **Lemma 6.1 (measuring the local exchange)** on the torus, for any width `0 < w ≤ 1` of the measurement and
 finitely many outcomes `ω`. In this order: the vacancy number is kept; the readings `r ω i` are nonnegative; the
 total weight is one; the first and the second inequality of (6.1); the exchange in every cell is kept on average;
-the reading error is at most `C w`, on average over the outcomes; inequality (6.2); and the spin matrices of a
+the reading error is at most `C w`, on average over the outcomes; inequality (6.2); and the entries of the spin matrices of a
 window `W` that embeds into the torus change by at most `C |W| / (w l^d)`. -/
 theorem lemma_6_1_measurement (d : ℕ) (hd : 2 ≤ d) : ∃ C : ℝ, 0 < C ∧
     ∀ (L : ℕ) [NeZero L] (l h : ℕ) (w : ℝ) (s : SignRule (Site d L)) (φ : TJConf (Site d L) → ℂ),
@@ -174,8 +178,8 @@ theorem lemma_6_1_open_cube (d : ℕ) (hd : 2 ≤ d) : ∃ C : ℝ, 0 < C ∧
   exchange_measurement d hd
 
 /-- **Lemma 4.1**, ground states: every ground state of the Hubbard model with `h` holes is close to a projected
-ensemble with exactly `h` vacancies and almost minimal energy, for `U ≥ U₀`; the translation averages of the spin
-matrices of a window `W` that embeds into the torus differ by at most `C |W| / U`. -/
+ensemble with exactly `h` vacancies and almost minimal energy, for `U ≥ U₀`; the entries of the translation averages of the
+spin matrices of a window `W` that embeds into the torus differ by at most `C |W| / U`. -/
 theorem lemma_4_1_ground_states (d : Dim) : ∃ U₀ C : ℝ, 0 < U₀ ∧ 0 < C ∧
     ∀ (L : ℕ) [NeZero L] (U : ℝ) (h : ℕ) (ρ : Module.End ℂ (Fock (Site d.toNat L × Fin 2))),
       IsEvenTorusSize L → U₀ ≤ U → h ≤ torusSites d L → IsTorusGround d L .hubbard U h ρ →
@@ -193,16 +197,18 @@ volume the ball has the smallest first Dirichlet eigenvalue. -/
 theorem section_6_2_faber_krahn (d : ℕ) (hd : 1 ≤ d) : FaberKrahn d :=
   Phys.FaberKrahn.faber_krahn hd
 
-/-- **Proposition 6.2**, lower bound, for cubes with side between `M₀ R` and `M R`, any fixed `0 < M₀`. -/
+/-- **Proposition 6.2**, lower bound, for large `R` and cubes with side between `M₀ R` and `M R`, any fixed `0 < M₀`. -/
 theorem prop_6_2_lower (d : ℕ) (hd : 2 ≤ d) (M₀ : ℝ) (hM₀ : 0 < M₀) (M : ℕ) (η : ℝ)
     (hη : 0 < η) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ (R : ℝ) (m : ℕ), R₀ ≤ R → M₀ * R ≤ m → (m : ℝ) ≤ M * R →
       oneHoleConst d - η ≤ R ^ 2 * openExcess (latBox (0 : Fin d → ℤ) fun _ => m) (R ^ (d + 2))⁻¹ :=
   one_hole_box_small d hd (section_6_2_faber_krahn d (by omega)) M₀ hM₀ M η hη
 
-/-- **Proposition 6.2**, stability: a one-vacancy ensemble on a cube centred at zero with almost minimal energy and its
-vacancy in the optimal ball has the vacancy density of the ground mode, and its kinetic and exchange costs have the limits `λ_1(B_r) = ∫ |∇φ|²` and `a |B_r|`. The sum over lattice points stands for the `L¹` distance of the
-rescaled densities. No clearance between the ball and the boundary of the cube is needed. -/
+/-- **Proposition 6.2**, stability, for large `R` and cubes centred at zero with `k ≤ M R`. Let a normalized one-vacancy
+ensemble have its vacancy in the optimal ball up to probability `δ`, and let its scaled excess energy be at most `C_1 + δ`.
+Then its vacancy density is close to the density of the ground mode, and its scaled kinetic and exchange costs are close to
+`λ_1(B_r)` and `a |B_r|`. The sum over lattice points is a discrete form of the `L¹` distance of the rescaled densities. No
+clearance between the ball and the boundary of the cube is needed. -/
 theorem prop_6_2_stability (d : ℕ) (hd : 2 ≤ d) (r : ℝ) (hr : 0 < r)
     (hopt : dropletEnergy d r = oneHoleConst d) (φ : Space d → ℝ) (hφ : IsGroundMode r φ) (M : ℕ)
     (η : ℝ) (hη : 0 < η) :

@@ -20,7 +20,7 @@ project:
     positive multiples of R^(-2). (4) With a weak pin on the optimal ball, the rescaled
     vacancy density and net deficit of the one-hole ground states converge in L^1_loc to the
     square of the first Dirichlet eigenfunction of the ball as R and L/R tend to infinity, and the total spin of the ball is asymptotically maximal. Supporting theorems
-    show that the exchange density exists and is positive, that the optimal ball is unique,
+    show that the exchange density exists and is positive, that the optimal radius is unique,
     and that the states in (1) and (4) exist. No theorem assumes an outside result.
   authors: [Dave Goel]
   license: Apache-2.0

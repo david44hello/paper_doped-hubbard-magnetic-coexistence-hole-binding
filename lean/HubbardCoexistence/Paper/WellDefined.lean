@@ -60,7 +60,8 @@ theorem groundEnergy_isLeast {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Mod
   have heq : groundEnergy A K = (⟪ψ, A ψ⟫_ℂ).re := hleast.csInf_eq
   rwa [heq]
 
-/-- The electron sectors of the main theorems are nonzero, with and without double occupation. -/
+/-- For `n ≤ |V|` the projected sector with `n` electrons and the full sector with `|V| + n` electrons are nonzero. The
+main theorems use these sectors. -/
 theorem sectors_nonzero {V : Type*} [Fintype V] [DecidableEq V] {n : ℕ} (hn : n ≤ Fintype.card V) :
     (∃ χ ∈ projectedSpace V ⊓ electronSector (V × Fin 2) n, χ ≠ 0) ∧
       ∃ χ ∈ electronSector (V × Fin 2) (Fintype.card V + n), χ ≠ 0 := by
@@ -129,7 +130,7 @@ theorem faberKrahn_sets_nonempty {d : ℕ} (hd : 1 ≤ d) {Ω : Set (Space d)} {
     (hv : volume (Metric.ball (0 : Space d) r) = volume Ω) : Ω.Nonempty :=
   nonempty_of_measure_ne_zero (hv ▸ (Metric.measure_ball_pos volume (0 : Space d) hr).ne')
 
-/-- The one-hole constant `C_1` is a minimum over all radii. -/
+/-- The one-hole constant `C_1` is a minimum over all positive radii. -/
 theorem oneHoleConst_isLeast (d : Dim) :
     IsLeast (dropletEnergy d.toNat '' Set.Ioi 0) (oneHoleConst d.toNat) := by
   have hd : 1 ≤ d.toNat := by cases d <;> simp [Dim.toNat]

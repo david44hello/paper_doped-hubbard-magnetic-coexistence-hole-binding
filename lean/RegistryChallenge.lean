@@ -542,8 +542,9 @@ theorem theorem_1_1_local_coexistence_iterated (d : Dim) : ∃ c₀ cl Ch : ℝ,
   sorry
 
 /-- **Theorem 1.1 (local coexistence)**, joint limits `R → ∞`, `L / R → ∞`, `δ R^d → c`, for `0 < c < c₀`. Every
-local spin limit along such a sequence of ground states, pure or mixed, of either Hamiltonian is a coexistence
-mixture with weight `p`, where `cl c ≤ p ≤ Ch c < 1`. The constants depend on the dimension only. -/
+limit of translation-averaged local spin states along such a sequence of ground states, pure or mixed, of either
+Hamiltonian is a coexistence mixture with weight `p`, where `cl c ≤ p ≤ Ch c < 1`. The constants depend on the
+dimension only. -/
 theorem theorem_1_1_local_coexistence_joint (d : Dim) : ∃ c₀ cl Ch : ℝ, 0 < c₀ ∧ 0 < cl ∧ 0 < Ch ∧
     ∀ (m : Model) (c : ℝ) (S : GroundSequence d m) (ω : LocalFamily d.toNat), 0 < c → c < c₀ →
       Tendsto (fun n => polaronR d (S.U n)) atTop atTop →
@@ -600,8 +601,9 @@ theorem theorem_1_3_charge_gap (d : Dim) (ε : ℝ) (hε : 0 < ε) :
           (U - 4 * d.toReal)) - 2 * oneHoleConst d.toNat| < ε := by
   sorry
 
-/-- Theorem 1.3 with the thermodynamic limit taken first: at every fixed large `U` and for all sufficiently
-large even tori, `R² X_1` and `R² Y_1` are within `ε` of `C_1`, and `R²` times the difference of the charge gap and
+/-- Theorem 1.3 with the thermodynamic limit taken first: for every `ε > 0`, at every fixed `U` that is large
+enough for this `ε`, and for all sufficiently large even tori, `R² X_1` and `R² Y_1` are within `ε` of `C_1`,
+and `R²` times the difference of the charge gap and
 `U - 4d` is within `ε` of `2 C_1`. -/
 theorem theorem_1_3_thermodynamic_first (d : Dim) (ε : ℝ) (hε : 0 < ε) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ U : ℝ, 0 < U → R₀ ≤ polaronR d U →
@@ -613,7 +615,8 @@ theorem theorem_1_3_thermodynamic_first (d : Dim) (ε : ℝ) (hε : 0 < ε) :
   sorry
 
 /-- Two-hole binding at fixed coupling, the remark after Theorem 1.3: for every
-`U ≥ U₀` the bounds hold on all sufficiently large even tori. The constants do not depend on `U`. -/
+`U ≥ U₀` the bounds hold on all sufficiently large even tori. The constants `c` and `C` do not
+depend on `U`. The size from which the bounds hold may. -/
 theorem theorem_1_3_binding_fixed_coupling (d : Dim) :
     ∃ c C U₀ : ℝ, 0 < c ∧ 0 < C ∧ 0 < U₀ ∧ ∀ U : ℝ, U₀ ≤ U →
       ∀ᶠ L in atTop, ∀ [NeZero L], IsEvenTorusSize L →
@@ -633,8 +636,8 @@ exists and is unique by `section_1_4_optimal_radius`, and let the pin strength `
 `L / R → ∞`, the vacancy probability and the expected net deficit of every ground state, pure or mixed, of
 either pinned model, multiplied by `R^d` as densities on mesh cells of side `1 / R`, converge to `φ²` in
 `L¹_loc`, uniformly in the state. The integrands are bounded and measurable on the cube, so these are finite
-integrals. The squared total spin of the lattice ball, divided by the square of its
-number of sites, converges to `1 / 4`. -/
+integrals. The expectation of the squared total spin of the lattice
+ball, divided by the square of its number of sites, converges to `1 / 4`. -/
 theorem theorem_1_3_pinned_droplet (d : Dim) (r : ℝ) (hr : 0 < r)
     (hopt : dropletEnergy d.toNat r = oneHoleConst d.toNat) (lam : ℝ) (hlam : 0 < lam) :
     ∃ φ : Space d.toNat → ℝ, IsGroundMode r φ ∧
