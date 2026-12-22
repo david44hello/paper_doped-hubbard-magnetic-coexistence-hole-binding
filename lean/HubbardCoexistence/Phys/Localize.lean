@@ -75,8 +75,8 @@ lemma eTag_linear_lower {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph 
 end Localize
 
 open Localize in
-/-- For large `U` the unrestricted Hubbard bottom is attained at half filling. This is the instance of
-Grover's bound used in the paper; here it follows from Lemma 4.2 and Proposition 5.1. -/
+/-- For large `U` the unrestricted Hubbard bottom is attained at half filling. The paper proves this for
+every `U > 0` by the reflection method. Here it follows from Lemma 4.2 and Proposition 5.1. -/
 theorem free_eq_half (Δ K : ℕ) : ∃ U₀ : ℝ, 0 < U₀ ∧
     ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (U : ℝ),
       DegLe G Δ → StepCover G K → Bipartite G → U₀ ≤ U →

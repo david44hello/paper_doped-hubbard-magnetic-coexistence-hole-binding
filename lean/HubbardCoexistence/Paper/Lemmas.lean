@@ -19,7 +19,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.GCongr
 
 /-!
-# The numbered lemmas and propositions of the paper
+# The numbered lemmas and propositions of Sections 2 to 6
 
 Real matrices on occupation configurations stand for the operators of `Defs.Fock` (`Phys.Bridge` proves the
 identification for the Hubbard operator on every finite graph, and for the projected operator on finite bipartite

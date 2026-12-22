@@ -679,7 +679,8 @@ theorem iterated_limits_exist (d : Dim) (m : Model) (c : ℝ) (hc : 0 < c) :
       LocalTendsto ω ω' := by
   sorry
 
-/-- Both pinned models have ground states on every even torus with `L ≥ 4`. -/
+/-- Both pinned models have ground states on every even torus with `L ≥ 4`. The theorem covers all real `U`, `r` and
+`lam`, for the operators that the same formulas give. The physical pin is the case `U > 0`, `r > 0` and `lam > 0`. -/
 theorem pinned_ground_state_exists (d : Dim) (m : Model) (L : ℕ) [NeZero L] (hL : IsEvenTorusSize L)
     (U r lam : ℝ) : ∃ ρ, IsPinnedGroundState d L U m r lam ρ := by
   sorry

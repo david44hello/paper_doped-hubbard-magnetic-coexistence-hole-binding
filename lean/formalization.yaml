@@ -36,9 +36,10 @@ sources:
   location: https://doi.org/10.5281/zenodo.25442552
   relationship: formalizes
   note: >-
-    Preprint, December 20, 2026. The formalization follows version 3
-    (doi:10.5281/zenodo.25452179). It covers Theorems 1.1, 1.2 and 1.3 with the remarks on the
-    order of limits, the exchange density of Section 1.1 and the optimal radius of Section 1.4.
+    Preprint, December 20, 2026. The formalization follows version 3 (doi:10.5281/zenodo.25452179).
+    It covers Theorems 1.1, 1.2 and 1.3 with the remarks on the order of limits, the exchange
+    density of Section 1.1 and the optimal radius of Section 1.4. The notes on the proofs refer to
+    version 5 of the paper.
 - title: "Ferromagnetism in a narrow, almost half-filled s band"
   authors: [Y. Nagaoka]
   id: 10.1103/PhysRev.147.392
@@ -113,11 +114,12 @@ summary:
 status:
   completeness: complete
   scope: >-
-    The fifteen compared theorems state all three main theorems of the paper with the printed
-    corollaries, for all ground states, pure or mixed. The library also proves the numbered
-    lemmas and propositions of the paper, which are not compared. Lemma 6.1 is proved there in
-    a weaker form, and the stability part of Proposition 6.2 for centred cubes. Both suffice for
-    the main theorems. CLAIM_MAP.tsv lists the differences.
+    The fifteen compared theorems state all three main theorems of the paper with the remarks on the
+    order of limits and on fixed coupling, for all ground states, pure or mixed. Corollary 5.2 and
+    the explicit lower bound (1.1) are not formalized. The library also proves the numbered lemmas
+    and propositions of Sections 2 to 6, which are not compared. Lemma 6.1 is proved there in a
+    weaker form, and the stability part of Proposition 6.2 for centred cubes. Both suffice for the
+    main theorems. CLAIM_MAP.tsv lists the differences.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -128,13 +130,14 @@ automation:
     tool_setup: Written with the help of AI.
 fidelity:
   divergences: >-
-    The compared statements are those of the paper. The remark that the exchange density is the
-    same for balls and boxes is not compared. Limits as R and L/R tend to infinity are
-    written with thresholds. Several proofs differ from the printed ones. Theorem 1.1 is proved
-    by a finite-volume argument with explicit estimates instead of limit fields. The charge
-    sector estimate of Section 5 uses a lifted ground vector instead of an expansion in curves.
-    The Faber-Krahn inequality is derived from the Prekopa-Leindler inequality and a
-    sup-convolution instead of the coarea formula. WHAT_TO_READ.md has the details.
+    The compared statements are those of the paper. The remark that the exchange density is the same
+    for balls and boxes is not compared. Limits as R and L/R tend to infinity are written with
+    thresholds. Several proofs differ from the printed ones. Theorem 1.1 is proved by a
+    finite-volume argument with explicit estimates instead of limit fields. The charge sector
+    estimate of Section 5 uses a lifted ground vector instead of an expansion in curves. Half
+    filling is proved for large U, from Lemma 4.2 and Proposition 5.1. The paper proves it for every
+    positive U. The Faber-Krahn inequality, which the paper cites, is derived from the
+    Prekopa-Leindler inequality and a sup-convolution. WHAT_TO_READ.md has the details.
 review:
   status: agent-reviewed
   reviewers: []
@@ -200,7 +203,7 @@ alignment:
     lean: HubbardCoexistence.iterated_limits_exist
     module: RegistryChallenge
     status: proved
-  - source: "Added: both pinned models have ground states on every even torus with L >= 4."
+  - source: "Added: both pinned models have ground states on every even torus with L >= 4. It covers all real U, r and lam, for the operators that the same formulas give. The physical pin is the case U > 0, r > 0 and lam > 0."
     lean: HubbardCoexistence.pinned_ground_state_exists
     module: RegistryChallenge
     status: proved

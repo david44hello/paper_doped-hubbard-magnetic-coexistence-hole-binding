@@ -85,7 +85,7 @@ def hubMat (s : SignRule (V × Fin 2)) (G : SimpleGraph V) [DecidableRel G.Adj] 
       if G.Adj x y ∧ (y, σ) ∈ S ∧ (x, σ) ∉ S ∧ S' = hopTo (x, σ) (y, σ) S
       then hopAmp s (x, σ) (y, σ) S else 0
 
-/-! ### The tagged matrix (Section 1.3) -/
+/-! ### The tagged matrix (Section 4) -/
 
 /-- Tagged configurations: a set of marked sites and an occupation set. -/
 abbrev TagConf (V : Type*) : Type _ := Finset V × Conf V

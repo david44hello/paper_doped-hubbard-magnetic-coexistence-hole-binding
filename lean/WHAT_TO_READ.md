@@ -33,7 +33,16 @@ The definitions are together in `Defs/All.lean`, in the order of this table and 
 | Theorem 1.3 | `theorem_1_3_one_hole_asymptotic`, `theorem_1_3_two_hole_binding`, `theorem_1_3_charge_gap`, `theorem_1_3_thermodynamic_first`, `theorem_1_3_binding_fixed_coupling`, `theorem_1_3_pinned_droplet` |
 | Section 1.4 | `section_1_4_optimal_radius` |
 
-The numbered lemmas and propositions are restated in `Paper/Lemmas.lean`. `Paper/Satisfiable.lean` shows that the hypotheses of Theorem 1.1 can be met and that the pinned models have ground states. `Paper/WellDefined.lean` shows that the infima, volumes and integrals in the definitions are genuine in the cases that the main theorems use. `CLAIM_MAP.tsv` lists every claim with its Lean name.
+`Paper/Lemmas.lean` restates the numbered lemmas and propositions of Sections 2 to 6. The lemmas of Sections 7 and 8 are steps of the printed proofs and are not restated there. `Paper/Satisfiable.lean` shows that the hypotheses of Theorem 1.1 can be met and that the pinned models have ground states. `Paper/WellDefined.lean` shows that the infima, volumes and integrals in the definitions are genuine in the cases that the main theorems use. `CLAIM_MAP.tsv` lists every formalized claim with its Lean name.
+
+## What is not formalized
+
+- **The explicit lower bound (1.1) for the binding energy.** `theorem_1_3_two_hole_binding` proves the bounds with a positive constant $c_d$ and does not give its value.
+- **Corollary 5.2**, that two holes repel on small tori.
+- **Half filling at small $U$.** The paper proves it for every $U > 0$, the Lean library for large $U$.
+- **Numerical values** of constants such as $C_1$, and the remarks in Sections 1.6 and 9.
+
+No main theorem needs any of these. Lemma 6.1 and the stability part of Proposition 6.2 are proved in restricted forms, described in the last section.
 
 ## How the proofs are organized
 
@@ -60,12 +69,12 @@ Most proofs are in `Phys/`. The existence proofs for ground states and limits ar
 ## Where the Lean proof differs from the paper
 
 1. **Section 8.** The paper passes to random limit fields. The Lean proof makes its estimates at finite volume and takes the limit at the end. It removes vacancies where their measured amplitude is small, with a cutoff that is linear in the logarithm of the amplitude, and gets explicit error bounds.
-2. **Section 5.** The paper expands in defect curves. The Lean proof lifts a ground vector to configurations with marks and estimates it with a weighted chain inequality.
-3. **Half filling.** The paper quotes Eq. (2) of Grover (arXiv:2612.19847). The Lean proof does not need it. The case that is used follows from Lemma 4.2 and Proposition 5.1.
+2. **Proposition 5.1.** The paper proves it in Appendix A by an expansion in defect curves. The Lean proof lifts a ground vector to configurations with marks and estimates it with a weighted chain inequality.
+3. **Half filling.** The paper proves for every $U > 0$, with the reflection method of Lieb, that the lowest energy over all electron numbers is attained at half filling. The Lean proof covers large $U$, which is the case that is used, and deduces it from Lemma 4.2 and Proposition 5.1.
 4. **Section 7.** An exact lattice identity with a positive function close to the ground mode replaces the strong convergence of gradients.
-5. **Lemma 6.1.** The measurement has finitely many outcomes. On the torus the mean absolute reading error is bounded. The paper bounds the error of every single reading. In the open cube the Lean lemma treats one vacancy, which is the case that is used, and compares only the weighted mean of the readings with the exchange in the cell, so errors of opposite sign can cancel. It also bounds the mean excess of the readings over the exchange density, and it has no statement about local spin matrices. The paper allows any number of vacancies there. In both cases the width of the measurement is at most 1, and the width term in (6.2) has a constant that depends on the dimension.
+5. **Lemma 6.1.** The Lean lemmas are stated for pure states, in the open cube with real amplitudes. The measurement has finitely many outcomes. On the torus the mean absolute reading error is bounded. The paper bounds the error of every single reading, with constant 1 where Lean has a constant that depends on the dimension. In the open cube the Lean lemma treats one vacancy, which is the case that is used, and compares only the weighted mean of the readings with the exchange in the cell, so errors of opposite sign can cancel. It also bounds the mean excess of the readings over the exchange density, and it has no statement about local spin matrices. Of (6.1) it has the bound for the lattice energy of the vacancy amplitudes. It says nothing about the kinetic energy of the states after the measurement, which the paper and the torus lemma bound too. The paper allows any number of vacancies in the cube. In both cases the width of the measurement is at most 1, and the width term in (6.2) has a constant that depends on the dimension.
 6. **Proposition 6.2, stability.** The Lean theorem treats cubes that are centred at the centre of the ball. The paper allows every cube that contains the ball with positive clearance. For centred cubes no clearance is needed. The pinned droplet uses a centred cube.
-7. **Faber–Krahn inequality.** The paper recalls the proof with the coarea formula and the isoperimetric inequality. The Lean proof derives a Brunn–Minkowski bound from the Prékopa–Leindler inequality, compares a function with its rearrangement through a sup-convolution, and uses Rademacher's theorem from Mathlib.
+7. **Faber–Krahn inequality.** The paper cites it. The Lean proof derives a Brunn–Minkowski bound from the Prékopa–Leindler inequality, compares a function with its rearrangement through a sup-convolution, and uses Rademacher's theorem from Mathlib.
 
 None of these changes a statement of the main theorems.
 

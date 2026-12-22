@@ -1,0 +1,2573 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,booktabs,enumitem,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\definecolor{provedline}{HTML}{15803D}
+\definecolor{provedfill}{HTML}{86EFAC}
+\definecolor{priorline}{HTML}{059669}
+\definecolor{priorfill}{HTML}{D1FAE5}
+\definecolor{openfill}{HTML}{E2E8F0}
+\definecolor{openline}{HTML}{64748B}
+\definecolor{afmblue}{HTML}{BFDBFE}
+\definecolor{ferroamber}{HTML}{F59E0B}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\usepackage{xurl}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
+\hypersetup{
+  pdftitle={Two Holes Bind and Magnetic Phases Coexist in the Repulsive Hubbard Model},
+  pdfauthor={Dave Goel}
+}
+
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{6pt plus 2pt minus 1pt}{-0.6em}{\normalfont\normalsize\itshape}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\title[Hole Binding and Magnetic Coexistence in the Hubbard Model]{Two Holes Bind and Magnetic Phases Coexist in the Repulsive Hubbard Model}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B20, 82D40, 81V74}
+\keywords{Hubbard model, $t$-$J$ model, Nagaoka polaron, magnetic phase coexistence, hole binding, strong coupling}
+
+% a heading that is followed directly by a second heading stays on the same page with it
+\newcommand{\keepwithnext}{\leavevmode\par\nobreak\csname @nobreaktrue\endcsname}
+\begin{document}
+
+\raggedbottom
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25442553}{December 20, 2026, 07:36 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RHELZ.ZPOBT}{mathpreprints.org/RHELZ.ZPOBT}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+By Nagaoka's theorem, one hole at infinite repulsion turns the Hubbard model into a ferromagnet. We study finite repulsion and more holes, on the square and simple cubic lattices. We prove that two holes bind at every sufficiently large repulsion, on sufficiently large even tori. In the limit of strong repulsion and low, suitably scaled hole density, every translation-averaged local spin limit of ground states is a mixture of two phases with positive weights: a saturated ferromagnet and a state of minimal antiferromagnetic energy. For one hole we find the exact leading correction to the charge gap, given by a variational problem on balls. If a weak potential pins the hole, the total spin in the optimal ball is asymptotically maximal. We also compare the energies with those of the projected $t$-$J$ model, uniformly in the volume and the number of holes, and the magnetic, droplet and binding results hold in that model too.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-20, 07:36 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25442553}{doi:10.5281/zenodo.25442553} (latest \href{https://doi.org/10.5281/zenodo.25442552}{25442552}) $\cdot$ \href{https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/v1}{GitHub v1}
+\item \textbf{2026-12-20, 11:45 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25448738}{doi:10.5281/zenodo.25448738} $\cdot$ \href{https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/v2}{GitHub v2}
+\item \textbf{2026-12-20, 14:08 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25452179}{doi:10.5281/zenodo.25452179} $\cdot$ \href{https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/v3}{GitHub v3}
+\item \textbf{2026-12-22, 08:42 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25518167}{doi:10.5281/zenodo.25518167} $\cdot$ \href{https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/v4}{GitHub v4}
+\item \textbf{2026-12-22, 21:37 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25544586}{doi:10.5281/zenodo.25544586} $\cdot$ \href{https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/v5}{GitHub v5}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/v5/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000105&version=1} ). All 15 checked statements (both limit orders of Theorem~\ref{thm:phase}, both parts of Theorem~\ref{thm:transfer}, the one-hole asymptotics, two-hole binding, charge gap, and pinned droplet of Theorem~\ref{thm:droplet}, its two remarks on the thermodynamic limit taken first and on binding at fixed coupling, the existence and uniqueness of the optimal radius, the existence of the exchange density $a$, the existence, for every $c>0$, of ground states with joint and with iterated limits as in Theorem~\ref{thm:phase}, and the existence of the pinned ground states) are proved unconditionally using only Lean's three standard axioms. Corollary~\ref{cor:small}, the explicit lower bound~\eqref{eq:bindingnumber} and Lemmas~\ref{lem:pinhubbard}, \ref{lem:loops} and \ref{lem:fields}--\ref{lem:dichotomy} are not formalized in Lean as stated. The Lean proofs of Theorem~\ref{thm:phase}, of Proposition~\ref{prop:winding}, of half filling (for large $U$), of the Faber--Krahn inequality (cited here), and of some steps in the proofs for Sections~4--7 differ from the printed ones. Lemma~\ref{lem:measurement} (finitely many outcomes, pure states, real in the open cube; width $\le 1$ and constant $C(d)$ in~(6.2) and in the reading error; on the torus, mean absolute reading error; in the open cube, one vacancy, mean reading only, no bound on $\E\langle K\rangle_s$ in~(6.1), no local spin-matrix statement) and the stability part of Proposition~\ref{prop:ball} (cubes centered on the ball) are formalized in restricted forms.}
+
+\section{Introduction and main results}
+What happens to an antiferromagnet when we remove a few electrons? In the
+Hubbard model at strong repulsion, the spins of a half-filled lattice favor
+antiferromagnetic order, but a hole moves most freely through aligned spins.
+For a single hole at infinite repulsion the second effect wins completely:
+by Nagaoka's theorem \cite{Nagaoka}, the ground state is a saturated
+ferromagnet. Problem~6 in Simon's list of problems in mathematical physics
+\cite{Simon} asks for the origin of ferromagnetism in a realistic quantum
+system or in a suitable model, and Tasaki \cite{Tasaki} asked
+whether Nagaoka's ferromagnetism extends to finite repulsion and a finite
+density of holes. Here we prove a local form of such an extension in the limit of
+strong repulsion and low hole density.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\def\side{3.3}
+\def\antiferromagnet{%
+  \fill[white] (0,0) rectangle (\side,\side);
+  \foreach \row in {0,...,14} \foreach \col in {0,...,14} {%
+    \pgfmathparse{int(mod(\row+\col,2))}\ifnum\pgfmathresult=0
+      \fill[afmblue] (0.22*\col,0.22*\row) rectangle (0.22*\col+0.22,0.22*\row+0.22);\fi}}
+\def\hole(#1,#2){\filldraw[fill=white,draw=black,thick] (#1,#2) circle[radius=0.085];}
+\def\status#1#2#3{% fill, frame, text
+  \draw[#2,very thick] (0,0) rectangle (\side,\side);
+  \filldraw[fill=#1,draw=#2] (0,-0.98) rectangle (\side,-0.12);
+  \node[align=center] at (0.5*\side,-0.55) {#3};}
+\def\open{\fill[openfill] (0,0) rectangle (\side,\side); \node[font=\Large] at (0.5*\side,0.5*\side) {?};}
+% headings
+\foreach \col/\head in {0/no hole,1/one hole,2/two holes,3/{low hole density}}
+  \node at (3.65*\col+0.5*\side,\side+0.3) {\head};
+\node[anchor=west,font=\small\bfseries] at (-0.1,\side+0.85) {(a) Previously known};
+% row (a)
+\begin{scope}\antiferromagnet\status{priorfill}{priorline}{antiferromagnet \cite{MS}}\end{scope}
+\begin{scope}[xshift=3.65cm]\open
+  \status{openfill}{openline}{open; at $U=\infty$ a\\ ferromagnet \cite{Nagaoka}}\end{scope}
+\begin{scope}[xshift=7.3cm]\open\status{openfill}{openline}{open; at $U=\infty$ no\\ binding \cite{CCK,Trugman}}\end{scope}
+\begin{scope}[xshift=10.95cm]\open\status{openfill}{openline}{open; two phases\\ predicted \cite{ABKR,EKL,Visscher}}\end{scope}
+% row (b)
+\begin{scope}[yshift=-5.65cm]
+\node[anchor=west,font=\small\bfseries] at (-0.1,\side+0.35) {(b) This paper};
+\node[anchor=east] at (14.25,\side+0.35) {\tikz[baseline=-0.6ex]{\fill[afmblue,draw=openline] (0,-0.11) rectangle (0.3,0.11);} antiferromagnet\quad \tikz[baseline=-0.6ex]{\fill[ferroamber] (0,-0.11) rectangle (0.3,0.11);} ferromagnet\quad \tikz[baseline=-0.6ex]{\filldraw[fill=white,draw=black,thick] (0,0) circle[radius=0.085];} hole\quad (schematic)};
+\begin{scope}\antiferromagnet\status{priorfill}{priorline}{antiferromagnet \cite{MS}}\end{scope}
+\begin{scope}[xshift=3.65cm]\antiferromagnet\fill[ferroamber] (1.65,1.65) circle[radius=0.72];\hole(1.75,1.6)
+  \status{provedfill}{provedline}{exact energy cost\\ (Theorem~\ref{thm:droplet})}\end{scope}
+\begin{scope}[xshift=7.3cm]\antiferromagnet\fill[ferroamber] (1.65,1.65) circle[radius=0.99];\hole(1.25,1.75)\hole(2.1,1.5)
+  \status{provedfill}{provedline}{two holes bind\\ (Theorem~\ref{thm:droplet})}\end{scope}
+\begin{scope}[xshift=10.95cm]\antiferromagnet
+  \fill[ferroamber] plot[smooth cycle,tension=0.8] coordinates {(0.35,0.45) (1.0,0.3) (1.75,0.75) (1.55,1.45) (0.85,1.35) (0.4,1.05)};
+  \fill[ferroamber] plot[smooth cycle,tension=0.8] coordinates {(1.75,2.05) (2.35,1.85) (2.95,2.25) (2.8,2.9) (2.1,2.95) (1.7,2.55)};
+  \hole(0.75,0.6)\hole(1.25,1.0)\hole(0.8,1.1)\hole(2.05,2.35)\hole(2.55,2.15)\hole(2.5,2.7)
+  \status{provedfill}{provedline}{two phases coexist\\ (Theorem~\ref{thm:phase})}\end{scope}
+\end{scope}
+\end{tikzpicture}%
+\caption{Ground states at large $U$, drawn in units of the droplet size $R=(U/4)^{1/(d+2)}$. Antiferromagnet means a state of
+minimal Heisenberg energy. Green labels mark what is proved, pale green in earlier work, and gray labels mark what was open at finite $U$. The
+drawings in (b) show trial states. We prove the energy of one hole to leading order, the binding of two holes, and the two phases in local spin limits
+at hole densities of order $R^{-d}$. We prove the shape of a droplet only for one hole with a weak pin. The shapes in the last picture are arbitrary.}
+\label{fig:overview}
+\end{figure}
+
+Two costs compete. Let $d$ be the dimension, set the hopping amplitude to one,
+and write $J=4/U$ for the exchange coupling at repulsion $U$. A hole confined to a
+ferromagnetic ball of radius $r$ has kinetic energy of order $r^{-2}$, and the
+ball loses exchange energy of order $Jr^d$. Their sum is smallest when $r$ is of
+order
+\[
+ R=J^{-1/(d+2)},
+\]
+and it is then of order $R^{-2}$. The resulting ferromagnetic droplet is called
+the Nagaoka polaron. Two holes can save exchange energy if they share one droplet,
+although the second hole must occupy a higher orbital. At a positive density of
+holes the system can keep two magnetic environments: ferromagnetic regions
+that contain the holes, and antiferromagnetic regions without holes. Physical
+arguments and numerical work support this picture
+\cite{ABKR,EBHA,EKL,Maska,WA}, and we prove the following parts of it (see Figure~\ref{fig:overview}).
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Coexistence.} When the hole density is a small multiple of $R^{-d}$,
+every local spin limit of ground states is a mixture of a saturated ferromagnet
+and an antiferromagnetic energy minimizer, and both have positive weight
+(Theorem~\ref{thm:phase}).
+\item \emph{Energy of many holes.} After subtraction of $U/2$ per hole, the Hubbard model
+needs the same energy for $h$ holes as the projected $t$-$J$ model, up to $O(U^{-2/(d+1)})$ per hole. On tori larger than a multiple of $R$ and at
+hole density $\delta$ the energy $E_h-E_0$, per hole and after subtraction of $U/2-2d$, is of
+order $\max\{R^{-2},\delta^{2/d}\}$ (Theorem~\ref{thm:transfer}).
+\item \emph{One and two holes.} One hole costs $C_1R^{-2}$ to leading order,
+where $C_1$ comes from an optimal ball. Two holes bind on tori much
+larger than a droplet (Theorem~\ref{thm:droplet}), and they repel on tori much
+smaller than a droplet (Corollary~\ref{cor:small}).
+\end{itemize}
+
+
+\subsection{Conventions}
+Let $d=2$ or $3$, set $\Lambda=(\Z/L\Z)^d$ for even $L\ge4$ and
+$N=L^d$, and let $\langle ij\rangle$ denote an unoriented nearest
+neighbor bond. In fermionic Fock space
+with two spin modes per site we define
+\[
+ H=V_{\rm hop}+\frac U2\sum_i(n_i-1)^2,\qquad
+ V_{\rm hop}=-\sum_{\langle ij\rangle,\sigma}
+ (c_{i\sigma}^\dagger c_{j\sigma}+c_{j\sigma}^\dagger c_{i\sigma}),
+ \qquad n_i=\sum_\sigma c_{i\sigma}^\dagger c_{i\sigma},
+\]
+where $U>0$. This centered convention differs from the usual Hubbard
+repulsion by a constant and a term linear in electron number.
+We write $E_h$ for the lowest energy at $N-h$ electrons. For $0\le h\le N$ the
+hole density is $\delta=h/N$.
+
+Let $\Pi$ project onto the space with no double occupation. On this space we define the
+projected $t$-$J$ model by
+\[
+ H_{tJ}=\Pi V_{\rm hop}\Pi-J\sum_{\langle ij\rangle}P_{ij},
+ \qquad J=4/U .
+\]
+The singlet projector $P_{ij}$
+is zero unless both sites are singly occupied, in which case it equals
+$1/4-\mathbf S_i\cdot\mathbf S_j$. Here the local spin $\mathbf S_i$
+is half the vector of Pauli matrices on singly occupied sites and zero
+otherwise. We write $F_h$ for the lowest energy of $H_{tJ}$ at $h$ holes. States are density matrices,
+so they can be mixed.
+
+Without holes, $H_{tJ}$ is the Heisenberg antiferromagnet. We write
+\[
+ a=\lim_{L\to\infty}\frac{-F_0}{JN}
+\]
+for the largest possible expectation of $\sum_{\langle ij\rangle}P_{ij}$ per site. The limit
+exists, and in Section~\ref{sec:ball} we obtain the same constant from
+balls and boxes.
+
+\subsection{Local phases}
+At fixed density $\delta$ we take integer numbers of holes $h_L$ with
+$h_L/L^d\to\delta$. A translation-averaged spin limit means convergence on each fixed
+spin window after averaging its position uniformly. In the limits
+below the probability of single occupancy tends to one locally, so
+these are states of spin $1/2$ on $\Z^d$. Call such a state
+\emph{saturated} if on each finite window it is supported on the
+totally symmetric spin subspace. For instance a mixture over common
+spin directions is saturated. An antiferromagnetic energy minimizer
+here means a translation-invariant spin state with
+$\sum_{j=1}^d\langle P_{0,e_j}\rangle=a$, with $e_j$ the coordinate
+unit vectors. This definition uses the Heisenberg energy, without
+any hypothesis about broken symmetry or uniqueness.
+
+\begin{theorem}[Local coexistence]\label{thm:phase}
+Take the thermodynamic limit at fixed density and coupling and
+then let $R\to\infty$ with $\delta R^d\to c$, where $0<c<c_0(d)$.
+For either Hamiltonian every translation-averaged local spin limit
+of ground states has the form
+\[
+             p\,\omega_{\rm sat}+(1-p)\,\omega_{\rm AF},
+       \qquad c_d c\le p\le C_d c<1,
+\]
+where the states are translation invariant, saturated and
+antiferromagnetic energy minimizing, respectively. The same holds
+along joint limits with $L/R\to\infty$ and $\delta R^d\to c$.
+\end{theorem}
+This concerns local observations. It leaves open the shapes and
+number of domains at fixed coupling, as well as the exact function
+giving the volume fraction. In particular no magnetic field choosing
+a spin direction enters the theorem.
+
+\subsection{Energies from one vacancy to positive density}
+Define the excesses
+\[
+        X_h=E_h-E_0-h(U/2-2d),\qquad
+        Y_h=F_h-F_0+2dh .
+\]
+\begin{theorem}[Uniform comparison and crossover]\label{thm:transfer}
+For sufficiently large $U$ and every $1\le h\le N$,
+\[
+                 |X_h-Y_h|\le C_d h\,U^{-2/(d+1)} .
+\]
+Moreover for $L\ge C'_d R$ both $Z_h=X_h$ and $Z_h=Y_h$ obey
+\[
+ c_d\max\{R^{-2},\delta^{2/d}\}
+ \le Z_h/h\le C_d\max\{R^{-2},\delta^{2/d}\}.
+\]
+\end{theorem}
+The error $U^{-2/(d+1)}$ is smaller than $R^{-2}$, which is of order $U^{-2/(d+2)}$. On tori larger than a multiple of $R$ the projected
+model therefore determines the excess $X_h$ to leading order.
+
+Constants denoted by $C,C_d,c_d$ may change from line to line.
+
+\subsection{A polaron and binding}
+For the Euclidean ball $B_r$ of radius $r$, centered at zero, let
+$\lambda_i(B_r)$ be the Dirichlet eigenvalues of $-\Delta$ in
+increasing order with multiplicities. Define
+\[
+ C_1=\min_{r>0}\{\lambda_1(B_r)+a|B_r|\},
+ \qquad \mathcal D=B_{r_*},\qquad D=R\mathcal D\cap\Z^d ,
+\]
+where $r_*$ is the minimizing radius. Let $\phi$ be the positive
+$L^2$-normalized first eigenfunction on $\mathcal D$, extended
+by zero. We regard $D$ as a subset of the torus. The net deficit at a site $i$ is $1-n_i$.
+
+On a torus a droplet can sit anywhere. In the last part of the next theorem a weak potential therefore selects its place.
+\begin{theorem}[One-hole asymptotic, binding and a pinned droplet]
+\label{thm:droplet}
+As $R\to\infty$ with $L/R\to\infty$,
+\begin{align*}
+ R^2 X_1,\ R^2 Y_1 &\longrightarrow C_1,\\
+ c_d R^{-2}\le 2E_1-E_2-E_0 &\le C_d R^{-2},\\
+ c_d R^{-2}\le 2F_1-F_2-F_0 &\le C_d R^{-2}
+\end{align*}
+where the inequalities hold eventually. In particular the Hubbard
+charge gap $E_1+E_{-1}-2E_0$ is
+$U-4d+2C_1R^{-2}+o(R^{-2})$, by the particle-hole transformation
+$c_{i\sigma}\mapsto(-1)^{\sum_j i_j}c_{i\sigma}^\dagger$.
+
+In the one-hole sector add the potential
+$-\lambda R^{-2}\sum_{i\in D}(1-n_i)$, with any fixed $\lambda>0$.
+For every ground state of either pinned model the vacancy probability
+and expected net deficit, rescaled as densities by multiplying by
+$R^d$ on mesh cells of side $1/R$, converge in $L^1_{\rm loc}$
+to $\phi^2$. Moreover
+\[
+         |D|^{-2}\left\langle
+                \Big(\sum_{i\in D}\mathbf S_i\Big)^2
+               \right\rangle \longrightarrow 1/4 .
+\]
+\end{theorem}
+The linear terms cancel in the binding energy, so that
+$2E_1-E_2-E_0=2X_1-X_2$. Our proof gives a numerical lower bound for
+its size: with $\lambda_i=\lambda_i(B_1)$,
+\begin{equation}\label{eq:bindingnumber}
+ \liminf R^2(2E_1-E_2-E_0)\ \ge\
+ \Big[2-\Big(1+\frac{\lambda_2}{\lambda_1}\Big)^{d/(d+2)}\Big]C_1
+ \ \ge\
+ \begin{cases}0.118\,C_1,&d=2,\\0.049\,C_1,&d=3,\end{cases}
+\end{equation}
+and the same bound holds for $2F_1-F_2-F_0$ (Section~\ref{sec:ball}).
+
+The asymptotics are uniform in the sense of the displayed joint
+limit, so they also apply with the thermodynamic limit taken first,
+using upper and lower limits for energy differences. The binding
+bounds hold for all sufficiently large finite $U$ and sufficiently
+large even $L$ at each such $U$. They compare number sectors and
+do not imply superconductivity.
+
+\subsection{Strategy of the proof}
+The proof has five steps. The main ideas are in Section~\ref{sec:exclusion}, Lemma~\ref{lem:plaquette},
+Section~6.3 and Section~\ref{sec:phase}.
+\begin{enumerate}[leftmargin=1.7em]
+\item \emph{Two holes in one box cost energy} (Lemma~\ref{lem:exclusion}). Two or more holes in a box of side $s$
+have a kinetic energy per hole of at least
+\[
+ c_d\,s^{-2} ,
+\]
+because two different ways to exchange the same pair of
+holes cannot both be free.
+\item \emph{A mobile hole suppresses singlets} (Lemma~\ref{lem:plaquette}). If a hole with small kinetic energy goes around a
+square, the three other spins must be nearly symmetric. If $k$ is its kinetic energy, we find that the singlet weight within distance $b$ of the hole is at most
+\[
+ C\,b^{d+2}k .
+\]
+Steps 1 and 2 give the energy scale of the projected model
+on both sides of the crossover.
+\item \emph{From the Hubbard model to the projected model} (Sections~\ref{sec:transfer} and~\ref{sec:winding}). A local rotation removes the
+hops that create doubly occupied sites. In a region $B$ with $h$ holes the error is of order
+\[
+ |B|/U^2+h/U .
+\]
+We localize the holes first, so that the error is proportional
+to their number and not to the volume. On the charge side we start from the expansion in defect curves that
+Grover \cite{Grover} used for a lower bound on the Mott gap, and we keep the quantum motion in the simple parts
+of these curves. We need this to see the correction of order $R^{-2}$.
+\item \emph{One hole as a free-domain problem} (Sections~\ref{sec:ball} and~\ref{sec:pin}). We measure the singlet density in
+cells that are small compared with $R$, at a kinetic cost of lower order. The hole then becomes a particle
+in a domain that pays for its volume. We have to minimize
+\[
+ \int|\nabla u|^2+a|\{u>0\}|
+\]
+over functions $u\ge0$ with $\int u^2=1$, and the ball is optimal.
+\item \emph{Many holes} (Section~\ref{sec:phase}). On the scale $R$ we pass to a limit. If a region had an intermediate singlet
+density, we could replace its spins by an antiferromagnet and gain energy, so only the ferromagnet and the
+antiferromagnet remain.
+\end{enumerate}
+
+\subsection{Relation to earlier work}
+\paragraph{Droplets and phase separation.}
+White and Affleck \cite[Eqs.~(5)--(6)]{WA} balanced the two costs above for
+one hole in two dimensions. They found the energy $-4+9.20\sqrt J$ and the
+radius $1.12J^{-1/4}$, and they studied the droplet numerically. The
+one-hole limit in Theorem~\ref{thm:droplet} proves such an energy formula. For
+$d=2$ it reads $C_1=2j_{0,1}\sqrt{\pi a}$, with $j_{0,1}$ the first zero of
+the Bessel function $J_0$, and the numerical value $a\approx1.169$ from
+\cite{Sandvik} gives $C_1\approx9.22$. Visscher \cite{Visscher} found that near half filling the ferromagnet in the simple cubic Hubbard model is
+unstable to phase separation, and Emery, Kivelson and Lin \cite{EKL} studied phase separation in the $t$-$J$ model. Eisenberg et al.\ \cite{EBHA} studied it at
+small $J$ by small-cluster diagonalization and semiclassical analysis, and
+found that the ferromagnet becomes unstable when $J$ is of order $\delta^2$ in
+two dimensions. This is the scale $\delta R^d\sim1$ of Theorem~\ref{thm:phase}.
+Arovas et al.\ \cite[Section~5.2]{ABKR} expect from the droplet picture that an
+undoped antiferromagnet and a fully polarized ferromagnet coexist, and that two polarons attract each other with an
+energy of order $R^{-2}$. Ma\'ska et al.\ \cite{Maska} concluded from numerical work, in part for an effective Ising
+version of the model, that two holes are bound at small $J$. The closest rigorous result at positive density that we know is the theorem of Freericks, Lieb
+and Ueltschi \cite{FLU} on segregation in the Falicov--Kimball model, in which one spin species does not move. Theorems
+\ref{thm:phase} and \ref{thm:droplet} hold for all ground states with the given number of holes, without a
+restriction on the spin. Only the statements about the density and the total spin in a given ball need a pin.
+
+\paragraph{Two holes at infinite repulsion.}
+Chakravarty, Chayes and Kivelson \cite{CCK} proved that at $U=\infty$ two holes
+do not bind on a finite bipartite lattice with hopping amplitudes of one sign: for a fixed lattice the limit of $2E_1-E_2-E_0$ as
+$U\to\infty$ is at most zero. They concluded that pair binding occurs only at intermediate repulsion. Trugman \cite{Trugman} showed that at
+$U=\infty$ finitely many holes form no bound state in the thermodynamic limit either. Theorem~\ref{thm:droplet} shows that on large tori two holes bind at every large finite repulsion. The binding energy is of order $R^{-2}$ and
+tends to zero as $U\to\infty$. On a fixed torus the limits are taken in a different order. If $L$ is fixed and $U\to\infty$, then $R$
+exceeds $L$, one hole already polarizes the whole torus, and a second hole
+saves no exchange energy. Binding needs a torus larger than a multiple of $R$. Corollary~\ref{cor:small}
+shows the change of sign: for $L\le\kappa_dR$ the two holes repel, with an
+energy of order at least $L^{-2}$.
+
+\paragraph{Half filling.}
+The results on N\'eel order of Mishra and Senthilkumar \cite{MS}
+and our earlier positive-temperature strong-coupling results \cite{Goel2026}
+concern half filling. Lemmas~3.2 and~3.3 of \cite{MS} use related local
+rotations and spin resets. We derive the doped estimates below
+and need no input about spin correlations
+in the undoped model.
+
+
+\section{Exclusion from two different hole exchanges}\label{sec:exclusion}
+
+Two holes in one box cost kinetic energy, and this section gives a lower bound of the right order. The idea is as follows. Let two holes
+exchange their positions along three paths that meet at a site $o$ (Figure~\ref{fig:exchange}). The exchange of the holes gives a
+minus sign. It also exchanges two spins, the one at $o$ and the one at the first site $w$ of the third path. If the kinetic energy were zero,
+these two spins would have to form a singlet. A third path that starts at another neighbor $w'$ of $o$ gives a singlet on
+$o,w'$ as well. Three spins $1/2$ cannot form singlets on two pairs that share a site, so the kinetic energy is positive.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.8cm,font=\footnotesize,>=stealth]
+\draw[openline!60] (-4,0) -- (4,0) (0,-3) -- (0,3);
+\foreach \pos in {-3,-2,-1,1,2,3} \fill[openline] (\pos,0) circle[radius=0.07];
+\foreach \pos in {-2,-1,1,2} \fill[openline] (0,\pos) circle[radius=0.07];
+\fill[ferroamber] (0,0) circle[radius=0.16] (0,1) circle[radius=0.16];
+\fill[provedfill,draw=provedline] (0,-1) circle[radius=0.16];
+\filldraw[fill=white,draw=black,thick] (-4,0) circle[radius=0.13] (4,0) circle[radius=0.13];
+\fill[openline] (0,3) circle[radius=0.07] (0,-3) circle[radius=0.07];
+\node[below=3pt] at (-4,0) {$x$}; \node[below=3pt] at (4,0) {$y$};
+\node[right=3pt] at (0,3) {$z$}; \node[right=3pt] at (0,-3) {$z'$};
+\node[anchor=north east,inner sep=1pt] at (-0.12,-0.1) {$o$}; \node[right=2pt] at (0.05,1) {$w$}; \node[right=3pt] at (0.05,-1.05) {$w'$};
+\node[above=2pt] at (-1,0.36) {$u$}; \node[above=2pt] at (1.25,0.36) {$v$};
+\draw[->,provedline,thick,rounded corners=5pt] (-3.6,0.35) -- (-0.45,0.35) -- (-0.45,2.8);
+\node[provedline] at (-2.3,0.65) {1};
+\draw[->,provedline,thick,rounded corners=5pt] (0.75,2.8) -- (0.75,0.35) -- (3.6,0.35);
+\node[provedline] at (2.3,0.65) {3};
+\draw[->,provedline,thick] (3.6,-0.62) -- (-3.6,-0.62);
+\node[provedline] at (2.3,-0.92) {2};
+\node[anchor=west,align=left] at (5.0,0.6) {1.\ first hole: $x\to o\to z$\\[2pt] 2.\ second hole: $y\to o\to x$\\[2pt] 3.\ first hole: $z\to o\to y$};
+\node[anchor=west,align=left] at (5.0,-1.4) {Result: the holes have changed places,\\ and so have the spins at $o$ and $w$.};
+\end{tikzpicture}%
+\caption{Exchange of two holes at $x$ and $y$ with the help of a third path. White: holes. The net effect on the spins is the
+exchange of $o$ and $w$ (amber). With the path to $z'$ instead, the spins at $o$ and $w'$ (green) are exchanged.}
+\label{fig:exchange}
+\end{figure}
+
+Throughout the proofs we write
+\[
+ K=\Pi V_{\rm hop}\Pi+2dh
+\]
+for the shifted hopping on the projected space with $h$ holes. On a finite
+induced graph $B$ let $A(B)$ be the largest eigenvalue of the sum of the
+internal singlet projections on the undoped spin space. Then we have
+\[
+ F_0(B)=-JA(B),\qquad a=\lim A(\Lambda)/N .
+\]
+
+On a lattice box $B$ we let $K_B$ contain the projected hopping on the
+internal bonds and one diagonal unit for every ordered pair consisting
+of a hole in $B$ and a neighbor in $B$, even if that neighbor is a
+hole. Thus $K_B$ has a free boundary. When we drop the inter-box terms from
+$K$, we get a lower bound, as the following representation shows.
+
+\paragraph{Ordered vacancies.}
+We write a state with $m$ holes as a spin vector $f(X)$ that depends on an ordered list $X$ of hole positions and is
+antisymmetric in this list. In the gauge of Appendix~\ref{app:density}, a move of one label from $x$ to a singly occupied neighbor $y$ acts by $-1$ times
+the unitary that moves the spin at $y$ to $x$. This uses no choice of spin direction. If the move changes the list $X$ into $X'$, we write $U_{X'X}$ for this unitary.
+
+In this representation the form
+of $K_B$ is
+\[
+ \frac12\sum_{X\to X'}\|f(X')-U_{X'X}f(X)\|^2+\sum_{\text{blocked}}\|f(X)\|^2 .
+\]
+The first sum runs over the allowed directed steps inside $B$, and the second sum over the attempted steps into a blocked neighbor inside $B$. Each bond form
+is positive. For $K$ on an open graph with band shift $2d$ per hole,
+we also pay $\|f(X)\|^2$ for each step to a missing neighbor. We denote the
+contribution of label $i$ by $\mathcal K_i$.
+
+When we move one or two holes, the other holes stay fixed, and we extend the amplitude by zero at their sites, with
+fixed dummy spins there. Appendix~\ref{app:density} shows that this reproduces the blocked cost exactly. The same convention
+extends an open graph to a larger lattice.
+
+If one only uses that two holes cannot sit on one site, the bound per hole is of order
+$(s^2\log s)^{-1}$ for $d=2$ and $s^{-3}$ for $d=3$. The exchange argument gives $s^{-2}$.
+
+\begin{lemma}\label{lem:exclusion}
+For a cube of side $s$ in $d\ge2$, on the sector with $m$ holes in $B$,
+\[
+ K_B\ \ge\ c_d\,s^{-2}m\,\one_{\{m\ge2\}} .
+\]
+The same conclusion holds for rectangular boxes of bounded aspect
+ratio, with $s$ the longest side and a constant depending also on the
+aspect ratio.
+\end{lemma}
+
+\begin{proof}
+We fix the exterior data and order the sites of $B$ first, so we can use the
+ordered representation within $B$ alone. We fix two
+labels and the other positions, and we write $f(x,y)$ for their extended
+section and $\mathcal F$ for its two-label form. We take $x,y,z$ at the tips of
+three simple paths meeting only at their common endpoint $o$.
+We exchange the two holes in three moves,
+\[
+ (x,y)\ \longrightarrow\ (z,y)\ \longrightarrow\ (z,x)\ \longrightarrow\ (y,x) .
+\]
+We move the first hole from $x$ through $o$ to $z$, then the second from $y$
+through $o$ to $x$, and finally the first from $z$ through $o$ to $y$.
+Let $u,v,w$ be the immediate neighbors of $o$ on the arms
+toward $x,y,z$, respectively. The two spins originally at $o,w$
+occupy, in that order, the sites
+\[
+            (o,w)\ \longrightarrow\ (u,o)
+            \longrightarrow\ (o,v)\ \longrightarrow\ (w,o).
+\]
+Indeed a hole traversing an arm shifts each spin on that arm
+by a single step. The two opposite traversals restore every other
+spin, including those farther along the $z$ arm. Thus it is $w$,
+the first step from the center, that exchanges with $o$.
+Let $T_{ow}$ exchange these two spins. When we pull back the terminal amplitude, we therefore get
+\[
+ -T_{ow}f(x,y) ,
+\]
+where the minus
+sign comes from the ordered labels. The transport identity is valid
+even if the extended section vanishes at intermediate points. The spins at $o,w$ may be dummy
+spins. This does no harm, since every site carries a copy of $\C^2$ and the final test is $\|f(x,y)\|$.
+The paths have length at most $C_d s$. We telescope and use the Cauchy--Schwarz inequality, and we get
+\[
+ \| (I+T_{ow}) f(x,y)\|^2
+ \le C_d s\sum_{\text{steps on the route}}
+                 \| f(X')-U_{X'X}f(X)\|^2 .
+\]
+
+Now we repeat this with the same $x,y,o$ and a tip $z'$ whose arm starts at a different neighbor $w'$ of $o$.
+The sum of the three
+transpositions on $o,w,w'$ is three times the symmetric projection
+minus three times the alternating projection, and the latter vanishes
+on three copies of $\C^2$. The sum is therefore nonnegative, and we have
+\[
+ T_{ow}+T_{ow'}\ \ge\ -T_{ww'}\ \ge\ -I .
+\]
+Since
+$(I+T)^2=2(I+T)$ for each transposition $T$, the two left sides together satisfy, with $f=f(x,y)$,
+\[
+ \|(I+T_{ow})f\|^2+\|(I+T_{ow'})f\|^2=2\big\langle f,(2I+T_{ow}+T_{ow'})f\big\rangle\ \ge\ 2\|f\|^2 .
+\]
+
+We now average over the sites $x,y,o,z,z'$. Each step of the route is then used with small probability, and
+by Poincar\'e's inequality on $B^2$ we extend the bound to all positions of the two holes. We carry this out in Appendix~\ref{app:density}
+and obtain
+\begin{equation*}
+ \sum_{x,y}\|f(x,y)\|^2\ \le\ C s^2\,\mathcal F .
+\end{equation*}
+We sum over spectator positions and then over unordered label pairs.
+Each $\mathcal K_i$ occurs $m-1$ times and the squared state norm occurs
+$\binom m2$ times. For a normalized state we therefore have
+\[
+ (m-1)\,\langle K_B\rangle\ \ge\ \frac1{Cs^2}\binom m2 ,
+\]
+and the assertion follows.
+\end{proof}
+
+\section{The exchange cost of mobility}\label{sec:kinetic}
+
+A hole that moves freely makes the spins near it symmetric. If it goes once around a unit square, it permutes the three
+other spins cyclically. At small kinetic energy the state hardly changes on the way. The three spins are then nearly symmetric, and
+a bond between two of them carries little singlet weight. Lemma~\ref{lem:plaquette} makes this quantitative. Together with
+Lemma~\ref{lem:exclusion} it gives the energy scale of the projected model.
+
+For a normalized projected state we set
+\[
+ k=\langle K\rangle,\qquad D_{\rm ex}=A(\Lambda)-\sum_{\langle ij\rangle}\langle P_{ij}\rangle ,
+\]
+where the sum runs over unoriented bonds. The shifted excess above the undoped energy is then $k+JD_{\rm ex}$. On an open set we use
+the same definitions with the shift $2dh$, so every missing neighbor of a hole costs one
+unit. We write $p_x$ for the projection onto a vacancy at $x$.
+
+The deficit $D_{\rm ex}$ is nonnegative. To see this, we measure the vacancy set and fill it with arbitrary
+spins. The occupied spin pairs do not change, and the new pairs only add
+nonnegative singlet expectations. The sum after the filling is at most $A(\Lambda)$, so the sum before it is at most $A(\Lambda)$ too.
+
+\begin{lemma}\label{lem:plaquette}
+For $b\ge1$, with $L\ge 20(b+2)$ on a torus,
+\[
+ \sum_x\sum_{\{i,j\}\subset x+[-b,b]^d:\ i\sim j}
+       \langle p_x P_{ij}\rangle \le C b^{d+2} k .
+\]
+The estimate holds on an open set with the preceding boundary cost
+and no condition on its size.
+\end{lemma}
+\begin{proof}
+We use the ordered representation of Section~\ref{sec:exclusion} and let one hole move. We fix the positions of the other
+holes, place dummy spins on their sites and extend the amplitude by zero there. In the open case we
+extend in the same way to the infinite lattice, or just to a sufficiently large box, with a fixed exterior spin
+configuration. When the moving hole is at $x$, we write $v_x$ for the spin vector, including any purifying
+register. For a neighbor $y$ we write $U_{yx}$ for transport of the
+spin at $y$ to $x$. The energy of the moving label is then
+\[
+ \sum_{\langle x,y\rangle}\|v_y-U_{yx}v_x\|^2 ,
+\]
+where the sum runs over unoriented bonds and includes the cost at a blocked
+neighbor. We keep external dummy factors in a fixed order.
+
+Next we choose a route for the hole. If the bond contains $x$, then $p_xP_{ij}=0$. We can therefore fix two nonzero offsets of $i$ and $j$ from $x$, and we take a unit square
+containing the bond. As the entrance we choose a corner other than $i,j$, and we use $x$ itself if it lies on the square. We route the hole
+to the entrance without touching the other three corners, send it once around
+the square and retrace the entrance path. Such a route of length
+$C b$ exists. Off the square, we approach it along a coordinate path
+and detour on the surrounding one-site frame to reach an exterior
+neighbor of the entrance. In higher dimensions we can first reach
+the plane of the square outside its four sites. If necessary, we move one step
+outwards in that plane's coordinates before we enter the plane.
+The whole route fits in a non-wrapping chart, and we use the same translated
+route for each $x$, irrespective of the spectators.
+
+The net transport along the route is a cyclic permutation $V$ of the three spins at the corners other than the entrance.
+The cyclic average $(1+V+V^2)/3$ is the sum of the symmetric and the alternating
+projection, and the alternating subspace on three copies of $\C^2$ is zero. Hence every vector that is invariant under $V$ is totally symmetric,
+and $P_{ij}$ vanishes on it. On the orthogonal complement the eigenvalues of $V$ are the
+two nontrivial cube roots of unity $\omega$, and $|1-\omega|^2=3$. We therefore have
+\[
+ \|P_{ij}v_x\|^2\ \le\ \tfrac13\,\|(1-V)v_x\|^2 .
+\]
+
+Let $x=x_0,x_1,\dots,x_n=x$ be the positions of the hole along the route, with $n\le Cb$. We telescope and use the Cauchy--Schwarz inequality, and we get
+\[
+ \|(1-V)v_x\|^2\ \le\ n\sum_{m=1}^{n}\|v_{x_m}-U_{x_mx_{m-1}}v_{x_{m-1}}\|^2 .
+\]
+The routes for different $x$ are translates of each other. For each step index $m$, the sum over $x$ is therefore at most twice the moving energy.
+This remains true if a spectator blocks a step, since the extended amplitude is zero there. With $i$ and $j$ moving along with $x$, we obtain
+\[
+ \sum_x\|P_{ij}v_x\|^2\ \le\ C b^2\sum_{\langle x,y\rangle}\|v_y-U_{yx}v_x\|^2 .
+\]
+At starting configurations where another vacancy meets the bond,
+the actual singlet test is zero, so the bound also holds there. Finally we sum over the $O(b^d)$ offsets,
+over spectators and over the moving label, and this proves the estimate.
+\end{proof}
+
+\begin{proposition}\label{prop:crossover}
+For $R$ sufficiently large, $L\ge C_d R$ and $1\le h\le N$,
+\[
+ c_d h\max\{R^{-2},\delta^{2/d}\}\le
+ F_h-F_0+2dh \le C_d h\max\{R^{-2},\delta^{2/d}\}.
+\]
+\end{proposition}
+\begin{proof}
+We begin with the lower bound. For $h\ge2$ we partition the torus into $n^d$ boxes with
+$n=\lfloor(h/2)^{1/d}\rfloor$ and divide each axis as equally as
+possible. There are at most $h/2$ boxes. In every configuration, at least $h/2$ holes are therefore in boxes with at least two
+holes. The maximal side is at most
+$C_d\delta^{-1/d}$, and by Lemma~\ref{lem:exclusion} we have
+\[
+ k\ \ge\ c_d h\delta^{2/d} .
+\]
+For $h=1$ the $R^{-2}$ bound will suffice, since $\delta^{2/d}=L^{-2}\le CR^{-2}$.
+
+Now we partition into boxes of sides between $b=\lfloor R\rfloor$
+and $2b$, and we let $Y$ count those that contain a vacancy. The difference $h-Y$ is at most the number of holes in boxes with at least two holes. By the same
+lemma we get
+\[
+ \E Y\ \ge\ h-Cb^2 k .
+\]
+To compare exchange energies we measure the positions of the holes. In each box that contains a hole we then replace the whole
+interior by disjoint singlet dimers and fill any remaining sites with
+spins. For each such box we have at least $c b^d$ dimers and cut at most
+$C b^{d-1}$ bonds, and all other spin marginals are
+unchanged. Before the replacement, the expected internal singlet sum on these boxes
+is at most $C b^{d+2} k$. This is Lemma~\ref{lem:plaquette} with $2b$,
+since each box has a hole and the singlet tests commute with vacancy
+measurements. The output is an undoped trial state, so for large $R$ we have
+\[
+   D_{\rm ex}\ \ge\ (c b^d-Cb^{d-1})\,\E Y-C b^{d+2}k\ \ge\ c' b^d h-C' b^{d+2}k.
+\]
+Hence either $k\ge c'' h/b^2$ or $D_{\rm ex}\ge c'' b^d h$. Since
+$J=R^{-d-2}$, we get $k+JD_{\rm ex}\ge c_d hR^{-2}$ in both cases.
+
+For the upper bound we take $h$ disjoint cubes of side
+\[
+ s=\max\big(1,\lfloor\min(R,\delta^{-1/d}/3)\rfloor\big) .
+\]
+They fit into the torus, because $\lfloor L/s\rfloor\ge h^{1/d}$ if $s>1$.
+In each cube we take one hole in a fully polarized background
+with the first Dirichlet wave function, in the gauge of
+Section~\ref{sec:exclusion}. By the product sine test its shifted kinetic cost is at most
+$C/s^2$. Outside the cubes we take an undoped exchange maximizer. Cross hopping averages to zero by particle number.
+The loss of exchange is at most the number of bonds meeting these
+cubes, hence at most $Chs^d$. Together we obtain
+\[
+ F_h-F_0+2dh\ \le\ \frac{Ch}{s^2}+CJhs^d\ \le\ C_dh\max\{R^{-2},\delta^{2/d}\} .
+\]
+\end{proof}
+
+\section{Local comparison and localization of the holes}\label{sec:transfer}
+
+We now compare $E_h$ with $F_h$. In a region $B$, a local rotation turns the Hubbard model into the projected model with an
+error of order
+\[
+ |B|/U^2+h/U
+\]
+(Lemma~\ref{lem:density}). On the whole torus this error grows with the volume. We therefore localize the
+holes first, so that only a region with volume proportional to $h$ matters. The lower bound has one more difficulty. In the Hubbard
+model the number of empty sites is not conserved, because pairs of a hole and a doublon appear and disappear. We replace the $h$ holes by
+tagged vacancies, whose number is conserved. Section~\ref{sec:winding} shows that the tagged energy is at most $O(h/U)$ above $E_h$.
+
+\paragraph{Tagged vacancies.}
+We write $G$ for the lowest energy of $H$ without a restriction on the electron
+number. We also need an auxiliary operator with $m$ tagged vacancies.
+It acts on a direct sum over unordered sets $X$ of $m$ tagged vacancies.
+The fiber at $X$ is the physical Fock space with each site in $X$
+empty and no number restriction on the complement, and the diagonal
+block is
+\[
+ mU/2+H_{\Lambda\setminus X} .
+\]
+Off the diagonal, a mark
+may exchange with an adjacent single spin by the actual physical hop
+including its sign, and the mark moves to the new vacancy. There are
+no other blocks. We write $T_m$ for the bottom of this operator, with $T_0=G$.
+
+We use $E_h(B),G(B),T_h(B),F_h(B)$ on an induced subgraph $B$
+with open boundary, and we suppress the argument on the torus.
+In this section $C$ can depend on $d$, and all estimates hold for $U$
+sufficiently large in terms of $d$.
+
+\paragraph{Half filling.}
+On every $B$ as above and for every $U>0$, the unrestricted minimum is attained
+at half filling:
+\[
+ G(B)=E_0(B).
+\]
+Grover \cite[Eq.~(2)]{Grover} proved this for $U>4(1+\sqrt2)d$. Appendix~\ref{app:density} gives a short proof for all $U>0$ by
+the reflection method of Lieb \cite{Lieb}. In particular, we can put the exterior of any set
+in an unrestricted ground state with exactly one electron per
+site on average over that exterior.
+
+\subsection{A local rotation and the spin state}
+
+\begin{lemma}\label{lem:density}
+For $n=|B|$ and $0\le h\le n$,
+\begin{align}
+ |E_h(B)-Uh/2-F_h(B)|&\le C(n/U^2+h/U), \label{eq:densE}\\
+ |T_h(B)-Uh/2-F_h(B)|&\le Cn/U^2. \label{eq:densT}
+\end{align}
+On the torus, for every physical ground state at deficit $h$ there
+is a projected state at deficit $h$ with energy at most
+$F_h+C(N/U^2+h/U)$. The expectations of the translation average
+of any fixed local spin observable in these two states differ by
+at most $C_{\mathrm{obs}}/U$.
+\end{lemma}
+
+The proof rests on one local rotation, as in the strong-coupling expansions
+of \cite{HarrisLange,MGY}. We describe it here and finish the proof in
+Appendix~\ref{app:density}.
+
+We treat the two Hamiltonians together. We realize the unordered tags
+by an extra binary variable at each site, with a mark allowed only
+on a vacant site. A transfer of the mark includes the physical
+hop from a singly occupied neighbor and carries its full fermionic
+sign. The summands are even two-site operators on this constrained
+space, and disjoint summands commute. This realizes the direct sum
+over sets of marked sites. For the physical Hamiltonian we use no marks.
+
+Let $N_{\rm def}$ count unmarked defects, meaning empty or doubly occupied
+unmarked sites, and let $N_{\rm dbl}$ count doublons. In the physical sector we have
+\[
+ N_{\rm def}=h+2N_{\rm dbl} .
+\]
+In the tagged problem there are $h$
+marks, and the number of electrons is unrestricted. We write $H_0$
+for the on-site energy, so that
+\[
+ H_0=\tfrac U2N_{\rm def}\ \ \text{in the physical problem},\qquad
+ H_0=\tfrac U2(h+N_{\rm def})\ \ \text{in the tagged one}.
+\]
+We split the signed kinetic operator on
+each bond according to the change $0,2,-2$ in $N_{\rm def}$, with sums
+$V_0,V_+,V_-$, respectively. All tag moves belong to $V_0$.
+Now we set $S=(V_+-V_-)/U$, and we have
+\[
+ S^*=-S,\qquad [S,H_0]=-(V_++V_-) .
+\]
+The rotation therefore removes the hops that create or
+remove a pair, to first order in $1/U$: for either Hamiltonian $H$,
+\begin{equation}\label{eq:rotH}
+ e^S H e^{-S}
+ = H_0+V_0+U^{-1}[V_+,V_-]+[S,V_0]+\mathcal R,
+ \qquad \|\mathcal R\|\le C n/U^2 .
+\end{equation}
+We extend $P_{ij}$ by zero unless both sites carry a single spin. The first
+commutator is the exchange energy, up to errors at the defects. As quadratic
+forms we have
+\begin{equation}\label{eq:rotation-errors}
+ -CN_{\rm def}\ \le\ [V_+,V_-]+4\sum_{\langle ij\rangle\subset B}P_{ij}
+ \ \le\ CN_{\rm def} .
+\end{equation}
+We prove these two formulas and compare the energies in Appendix~\ref{app:density}. For the
+upper bounds we rotate a projected ground state. For the lower bounds we rotate a
+ground state and replace its defects by single spins. In the tagged case the on-site energy absorbs every error
+proportional to $\langle N_{\rm def}\rangle$. In the physical case it absorbs those proportional to
+$\langle N_{\rm dbl}\rangle$, and the $h$ vacancies leave the term $h/U$ in \eqref{eq:densE}.
+
+\subsection{Changing the count and cutting bonds}
+
+\begin{lemma}\label{lem:adjacent}
+Let $B$ be an induced subgraph of $\Lambda$ with open boundary, or
+$B=\Lambda$. For $0\le j<|B|$ the unrestricted tag energies satisfy
+\begin{equation}\label{eq:adjacent}
+ \left|T_{j+1}(B)-T_j(B)-U/2\right|\le C .
+\end{equation}
+\end{lemma}
+
+For the proof we add or remove one mark at a site chosen at random among the eligible sites, and reset that site. Only the at most
+$2d$ bonds at the chosen site change, so the change of the energy is $O(1)$. Details are in Appendix~\ref{app:density}.
+
+For a vertex set $B$ let $\partial B$ be the cut bonds and
+$B^c=\Lambda\setminus B$. We have
+\begin{equation}\label{eq:cutG}
+ 0\le G(B)+G(B^c)-G\le C|\partial B|/U .
+\end{equation}
+This also follows by resetting single sites (Appendix~\ref{app:density}): in an unrestricted ground state each site has a defect with
+probability $O(U^{-2})$, so each bond that we cut has energy $O(1/U)$.
+
+\subsection{A bound per hole}
+
+\begin{proposition}\label{prop:sparse}
+Put $b_h=Uh/2+F_h-F_0$. For all $1\le h\le N$,
+\begin{equation}\label{eq:sparse}
+ T_h-G\ge b_h-ChU^{-2/(d+1)},\qquad
+ E_h-E_0\le b_h+ChU^{-2/(d+1)} .
+\end{equation}
+\end{proposition}
+
+We prove this in Appendix~\ref{app:density}. We localize the holes in a union $B$ of at most $h$ cubes of side
+$\ell$, and this costs $Ch/\ell^2$. When we cut $B$ out of the torus, we pay $C|\partial B|/U$. Finally
+Lemma~\ref{lem:density} on $B$ costs $C(|B|/U^2+h/U)$. Since we have
+\[
+ |\partial B|\le Ch\ell^{d-1},\qquad |B|\le Ch\ell^d ,
+\]
+the total error is at most
+\[
+ Ch\Big(\frac1{\ell^2}+\frac{\ell^{d-1}}U+\frac{\ell^d}{U^2}+\frac1U\Big) .
+\]
+The choice
+$\ell=\lceil U^{1/(d+1)}\rceil$ balances the first two errors, and the others are smaller.
+
+\section{A charge-sector bound by coherent propagation of vacancies}
+\label{sec:winding}
+
+\begin{proposition}\label{prop:winding}
+Let $B$ be an induced subgraph of $\Lambda$ with open boundary, or
+$B=\Lambda$. For all sufficiently large $U$, uniformly in $L$, $B$ and
+$1\le h\le |B|$,
+\[
+                         E_h(B)\ge T_h(B)-C_d h/U .
+\]
+\end{proposition}
+
+We give the proof in Appendix~\ref{app:winding}, where we follow the charges in imaginary time. When we expand the trace
+\[
+ \Tr e^{-\beta H} ,
+\]
+holes and doublons draw curves, as in Grover's work \cite[Eqs.~(4)--(5)]{Grover}. Holes move forward in time and
+doublons backward, and in the sector with $h$ missing electrons the curves wind around the time circle $h$ times in total.
+For most of the time a winding curve is a single hole, and the sum over these parts gives exactly the motion of the tagged vacancies.
+Where a curve turns back, there are at least three defects at the same time. Such an excursion costs an energy of order $U$, and
+the sum over all excursions gives the error $h/U$.
+
+Two points need care. The holes are fermions, so the sum has to keep the signs of their exchanges. One hole may also
+make an excursion while the others keep moving, and the total cost must still be linear in the number of holes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+We combine Proposition~\ref{prop:winding} for $B=\Lambda$, the equality $G=E_0$ and both inequalities
+in \eqref{eq:sparse}, and we get
+\[
+ \big|E_h-E_0-Uh/2-(F_h-F_0)\big|\ \le\ ChU^{-2/(d+1)} .
+\]
+The error per hole
+is $o(R^{-2})$. Thus Proposition~\ref{prop:crossover}
+applies to the physical energies with adjusted constants.
+\end{proof}
+
+Theorem~\ref{thm:droplet} will show that two holes bind when $L$ is much larger than
+$R$. On small tori the sign is opposite.
+
+\begin{corollary}[Two holes on small tori]\label{cor:small}
+There are $\kappa_d,c_d>0$ such that for all sufficiently large $U$ and
+all even $L$ with $4\le L\le\kappa_dR$,
+\[
+ 2E_1-E_2-E_0\le-c_dL^{-2},\qquad 2F_1-F_2-F_0\le-c_dL^{-2}.
+\]
+At $J=0$ the second inequality holds for every even $L\ge4$.
+\end{corollary}
+\begin{proof}
+The linear terms cancel, so the two left sides are $2X_1-X_2$ and $2Y_1-Y_2$.
+One hole in a fully polarized torus has kinetic cost zero. Therefore
+$Y_1\le JA(\Lambda)\le dJL^d$. For two holes the exchange deficit is nonnegative.
+We open the torus to a cube of side $L$. The bonds that this removes have nonnegative forms, so the kinetic
+cost does not increase, and Lemma~\ref{lem:exclusion} gives $Y_2\ge2cL^{-2}$.
+Since $J=R^{-(d+2)}$,
+\[
+ 2Y_1-Y_2\le L^{-2}\big[2d\,(L/R)^{d+2}-2c\big]\le-cL^{-2}
+\]
+if $\kappa_d$ is small. At $J=0$ the first term is absent. For the Hubbard model,
+Lemma~\ref{lem:density} on the torus gives
+$|X_h-Y_h|\le C(L^d/U^2+1/U)$ for $h\le2$. Here
+$U=4R^{d+2}\ge4\kappa_d^{-(d+2)}L^{d+2}$, so this error is at most
+$C\kappa_d^{d+2}L^{-2}$. We decrease $\kappa_d$ once more.
+\end{proof}
+
+\section{Determining the one-hole energy}\label{sec:ball}
+
+Lemma~\ref{lem:plaquette} gives only the order of the cost. For the constant we must know how much volume
+the hole uses, although nothing in the state marks the boundary of that volume. We find this volume
+by a measurement that keeps the sharp kinetic constant.
+
+First we note that $A(B)/|B|$ tends to the number $a$ of Section~1.1 on growing
+boxes of bounded aspect ratio, tori and lattice dilates of a ball, and that $a>0$.
+We tile $B$ by cubes $Q_i$ of a fixed side $l$ so that only a vanishing
+fraction stays uncovered. Then
+\[
+ \sum_iA(Q_i)\ \le\ A(B)\ \le\ \sum_iA(Q_i)+O(|B|/l)+o(|B|).
+\]
+The lower bound comes from a product trial state, and the error in the upper bound counts the bonds
+that lie in no cube. Letting $l$ grow, we get existence and shape independence.
+The same bounds give $A(Q)/|Q|=a+O(1/l)$ for a cube $Q$ of side $l$.
+The same rate for rectangles of comparable sides follows by tiling
+large cubes by those rectangles. Disjoint dimers show that $a>0$.
+
+\subsection{Measuring local exchange}
+We tile an open cube or torus by cells $B_i$ with sides in $[l,2l]$
+and use the commuting observables
+\[
+     A_i=|B_i|^{-1}\sum_{\langle x,y\rangle\subset B_i}P_{xy}.
+\]
+They commute with the vacancy set. Their spectrum lies in
+$[0,a+C/l]$, since filling the vacancies with arbitrary spins does not lower the
+singlet sum. We choose a real smooth $g$ supported in $[-1,1]$
+with $\int g^2=1$. For readings $s=(s_i)$ we use the operators
+\[
+    M_s=\prod_i\eta^{-1/2}g((s_i-A_i)/\eta),\qquad
+    \int M_s^*M_s\,\dd s=I.
+\]
+On a normalized purification $\psi$ the readings have the density
+$\|M_s\psi\|^2$. We write $\langle\cdot\rangle_s$ for the conditional
+expectation in the normalized output, and we set
+\[
+ v_s(x)=\langle p_x\rangle_s^{1/2} .
+\]
+The gradient $\nabla_{\rm lat}$ has
+one difference per positive coordinate direction, and in the open case we extend
+$v_s$ by zero. We put $i(x)=i$ on $B_i$.
+
+\begin{lemma}\label{lem:measurement}
+With $k=\langle K\rangle$ in the input and $L\ge 100 l$ in
+the periodic case,
+\begin{align}
+ \big(\E\|\nabla_{\rm lat}v_s\|_2^2\big)^{1/2}
+ &\le (\E\langle K\rangle_s)^{1/2}
+ \le \sqrt k+C\sqrt h/(\eta l^d),\label{eq:measuregrad}\\
+ \E\sum_x v_s(x)^2 |s_{i(x)}|
+ &\le C l^2 k+\eta h. \label{eq:measurehole}
+\end{align}
+Also $|\langle A_i\rangle_s-s_i|\le\eta$. For a fixed local spin
+test of bounded norm, the expectation after forgetting the readings
+differs from its original value by $O_{\rm test}(1/(\eta l^d))$.
+The constants are uniform under translation.
+\end{lemma}
+The proof is in Appendix~\ref{app:limits}. For \eqref{eq:measuregrad}, one move of a hole changes the average $A_i$ of a cell only by
+$O(l^{-d})$, which is small compared with the width $\eta$ of the measurement. For \eqref{eq:measurehole}, the reading of a cell differs from its
+singlet density by at most $\eta$, and Lemma~\ref{lem:plaquette} bounds the singlets near a hole.
+
+For the rest of the paper we fix
+\[
+ l=\lfloor R^{(d+1)/(2d)}\rfloor,\qquad
+ \eta=(R/l^d)^{1/2}.
+\]
+Then
+\[
+ l=o(R),\qquad \eta=o(1),\qquad R/(\eta l^d)=o(1).
+\]
+By the first property few vacancies lie in cells with a large reading, see
+\eqref{eq:measurehole}. By the second the readings are sharp. By the third the measurement
+adds less kinetic energy than the scale $R^{-2}$, see \eqref{eq:measuregrad}.
+
+\subsection{A free domain in the continuum}
+The scalar variational principle we need is
+\begin{equation}\label{eq:FK}
+  \int_{\R^d}|\nabla u|^2+a|\{u>0\}|\ \ge\
+  C_1=\min_{r>0}\big\{\lambda_1(B_r)+a|B_r|\big\},
+\end{equation}
+for $u\ge0$ in $H^1(\R^d)$ with $\|u\|_{L^2}=1$ and bounded support, where
+$B_r$ is the Euclidean ball of radius $r$ and the eigenvalues
+are Dirichlet eigenvalues of $-\Delta$. This is the Faber--Krahn
+inequality \cite{Faber,Krahn1925,Krahn1926}, minimized over the
+volume of the support. Indeed, the symmetric decreasing rearrangement of $u$ has
+the same $L^2$ norm and the same volume of support, and its Dirichlet energy is
+not larger \cite[Lemma~7.17]{LiebLoss}. It belongs to $H^1_0(B_r)$ for the ball
+with $|B_r|=|\{u>0\}|$. The minimizing radius in
+\eqref{eq:FK} is unique by $\lambda_1(B_r)=r^{-2}\lambda_1(B_1)$.
+We write $\mathcal D$ for the minimizing ball centered at zero.
+
+\begin{proposition}\label{prop:ball}
+On an open cube of side $MR+O(1)$ for fixed $M>0$, every sequence of
+normalized projected one-hole states satisfies
+\[
+             \liminf R^2(k+JD_{\rm ex})\ge C_1 .
+\]
+Suppose the scaled cube contains $\overline{\mathcal D}$ with
+positive clearance, the limsup is at most $C_1$, and the hole
+lies in $D=R\mathcal D\cap\Z^d$ with probability tending to one.
+Then the original rescaled vacancy density converges in $L^1$
+to $\phi^2$, for $\phi$ the normalized positive first mode on
+$\mathcal D$ extended by zero. Moreover
+\[
+ R^2 k\longrightarrow\int|\nabla\phi|^2,\qquad
+ R^{-d}D_{\rm ex}\longrightarrow a|\mathcal D|.
+\]
+\end{proposition}
+\begin{proof}
+It suffices to treat bounded scaled costs. We make the measurement
+of Lemma~\ref{lem:measurement} and pass to the rescaled mesh $1/R$. On this mesh we use the piecewise constant functions
+\[
+ u_s=R^{d/2}v_s ,
+\]
+extended by zero. We set $\tau_R=(l^2/R^2+\eta)^{1/2}$ and write $B_s$ for the rescaled union of cells with
+$s_i\le\tau_R$.
+Since $R^2k$ is bounded, we get from \eqref{eq:measurehole} that
+\[
+ \E\int_{B_s^c}u_s^2\ \le\ \frac{Cl^2k+\eta}{\tau_R}\ \le\ C\tau_R=o(1).
+\]
+With $\nabla_R$ the forward
+difference quotient on this mesh we have separately
+\begin{equation}\label{eq:two-costs}
+ \E\|\nabla_R u_s\|_2^2\le R^2 k+o(1),\qquad
+ a\,\E|B_s|\le R^{-d}D_{\rm ex}+o(1).
+\end{equation}
+The first bound is \eqref{eq:measuregrad} on the scale $R$, since $R/(\eta l^d)=o(1)$.
+For the second bound we use $A(B_i)/|B_i|=a+O(1/l)$ and drop
+intercell bonds with error $O_M(R^d/l)$. On average, the measurement does not change the sum of internal singlet
+expectations in a cell. On a selected
+cell the conditional singlet sum per site is at most $\tau_R+\eta$, and
+the other cells contribute at least $-O(1/l)$ per site. We therefore have
+\[
+ D_{\rm ex}\ \ge\ \E\sum_{i:\,s_i\le\tau_R}|B_i|\,\big(a-\tau_R-\eta\big)-O_M(R^d/l) ,
+\]
+and this is the second bound, because $\tau_R$, $\eta$ and $1/l$ tend to zero.
+
+We first take fixed readings and pass to the limit. Then we average over the readings.
+We consider any deterministic outcomes for which the sum of the two
+costs on the left of \eqref{eq:two-costs}, before averaging, is bounded and the outside mass vanishes in the limit.
+By telescoping and by splitting
+fractional mesh shifts we have, for every translation $y$,
+\[
+ \|u_s(\cdot+y)-u_s\|_2\ \le\ C(|y|+R^{-1})\,\|\nabla_R u_s\|_2 .
+\]
+By the compactness criterion for
+translations on a bounded domain, $u_s$ converges along a subsequence strongly in $L^2$ to a
+nonnegative function $u$ of unit $L^2$ norm. When we test differences against
+smooth functions, we also get weak convergence of the gradients to
+$\nabla u$. Along a further subsequence we have
+$\one_{B_s}\rightharpoonup^*\theta$ in $L^\infty$ on a fixed
+containing box, with
+\[
+ 0\le\theta\le1,\qquad \int(1-\theta)u^2=0 .
+\]
+Thus $\theta=1$ almost everywhere on $\{u>0\}$. By \eqref{eq:FK} the liminf cost is at least
+\[
+ \int|\nabla u|^2+a\int\theta\ \ge\ \int|\nabla u|^2+a|\{u>0\}|\ \ge\ C_1 .
+\]
+
+Now we average. By Markov's inequality, outside a set of readings of probability
+$o(1)$ we can impose a deterministic bound tending to zero on
+the leakage. On this set of good readings the cost is uniformly
+at least $C_1-o(1)$. Otherwise there would be a sequence of good readings with cost at most $C_1-\varepsilon$ for some $\varepsilon>0$.
+Its cost would be bounded, and this contradicts what we have just shown. Since $R^2 J=R^{-d}$, this proves the
+first claim.
+
+In the second case we also impose vanishing mass off the prescribed
+ball. The same argument allows this, since the measurement preserves
+the vacancy law on average. By the lower bound above and \eqref{eq:two-costs}, the sum of the measured costs
+converges to $C_1$ in mean absolute deviation. Equality in the limit
+requires $|\{u>0\}|=|\mathcal D|$ by uniqueness of the optimal
+volume. Since $u$ vanishes off $\overline{\mathcal D}$, equality
+in the Dirichlet principle there gives $u=\phi$. By lower semicontinuity and equality of
+the sum, both costs converge separately along every
+such optimal sequence, that is,
+\[
+ \|\nabla_R u_s\|_2^2\longrightarrow\int|\nabla\phi|^2,\qquad a|B_s|\longrightarrow a|\mathcal D| .
+\]
+Thus $u_s\to\phi$ in probability in $L^2$, and
+$\E u_s^2\to\phi^2$ in $L^1$ since the functions have norm one.
+This is the original vacancy profile. When we apply the two lower
+bounds to expectations and use equality of the limiting total
+cost, we get the final assertions.
+\end{proof}
+
+\subsection{Removing the box and binding two holes}\keepwithnext
+
+\paragraph{One hole, lower bound.}
+We take one hole on a torus with $L/R\to\infty$ and localize its
+position by the translated cutoffs of Appendix~\ref{app:density}
+at side $\lceil MR\rceil$. This costs $O((MR)^{-2})$.
+In the selected branch, crossing hopping has expectation zero,
+and we lose $O(J(MR)^{d-1})$ when we cut the exchange. The undoped
+maximum dominates the sum of the separate maxima. Let $(k+JD_{\rm ex})_M$ be the
+smallest shifted excess of one hole on the open cube. Then we have
+\[
+ Y_1\ \ge\ (k+JD_{\rm ex})_M-\frac{C}{(MR)^2}-CJ(MR)^{d-1} .
+\]
+We multiply by $R^2$ and apply Proposition~\ref{prop:ball}. The last term tends to zero,
+because
+\[
+ R^2J(MR)^{d-1}=M^{d-1}/R .
+\]
+Then we send $M$ to infinity, and by
+Theorem~\ref{thm:transfer} we get the physical one-hole bound.
+
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[x=6.6cm,y=1.35cm,font=\footnotesize]
+\def\binding#1#2#3#4#5#6#7{% dimension, weight kinetic, weight exchange, power, ratio sum, minimum two, minimizer two
+  \draw[->] (0.5,0.8) -- (2.0,0.8) node[below=3pt] {$r/r_*$};
+  \draw[->] (0.5,0.8) -- (0.5,3.55); \node[rotate=90] at (0.36,2.1) {cost$/C_1$};
+  \foreach \tick in {1,2,3} \draw (0.49,\tick) -- (0.51,\tick) node[left=2pt] {$\tick$};
+  \foreach \tick in {1,1.5} \draw (\tick,0.77) -- (\tick,0.83) node[below=3pt] {$\tick$};
+  \draw[openline,dashed] (0.5,2) -- (1.95,2) node[right,text=black] {$2C_1$: two separate holes};
+  \draw[openline,dashed] (0.5,1) -- (1.95,1) node[right,text=black] {$C_1$: one hole};
+  \draw[openline,very thick,domain=0.52:1.75,samples=80,smooth] plot (\x,{#2/(\x*\x)+#3*\x^#4});
+  \draw[provedline,very thick,domain=0.80:1.75,samples=80,smooth] plot (\x,{#2*#5/(\x*\x)+#3*\x^#4});
+  \fill[openline] (1,1) circle[radius=2pt];
+  \fill[provedline] (#7,#6) circle[radius=2pt];
+  \node[anchor=west,font=\small\bfseries] at (0.42,3.85) {#1};
+}
+\begin{scope}
+  \binding{(a) $d=2$}{0.5}{0.5}{2}{3.5387}{1.8812}{1.3716}
+  \node[provedline,anchor=south] at (1.3716,3.05) {two holes in one ball: minimum $1.881\,C_1$}; \draw[provedline,->] (1.3716,3.06) -- (1.3716,1.97);
+\end{scope}
+\begin{scope}[yshift=-5.6cm]
+  \binding{(b) $d=3$}{0.6}{0.4}{3}{3.0457}{1.9508}{1.2495}
+  \node[provedline,anchor=south] at (1.2495,3.15) {two holes in one ball: minimum $1.951\,C_1$}; \draw[provedline,->] (1.2495,3.16) -- (1.2495,2.04);
+\end{scope}
+\end{tikzpicture}%
+\caption{Why two holes bind. The lower curve is the cost $\lambda_1(B_r)+a|B_r|$ of one hole in a ferromagnetic ball of radius
+$r$, in units of its minimum $C_1$. The upper curve is the cost $\lambda_1(B_r)+\lambda_2(B_r)+a|B_r|$ of two polarized holes that share
+one ball. Its minimum lies below $2C_1$, the cost of two separate balls. To leading order, the true energy of two holes is at most this minimum. In these
+units the curves do not depend on $a$.}
+\label{fig:binding}
+\end{figure}
+
+\paragraph{One and two holes, upper bound.}
+For $j=1,2$ and any fixed ball $B$ we use a fully spin-up state
+in $B_R'=RB\cap\Z^d$ and remove the top $j$ hopping levels.
+The full spin-up band has trace zero and is symmetric about zero
+by bipartiteness. When we remove the top $j$ levels, the energy is therefore minus their sum. With the
+shift $2dj$, the kinetic cost is the sum of
+the first $j$ discrete Dirichlet eigenvalues (diagonal $2d$). We
+sample smooth compactly supported approximations to the first
+$j$ modes and apply the min--max principle to their Gram and
+energy matrices. In this way we see that the scaled limsup of this sum is at most
+\[
+ \sum_{i=1}^j\lambda_i(B) .
+\]
+Outside the ball we use an undoped ground state in each
+model. In the projected model the loss of exchange is at most
+\[
+ J\big(A(B_R')+|\partial B_R'|\big) .
+\]
+For Hubbard we use the undoped cutting
+estimate \eqref{eq:cutG} and \eqref{eq:densE} on the ball, and we bound
+the exterior energy minus $E_0$ by
+\[
+ JA(B_R')+O\big(|\partial B_R'|/U+|B_R'|/U^2\big) .
+\]
+By the unit shell bound the boundary sizes are $O_B(R^{d-1})$.
+This proves in both models that the limsup of the scaled shifted
+excess is at most
+\[
+                     \sum_{i=1}^j\lambda_i(B)+a|B| .
+\]
+For $j=1$ and $B=\mathcal D$ the vacancy of the trial state lies in $D$. The bound can therefore
+also be used with the pin of Section~\ref{sec:pin}.
+
+\paragraph{Two holes bind.}
+For $\sigma>0$ the minimum of $\sigma r^{-2}+a|B_1|r^d$ over $r>0$ is
+a constant multiple of $\sigma^{d/(d+2)}$. For $j=2$ the minimum over
+the radius is therefore
+\begin{equation}\label{eq:twohole}
+ \Big(1+\frac{\lambda_2(B_1)}{\lambda_1(B_1)}\Big)^{d/(d+2)}C_1
+ \approx\begin{cases}1.881\,C_1,&d=2,\\ 1.951\,C_1,&d=3\end{cases}
+\end{equation}
+(Figure~\ref{fig:binding}). It is strictly below $2C_1$ because
+\[
+        1+\lambda_2(B_1)/\lambda_1(B_1)<2^{1+2/d}.
+\]
+For $d=2$ the first two eigenvalues of $B_1$ are $j_{0,1}^2$ and $j_{1,1}^2$, with the Bessel zeros
+$j_{0,1}=2.4048\ldots$ and $j_{1,1}=3.8317\ldots$. For $d=3$ they are $\pi^2$ and $x_1^2$, where
+$x_1=4.4934\ldots$ is the smallest positive root of $\sin x=x\cos x$. Hence
+\[
+ 1+\frac{\lambda_2(B_1)}{\lambda_1(B_1)}=
+ \begin{cases}3.538\ldots<4=2^{1+2/2},&d=2,\\ 3.045\ldots<3.174\ldots=2^{1+2/3},&d=3.\end{cases}
+\]
+Since $2E_1-E_2-E_0=2X_1-X_2$, this proves the lower bounds on the binding energies and
+\eqref{eq:bindingnumber}. The upper bound follows from the one-hole
+asymptotic and the nonnegative shifted two-hole excess from
+Theorem~\ref{thm:transfer}.
+
+
+\section{Pinning the vacancy and measuring the total spin}\label{sec:pin}
+
+With a pin we can describe the droplet itself. The potential has depth $\lambda R^{-2}$, which is of the same order as the
+excess energy of the hole. It keeps the hole in $D$ and does not change the optimal shape. The proof has three steps. First, the
+vacancy lies in $D$ with probability tending to one. Second, we cut out a state on a cube around $D$ whose energy is optimal
+to leading order, and Proposition~\ref{prop:ball} gives the density of the vacancy. Third, this state has almost no kinetic
+energy beyond that of the scalar problem, so the spins hardly change when the vacancy moves. Loops as in
+Lemma~\ref{lem:plaquette} then show that almost all pairs of spins in $D$ are in a triplet state, and the total spin is
+nearly maximal.
+
+We work at deficit one with the additional potential
+$V=-\lambda R^{-2} N_D$, where $N_D=\sum_{i\in D}(1-n_i)$
+and $\lambda>0$ is fixed. Take $R\to\infty$ and $L/R\to\infty$.
+Let $B$ be a concentric cube of side $\lceil MR\rceil$, with
+$M$ fixed large enough to leave a collar of width at least $R$
+around $D$. Write $n=|B|$. All constants below may depend on
+$M$ and $\lambda$. The argument applies to each ground vector
+and hence by linearity to all ground states.
+
+\subsection{The charge in the ball}
+
+We write $H'$ for the pinned Hamiltonian, $\psi$ for a normalized
+ground vector and $e$ for its energy, and we let $e_1$ denote the corresponding
+unpinned one-hole minimum, namely $E_1$ or $F_1$. When we combine the unpinned
+asymptotic with its polarized ball trial from Section~\ref{sec:ball}, we find that
+\begin{equation}\label{eq:trap}
+ e_1-\lambda R^{-2}\langle N_D\rangle_\psi
+ \le e\le e_1-\lambda R^{-2}+o(R^{-2}).
+\end{equation}
+In the projected model $N_D$ is a projection, so the vacancy lies
+in $D$ with probability tending to one, and we have
+\[
+ e=e_1-\lambda R^{-2}+o(R^{-2}).
+\]
+For the Hubbard model we prove the corresponding statement in Lemma~\ref{lem:pinhubbard} below.
+
+\subsection{A local state with the optimal energy}
+
+To isolate a local state on $B$, we pick a cutoff $0\le g_i\le 1$ that equals $1$
+on $D$ and on a collar of width $R/4$ around it, vanishes outside $B$ and within
+distance $R/4$ of $\partial B$ and varies by at most $C/R$ across nearest neighbors.
+From $g$ we form the bounded multiplier
+\[
+ W=\min\left\{1,\max\left\{0,\sum_i g_i(1-n_i)\right\}\right\},
+\]
+which satisfies $\|W\psi\|\to 1$. Even when a hop creates or removes two defects,
+it changes the value of $W$ by at most $C/R$. If we write $\psi_X$ for the part of
+$\psi$ in the occupation configuration $X$, then the double commutator expands as
+\[
+ \langle\psi,[W,[H',W]]\psi\rangle=-\sum_{X,Y}(W(X)-W(Y))^2\langle\psi_X,H'_{XY}\psi_Y\rangle ,
+\]
+and we claim that
+\begin{equation}\label{eq:pinIMS}
+ \langle W\psi,(H'-e)W\psi\rangle
+ =\tfrac12\langle\psi,[W,[H',W]]\psi\rangle=o(R^{-2}).
+\end{equation}
+In the projected model we can check \eqref{eq:pinIMS} right away, because exchange
+commutes with $W$ and only moves of the vacancy in the transition region
+contribute. Since each site has at most $2d$ neighbors and the squared jump of $W$
+along any edge is $O(R^{-2})$, the sum is bounded by $O(R^{-2})$ times the
+probability that the vacancy lies in the transition region or its one-site
+enlargement, which tends to zero.
+
+Still in the projected model, we set $u=W\psi$, so that the vacancy lies strictly
+inside $B$ and crossing hopping has zero expectation. On the complement $B^c$, the
+projected energy is at least $F_0(B^c)$ per unit squared norm, while the cut
+exchange bonds cost at most
+\[
+ J|\partial B|=O(R^{-3}).
+\]
+Since $F_0\le F_0(B)+F_0(B^c)$ and $V\ge-\lambda R^{-2}$, we combine these bounds
+with \eqref{eq:pinIMS} to obtain
+\begin{equation}\label{eq:pinbox}
+ \frac{\langle u,H_{tJ}(B)u\rangle}{\|u\|^2}
+ - F_0(B)+2d\le (C_1+o(1))R^{-2}.
+\end{equation}
+
+\begin{lemma}\label{lem:pinhubbard}
+For the Hubbard model, with probability $1-o(1)$ in $\psi$ there is exactly one defect in
+$B$, and it is a vacancy in $D$. The expected numbers of further vacancies and of doublons in $B$
+tend to zero. Moreover $e=e_1-\lambda R^{-2}+o(R^{-2})$, and there is a vector $u$ with $\|u-\psi\|\to0$
+that has one vacancy strictly inside $B$ and single occupation on all other sites
+of $B$ and satisfies \eqref{eq:pinbox}.
+\end{lemma}
+We defer the proof to Appendix~\ref{app:pin}, where we bound the part of $\psi$
+with two or more defects in $B$ through the on-site energy and recover the exchange
+energy by completing a square.
+
+In either model the normalized vector $u/\|u\|$ differs from $\psi$ by $o(1)$ in
+norm, and when we restrict it to $B$ we get a projected one-hole state whose vacancy
+lies in $D$ with probability $1-o(1)$. Once we apply Proposition~\ref{prop:ball} to
+\eqref{eq:pinbox}, we obtain both the density limit $|\phi|^2$ and saturation of
+the kinetic lower bound. Because $u/\|u\|$ is $o(1)$ close to $\psi$, this density
+limit carries over to physical vacancies in $B$ as well, and
+Lemma~\ref{lem:pinhubbard} controls the further vacancies and the doublons. Hence
+the net deficit has the same profile. Here we can choose $M$ arbitrarily large but fixed.
+
+\subsection{Alignment across the pinned ball}
+
+We now apply the spin transport of Section~\ref{sec:exclusion} to the normalized
+vector $u/\|u\|$ while keeping the exterior as an auxiliary factor. Write $f_x$ for
+its vector at vacancy $x$ and set $r_x=\|f_x\|$. We extend $r$ by zero and define
+a rescaled function equal to $R^{d/2}r_x$ on the mesh cell at $x/R$. Since the
+densities converge, the square-root inequality yields strong $L^2$ convergence of
+these rescaled functions to $\phi$. If we let $K_{\rm sc}(r)$ denote the scalar
+Dirichlet difference form including the missing neighbors, then
+Proposition~\ref{prop:ball} and the reverse triangle inequality give
+\[
+ \int|\nabla\phi|^2
+ \le \liminf R^2K_{\rm sc}(r)
+ \le \limsup R^2K_{\rm sc}(r)
+ \le \lim R^2\langle K\rangle_{u/\|u\|}
+ =\int|\nabla\phi|^2 .
+\]
+Here the first inequality is the weak lower bound for the rescaled forward
+differences. Because the norms match in the limit, weak convergence upgrades to
+strong $L^2$ convergence to $\nabla\phi$.
+
+Next we choose concentric balls $\mathcal D'\Subset\mathcal D''\Subset\mathcal D$,
+write $D'$ and $D''$ for their lattice dilates and set
+\[
+ w_x=\frac{f_x}{\phi(x/R)},\qquad x\in D''.
+\]
+On this compact interior $\phi$ is smooth and bounded away from zero, so the
+rescaled functions $r/\phi$ converge to $1$. When we combine the discrete product
+rule with the strong gradient convergence just proved, we see that their difference
+quotients converge to zero in $L^2$, so that
+\[
+ R^2\sum_{\langle xy\rangle\subset D''}
+ \left(\frac{r_y}{\phi(y/R)}-\frac{r_x}{\phi(x/R)}\right)^2\to0 .
+\]
+On each edge the angular contribution
+\[
+ \|f_y-U_{yx}f_x\|^2-(r_y-r_x)^2
+ =2(r_yr_x-\operatorname{Re}\langle f_y,U_{yx}f_x\rangle)
+\]
+is nonnegative, and its sum over edges is $o(R^{-2})$. When we pass to $w$, this
+contribution is divided by $\phi(y/R)\phi(x/R)$. Consequently we have
+\begin{equation}\label{eq:smalltransport}
+ \sum_{\langle xy\rangle\subset D''}\|w_y-U_{yx}w_x\|^2=o(R^{-2}).
+\end{equation}
+Because we divide by the continuum mode $\phi$, we do not need any lower bound on
+the discrete amplitudes.
+
+\begin{lemma}[Vacancy loops]\label{lem:loops}
+For all sufficiently large $R$ and all distinct $x,p,q\in D'$ there is a vacancy loop based at $x$, of length at most $C_dR$ and
+contained in $D''$, that permutes three spins by a three-cycle, including those originally at $p$ and $q$. For fixed
+$p-x$ and $q-x$ the loops can be chosen as translates of each other.
+\end{lemma}
+We prove Lemma~\ref{lem:loops} in Appendix~\ref{app:pin}: the vacancy carries the
+spin from $p$ next to $q$, goes once around a square and returns the same way.
+
+Let $V_x$ denote the net spin transport around this loop. As in
+Lemma~\ref{lem:plaquette}, its invariant subspace on the three spin-$1/2$ factors
+is their symmetric subspace, and the remaining eigenvalues have distance
+$\sqrt3$ from $1$. When we telescope along the loop using unitarity and
+Cauchy--Schwarz, we obtain
+\[
+ \|P_{pq}w_x\|^2\ \le\ \tfrac13\|(1-V_x)w_x\|^2\ \le\ CR\sum_{(y,z)\text{ on the loop}}\|w_z-U_{zy}w_y\|^2 .
+\]
+
+Now we fix distinct nonzero offsets $v$ and $v'$ and sum over the allowed starting
+vacancies $x$ with $p=x+v$ and $q=x+v'$ in $D'$. For each of the at most $C_dR$
+steps, the edge translates injectively as $x$ varies. By \eqref{eq:smalltransport} and
+the boundedness of $\phi$ we therefore have
+\[
+ \sum_{x:\ x,x+v,x+v'\in D'}
+ \|P_{x+v,x+v'} f_x\|^2
+ \le C R^2\sum_{\langle yz\rangle\subset D''}
+     \|w_z-U_{zy}w_y\|^2=o(1)
+\]
+uniformly over those offsets. There are $O(R^{2d})$ choices of the offsets, so after division by
+$|D|^2$ their total contribution tends to zero. We bound the omitted terms by the vacancy probability
+outside $D'$ plus twice the omitted volume fraction. Both bounds vanish when we take
+the successive limits $R\to\infty$ and $\mathcal D'\uparrow\mathcal D$.
+
+It follows that the average singlet probability over all pairs in $D$ tends to zero.
+On every occupied pair we have
+\[
+ \mathbf S_p\cdot\mathbf S_q=\frac14-P_{pq},
+\]
+while the single vacancy and the diagonal terms contribute $O(1/|D|)$ after
+normalization. In the state $u/\|u\|$ we therefore get
+\[
+ |D|^{-2}\Big\langle\Big(\sum_{p\in D}\mathbf S_p\Big)^2\Big\rangle
+ =\frac14-|D|^{-2}\sum_{p\ne q\in D}\langle P_{pq}\rangle+O(1/|D|)\ \longrightarrow\ \frac14 .
+\]
+Because the operator on the left is uniformly bounded in norm, the same limit holds
+in $\psi$. Since the total spin quantum
+number divided by $|D|$ is at most $1/2$, this limit shows that it tends in
+probability to $1/2$. No spin direction is
+selected by the pin.
+
+\section{Local coexistence at positive scaled hole density}\label{sec:phase}
+
+On the scale $R$ a ground state is described by two fields, the singlet density $s$ and the vacancy amplitude $u$. By
+Lemma~\ref{lem:plaquette} the holes stay where $s=0$, so that $su^2=0$ in the limit. A region with $0<s<a$ contains no holes. There we can replace
+the spins by an antiferromagnet and gain exchange energy. This leaves only the values $s=0$, the ferromagnet, and
+$s=a$, the antiferromagnet. The work is to make the replacement without changing the number of holes.
+
+We prove Theorem~\ref{thm:phase} along sequences $R\to\infty$, $L/R\to\infty$
+and $\delta R^d\to c$ with $0<c<1$. By diagonal selection this implies the iterated
+statement, because finite windows exhaust the local tests and at each fixed coupling
+we can take the torus as large as needed with the prescribed limiting density. We
+first pass to a subsequence that yields the desired translation-averaged spin limit.
+Since
+\[
+ \frac{N}{U^2}+\frac{h}{U}=o(NJ),
+\]
+Lemma~\ref{lem:density} lets us work in the projected model within $o(NJ)$ of its
+ground energy. Here the vacancy density tends to zero, and when we apply the spin
+comparison to $\mathbf S_i^2$ we see that the averaged single-occupation probability
+in the physical model tends to one as well.
+
+\subsection{Random fields on the scale \texorpdfstring{$R$}{R}}
+Throughout this section we measure energy in units of $NJ$, because
+\[
+ \frac h{R^2}=(\delta R^d)\,NJ .
+\]
+By Proposition~\ref{prop:crossover}, the projected input satisfies
+\[
+           k+JD_{\rm ex}\le (C c+o(1))NJ.
+\]
+When we apply Lemma~\ref{lem:measurement} on the torus, its averaged output still
+has energy within $o(NJ)$ of the minimum: by \eqref{eq:measuregrad} and
+$h/R^2\sim cNJ$ the kinetic increase is $o(NJ)$, while we only need to charge
+$O(N/l)$ intercell exchange bonds. In addition, the original state and the averaged
+output share the same limiting local spin expectations.
+
+On the mesh of spacing $1/R$ we define two piecewise constant fields
+\[
+        s_R(x/R)=s_{i(x)},\qquad
+        u_R(x/R)=R^{d/2} v_s(x)
+\]
+and extend them periodically, so that $s_R$ records the singlet density near a point
+while $u_R^2$ gives the vacancy density. We then translate both fields by a common
+independent uniform point of the rescaled torus, including a uniform fractional mesh
+displacement, so that their joint law is stationary. We write
+$\langle f\rangle_Q=|Q|^{-1}\int_Q f$ for a spatial average and $Q_b$ for the
+centered cube of side $b$. At a random origin we obtain
+\begin{align}
+ \E u_R^2 &= \delta R^d,\qquad
+ \E|\nabla_R u_R|^2\le C c+o(1),\label{eq:compact}\\
+ \E |s_R|u_R^2&=o(1),\qquad
+ \E(a-s_R)\le Cc+o(1).\label{eq:seg}
+\end{align}
+Here $R^{d+2}J=1$, and for the third estimate we use
+\[
+ \frac{R^d(Cl^2k+\eta h)}{N}=o(1),
+\]
+while the last estimate follows from the input exchange deficit via the internal
+bond identity and $A(\Lambda)/N\to a$.
+
+\begin{lemma}[Limit fields]\label{lem:fields}
+Along a further subsequence $(s_R,u_R)$ converges in law to a stationary pair $(s,u)$,
+locally weak star in $L^\infty$ for $s_R$ and locally strongly in $L^2$ for $u_R$. Almost surely
+$0\le s\le a$, $u\ge0$ and $u\in H^1_{\rm loc}$, and
+\begin{equation}\label{eq:seg2}
+ su^2=0\ \text{ a.e.},\qquad \E(a-s)\le Cc,\qquad \E|\nabla u|^2\le Cc,\qquad \E u^2=c .
+\end{equation}
+For each fixed $b>0$ the masses $\int_{Q_b}u_R^2$ are uniformly integrable, and with $x_+=\max(x,0)$
+\begin{equation}\label{eq:excess}
+ \limsup \E\left(\int_{Q_b} u_R^2-1\right)_+
+       \le Cc b^{d+2}.
+\end{equation}
+The same bound holds for $u$.
+\end{lemma}
+The proof is in Appendix~\ref{app:limits}. The limits exist by compactness. The important statement is $\E u^2=c$, which says that no vacancies are lost
+in the limit. They could be lost only if rare places carried many of them. The bound \eqref{eq:excess} excludes this, and it follows from
+Lemma~\ref{lem:exclusion}.
+
+\subsection{Both regions have positive volume fraction}
+\begin{lemma}[Volume fraction]\label{lem:fraction}
+Let $p=\Pp(s=0)$. Then $c_dc\le p\le C_dc$, and $p<1$ if $c$ is small.
+\end{lemma}
+\begin{proof}
+The upper bound follows at once from \eqref{eq:seg2}, since
+\[
+ a\,p\le\E(a-s)\le C c.
+\]
+For the lower bound we set $m_b=\int_{Q_b}u^2$ and let $\mathcal A$ be the event
+that $|\{u>0\}\cap Q_b|\ge|Q_b|/2$. Outside $\mathcal A$, Cauchy--Schwarz yields
+\[
+ m_b\le 2\int_{Q_b}|u-\langle u\rangle_{Q_b}|^2,
+\]
+whereas on $\mathcal A$ we bound $m_b\le 1+(m_b-1)_+$. Because $\E m_b=c b^d$, we
+take expectations and obtain
+\[
+ cb^d\ \le\ 2\,\E\int_{Q_b}|u-\langle u\rangle_{Q_b}|^2+\E(m_b-1)_++\Pp(\mathcal A)
+ \ \le\ Cc\,b^{d+2}+\Pp(\mathcal A),
+\]
+where in the second step we apply Poincar\'e's inequality with \eqref{eq:seg2} and
+use \eqref{eq:excess} for $u$. Once we fix $b$ sufficiently small, we get
+$\Pp(\mathcal A)\ge cb^d/2$, and by stationarity together with \eqref{eq:seg2} we
+conclude that
+\[
+ p\ \ge\ \Pp(u>0)=\E\,\frac{|\{u>0\}\cap Q_b|}{|Q_b|}\ \ge\ \tfrac12\Pp(\mathcal A)\ \ge\ \tfrac14cb^d .\qedhere
+\]
+\end{proof}
+
+\subsection{No intermediate singlet density}
+\begin{lemma}[Dichotomy]\label{lem:dichotomy}
+Almost surely $s\in\{0,a\}$ almost everywhere.
+\end{lemma}
+\begin{proof}
+We have to show that $s=a$ almost everywhere on $\{s>0\}$. To do so, we compare the
+ground state with a trial state in which we replace the spins of a region with
+positive singlet density by an antiferromagnet. The new state must have exactly the same number
+of holes.
+
+\emph{The trial state.} We fix $0<b<1$ and $\tau>0$, and take a random translate of
+a disjoint packing of outer cubes of side $3n$ containing concentric inner cubes of
+side $n=\lfloor bR\rfloor$. Leaving a gap of two lattice sites between outer cubes,
+we place $\lfloor L/(3n+2)\rfloor$ cubes along each axis, so that the inner volume
+fraction satisfies
+\[
+ \frac{\lfloor L/(3n+2)\rfloor^d n^d}{L^d}\longrightarrow 3^{-d}.
+\]
+After the spin measurement we select just those cubes whose mean inner reading lies
+above $\tau$. The selection depends on the readings, not on a measurement of vacancy
+positions.
+
+On each selected cube we choose a cutoff $\alpha$ taking values in $[0,\pi/2]$ with
+\[
+ \alpha=\frac{\pi}{2}\ \text{on the inner cube},\qquad
+ \alpha=0\ \text{outside the outer cube},\qquad
+ |\alpha(x)-\alpha(y)|\le\frac{C}{n}
+\]
+for nearest neighbors $x$ and $y$. On a vacancy set $X$ we apply the two diagonal
+multipliers
+\[
+        f(X)=\prod_{x\in X}\cos\alpha(x),\qquad
+        (1-f(X)^2)^{1/2}.
+\]
+They form a measurement whose first outcome guarantees that there is no inner hole.
+On every first outcome we trace out the previous inner spins and replace them by an
+undoped exchange maximizer on the inner cube, and we use all selected measurements
+together.
+
+\emph{Its cost.} Because $\theta\mapsto\arccos(A\cos\theta)$ is $1$-Lipschitz on
+$[0,\pi/2]$ whenever $0\le A\le 1$, a single move changes the pair of multipliers by
+at most $C/n^2$ in squared Euclidean norm. Write $h_*$ for the conditional expected
+number of holes in the outer cube enlarged by one layer. Just as in the proof of
+Proposition~\ref{prop:sparse}, the averaged kinetic cost per selected cube is at most
+\[
+ \frac{Ch_*}{n^2}.
+\]
+Indeed, only hops meeting the support contribute, with their matrix elements bounded
+by the half-sum of the two squared amplitudes, while the other cube factors sum out.
+Meanwhile the measurements preserve mean exchange, and the probability of the second
+outcome is at most $h_*$ since
+\[
+ 1-\prod_{x\in X}\cos^2\alpha(x)\le\sum_{x\in X}\sin^2\alpha(x).
+\]
+
+The replacement preserves the particle number and every disjoint even term. On
+this branch, hopping that touches the inner cube has expectation zero both before and
+after it. Across the inner boundary the exchange bonds cost at most $CJ n^{d-1}$.
+For the internal bonds we discard boundary cells and intercell edges and use
+Lemma~\ref{lem:measurement}. Before the two-outcome measurement the
+conditional singlet sum divided by $n^d$ then differs from the inner mean reading
+$\langle s_R\rangle$ by
+\[
+ O\Big(\eta+\frac{1}{l}+\frac{l}{n}\Big).
+\]
+Afterwards the first outcome has singlet density $a+O(1/n)$ and the second has at
+least zero, so on a selected cube the energy changes by at most
+\begin{equation}\label{eq:balance}
+ Jn^d\big[\langle s_R\rangle-a+a\,h_*+o(1)\big]+\frac{Ch_*}{n^2}.
+\end{equation}
+
+\emph{The comparison.} Because the original measured ensemble has excess $o(NJ)$
+over the minimum, the expected sum of \eqref{eq:balance} over the selected cubes is
+at least $-o(NJ)$. When we divide by $NJ$, fix $b$ and take any continuity point
+$\tau$ of the law of $\langle s\rangle_{Q_b}$, we obtain
+\begin{align}
+ &\E\big[\one_{\{\langle s\rangle_{Q_b}>\tau\}}
+                 (a-\langle s\rangle_{Q_b})\big]\notag\\
+ &\qquad\le C (b^d+b^{-2})
+    \E\big[\one_{\{\langle s\rangle_{Q_b}>\tau\}}
+                       \langle u^2\rangle_{Q_{4b}}\big].\label{eq:heal}
+\end{align}
+Indeed, a uniform lattice translate samples the same means as a continuous translate
+up to an $O(1/R)$ shift in rescaled coordinates, which gives vanishing error on the
+bounded readings. For large $R$ we bound the hole count $h_*$ by the integral over
+$Q_{4b}$, and its coefficient is bounded by
+\[
+ C\Big(1+\frac1{Jn^{d+2}}\Big)\le C\big(1+b^{-(d+2)}\big),
+\]
+where the first term comes from the failure of the measurement and the second comes
+from localization. We then pass to the limit using the uniform integrability in
+Lemma~\ref{lem:fields}.
+
+\emph{The limit $b\downarrow0$.} We now take a countable sequence $b\downarrow 0$
+and choose a common continuity point $\tau>0$ for these laws and for the point law
+of $s$. By \eqref{eq:seg2}, on the selected event $u$ vanishes on at least a
+fraction $\tau/(4^d a)$ of $Q_{4b}$, so Poincar\'e's inequality with this zero set
+gives
+\[
+ b^{-2}\langle u^2\rangle_{Q_{4b}}\ \le\ C_\tau\,\langle|\nabla u|^2\rangle_{Q_{4b}} .
+\]
+Because stationarity leaves the same expected tail for every $b$ once we truncate
+the integrand at a large level, these averages are uniformly integrable, and as
+$b\downarrow 0$ they tend almost surely to $|\nabla u(0)|^2$. Where $s=0$ the
+selection eventually fails; where $s>0$ we know from \eqref{eq:seg2} and the
+Sobolev level-set property, applied via absolute continuity on almost every
+coordinate line, that the gradient of $u$ vanishes almost everywhere. Hence the
+right side of \eqref{eq:heal} tends to zero and we find
+\[
+ \E[\one_{\{s>\tau\}}(a-s)]=0.
+\]
+If we let $\tau$ decrease to zero through such values, the lemma follows.
+\end{proof}
+
+\subsection{Identifying the spin states}
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+We take a uniformly centered inner cube as above, sample a uniform site in it and
+test any fixed spin window translated to this site in the conditional measured
+state. We use only the original spin measurement, before the variational replacement. Next we fix a threshold in $(0,a)$, again a common continuity point,
+and we
+define two normalized averages. The \emph{upper} state averages over the event that
+the inner mean reading exceeds the threshold, and the \emph{lower} state averages
+over its complement. On a countable basis of local tests we pass to further
+subsequences. We first take the subsequence limit at fixed $b$ and then send
+$b\downarrow 0$. By Lemmas~\ref{lem:fraction} and~\ref{lem:dichotomy}, the
+limiting weights are $1-p>0$ and $p>0$.
+
+Since translating the sampling site changes only a vanishing boundary fraction, both
+states are translation invariant in the limit. Because the total vacancy probability
+tends to zero while the limiting weights stay positive, their vacancy probabilities
+vanish as well. From the inner-cell estimate and differentiation we see that their
+mean singlet sums per site equal $a$ on the upper event and zero on the lower event.
+
+Since the maximal density of singlets is $a$, the upper state is a Heisenberg
+energy-density minimizer. In the lower state every nearest-neighbor singlet
+projection vanishes on the support; because neighboring transpositions generate all
+permutations in a connected window, every finite spin marginal is supported on the
+totally symmetric space, which gives the stated saturated component.
+
+Without the split the sampling site is uniform and the measurement changes local
+tests by $o(1)$, so the limiting state we started with is the claimed mixture with
+saturated weight $p$. This proves the assertion for each local limit.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+At strong coupling, holes in an antiferromagnet are expected to gather in ferromagnetic regions.
+Our theorems support this picture in three ways: by the energy of one hole, by the binding of two holes, and by the
+local spin limits at positive scaled density. They determine the scale of the ferromagnetic
+fraction but not its value. Constants are lost when many
+holes share a region, because Lemma~\ref{lem:exclusion} only counts holes in
+boxes. Several problems remain open.
+
+\paragraph{The exact volume fraction.}
+A free-fermion computation suggests the value of $p$ in Theorem~\ref{thm:phase}. In two
+dimensions it is due to Eisenberg et al.\ \cite{EBHA} and, for an Ising version of the
+$t$-$J$ model, to Ma\'ska et al.\ \cite{Maska}.
+In a saturated region the holes are free spinless fermions. We measure
+lengths in units of $R$ and energies in units of $R^{-2}$. At small lattice
+density, holes of density $\rho$ then have energy density $K_d\rho^{1+2/d}$ with
+\[
+ K_d=\frac{d}{d+2}\,(2\pi)^2|B_1|^{-2/d},
+\]
+and the region costs exchange energy $a$ per unit volume. The cost per
+hole is $K_d\rho^{2/d}+a/\rho$, which is smallest at
+\[
+ \rho_*=\Big(\frac{a\,d}{2K_d}\Big)^{d/(d+2)},\qquad\text{with value}\qquad
+ \kappa_d=\Big(1+\frac2d\Big)K_d\,\rho_*^{2/d}.
+\]
+
+\begin{conjecture}[Volume fraction]\label{conj:fraction}
+In the setting of Theorem~\ref{thm:phase}, for every $0<c<\rho_*$,
+\[
+ p=\frac{c}{\rho_*}\qquad\text{and}\qquad \frac{R^2X_h}{h}\longrightarrow\kappa_d .
+\]
+\end{conjecture}
+
+The upper bound $\limsup R^2X_h/h\le\kappa_d$ follows from a trial state with one large
+polarized cube of volume $hR^d/\rho_*$ and an undoped exterior. For the lower bound, the Li--Yau inequality
+\cite{LiYau}
+\[
+ \sum_{i\le j}\lambda_i(\Omega)\ \ge\ K_d\,j^{1+2/d}|\Omega|^{-2/d}
+\]
+shows that polarized holes in separate domains cannot do better. One also has to exclude
+that at $U=\infty$ and low hole density another spin state has a smaller energy to leading
+order. This question is close to Problem~2 in Lieb's review \cite{LiebReview}, which asks at which
+densities the model with $U=\infty$ has a ground state whose spin is proportional to the volume.
+In two dimensions $\kappa_2=\sqrt{8\pi a}=5.01\ldots\sqrt a$, while a single hole costs
+$C_1=8.52\ldots\sqrt a$. For $c<\rho_*$, many holes together therefore cost at most $0.59$ times as much per hole as separate holes.
+
+\begin{conjecture}[Binding of any number of holes]\label{conj:binding}
+For every $j\ge1$ the limit
+\[
+ e_j=\lim R^2\big(E_j-E_0-j(U/2-2d)\big),\qquad R\to\infty,\ L/R\to\infty,
+\]
+exists, and $e_{j+k}<e_j+e_k$ for all $j,k\ge1$.
+\end{conjecture}
+
+Theorem~\ref{thm:droplet} gives $e_1=C_1$, and \eqref{eq:twohole} is an upper bound for $\limsup R^2X_2$. For polarized
+holes in an optimal open set, the strict inequality follows from the connectedness of optimal sets
+\cite[Corollary~4.3]{MTV}. We do not expect that $e_j$ is always the energy of polarized holes. On
+suitable tori at $U=\infty$ the ground state with two holes is not saturated \cite{DW,Suto,Toth}; see also
+item~(iii) before Problem~2 in \cite{LiebReview}.
+
+\begin{question}[Total spin without a pin]\label{q:spin}
+Is the total spin of a one-hole ground state on the torus of order $R^d$ without the
+pinning potential? What is its order for two holes?
+\end{question}
+
+Theorem~\ref{thm:droplet} controls the spin only for one hole and in the ball that the pin selects.
+
+\begin{question}[Phase separation at fixed coupling]\label{q:separation}
+Fix a large $U$. Is the ground-state energy density, as a function of the hole density
+$\delta$, affine on an interval $[0,\delta_*(U)]$ with $\delta_*(U)>0$?
+\end{question}
+
+Theorem~\ref{thm:phase} finds two phases only in the limit $U\to\infty$.
+An affine piece would mean two macroscopic phases at one fixed coupling. In the
+Falicov--Kimball model, Freericks, Lieb and Ueltschi \cite{FLU} proved segregation at fixed large
+repulsion with an energy that contains a boundary term.
+
+\begin{question}[Moderate coupling]\label{q:moderate}
+Down to which repulsion do two holes bind on large tori? Is there an explicit bound for $d=2$?
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness. Additionally, the main results have been verified through multi-kernel machine-checked formalization (Lean 4, Comparator, and nanoda; registered on Palomar).
+
+\appendix
+\section{Proof of the charge-sector bound}\label{app:winding}
+\begin{proof}[Proof of Proposition~\ref{prop:winding}]
+We use the defect curves of Grover \cite[Eqs.~(4)--(5)]{Grover},
+orienting holes forward and doublons backward. We write the proof for
+$B=\Lambda$. For an induced subgraph the same
+argument holds with $|B|$ in place of $N$: steps that leave $B$ have
+weight zero, and every vertex still has at most $2d$ neighbors.
+
+\paragraph{Marking.}
+Let $Q$ count holes minus doublons. In the occupation basis expand
+$\Tr(\zeta^Q e^{-\beta H})$ in the hopping by the ordered Duhamel series,
+with $\zeta$ a formal variable. Between hops a defect pays $U/2$
+per unit time. Each hop continues a defect, creates a hole and a
+doublon, or annihilates such a pair. Joining the two ends at a
+creation or annihilation gives nonbranching oriented curves on the
+time circle. Their signed windings $w_\gamma$ sum to $Q$.
+For each history use
+\[
+             \zeta^Q=\prod_{\gamma:\,w_\gamma\ne0}
+                  \big[1+(\zeta^{w_\gamma}-1)\big].
+\]
+Leave the first summand unmarked. For the second, mark the curve
+and choose either the monomial $\zeta^{w_\gamma}$ or the constant $-1$.
+Extract the coefficient of $\zeta^h$ by retaining choices for which
+the marked monomial exponents sum to $h$. At this step we keep
+histories from \emph{all} physical charge sectors. Unmarked curves
+have weight one regardless of winding. Only after summing the signed
+choices does a history contribute its physical weight times
+$\one_{\{Q=h\}}$, giving the positive canonical trace $\mathcal Z_h(\beta)$.
+All sums can be regrouped at fixed $\beta,N$ by absolute
+convergence of the finite-dimensional series, since at most $N$
+curves have nonzero winding. We ignore coincidences of hop times,
+a null set.
+
+On an interval with prescribed vertical marked strands, fix the
+indicated occupations and sum all unmarked hops on the complement.
+This gives the complement Hubbard semigroup times the on-site
+exponential for the marks. A prescribed hop inserts the negative
+of the physical hopping term between the two occupancy projections,
+of norm at most $2$. These projections enforce the single occupations
+needed at a continuation or a turn. An unmarked hop cannot touch a
+marked vertical strand. All operations are in the original Fock
+space, so the hopping matrices already contain the signs of the permutations.
+
+\paragraph{Decomposition on the time lift.}
+For a marked positive-winding monomial curve lift time to the real
+line along its infinite repetition. One circuit advances time by
+$w_\gamma\beta$. Count how many vertical segments cross each regular
+real level. This count is periodic with period $w_\gamma\beta$.
+The signed count is one, since lifted time tends to opposite infinities
+at the ends. Thus the count is either one (a simple level, traversed
+forward) or at least three. If there is any simple level, call this
+curve active. Write $p$ for the sum of the windings of active curves,
+so $0\le p\le N$. Freeze all remaining marked curves, including those
+with the constant weight. Write $q$ for the total winding of the
+frozen positive monomial curves. Then $h\le p+q\le N$. The upper bound
+holds because these positive monomial curves together use at least
+$p+q$ distinct holes on every regular slice.
+
+On an active lift take each maximal backward run, following a
+doublon through all its continuation hops from an annihilation back
+to a creation. Form the union of the \emph{open time ranges} of
+these runs, including all periodic translates. An intermediate hop
+does not break a range. At a regular level the number of crossings
+is one plus twice the number of backward crossings. Thus precisely
+the regular levels in this union have multiplicity at least three.
+Distinct turns have distinct physical times, so consecutive connected
+components of the union are separated by simple gaps of positive
+length.
+
+For each such component $(u,v)$ the piece between the incoming
+forward crossing at $u$ and the outgoing forward crossing at $v$
+is one \emph{excursion}. Indeed, regular levels in the adjacent
+gaps are crossed only once, in increasing order. Letting those levels
+approach the endpoints shows that the whole piece stays in $[u,v]$
+and accounts for all crossings in $(u,v)$. The earliest hop in time
+is a creation at $u$ and the latest an annihilation at $v$.
+They need not be the first and last hops in traversal order. The
+entering and exiting strands are holes, distinct at the respective
+turns from the pair created or annihilated. Write $s=v-u$ and
+$l$ for the total vertical length of the piece, so $l\ge3s$.
+Record each excursion once per circuit, projecting its start time
+to the time circle but retaining its entire lifted shape. Intervals
+of duration greater than $\beta$ can overlap themselves after
+projection.
+
+At a regular physical time $t$ let $b(t)$ count the covering excursion
+intervals with multiplicities. There are $m(t)=p-b(t)$ simple holes.
+Write $n(t)$ for the number of vertical strands in the excursions,
+and $f(t)$ for the number on the frozen curves. Then
+\[
+ n(t)\ge 3b(t),\qquad
+ \int_0^\beta n(t)\,\dd t=\sum_{\rm excursions} l,\qquad
+ \int_0^\beta f(t)\,\dd t\ge 3q\beta .
+\]
+The last inequality uses the absence of any simple level on a frozen
+positive monomial curve, counted on its own lift.
+
+\paragraph{Reconstruction.}
+Collapse each excursion to one forward interval with the same
+duration, retaining the pairing of its entering and exiting positions.
+For fixed frozen curves and recorded excursions we fix only the
+\emph{total} active winding $p$. We do not prescribe the individual
+active cycles, their windings or a permutation of the simple holes.
+The remaining marked data are exactly the allowed continuations of
+the unordered simple holes, removing one at each excursion entry
+and returning one at each exit, with the same set at the time seam.
+
+Indeed, given these continuations, follow each strand forward,
+traversing the paired intervals for their full durations. At every
+end there is a unique successor and predecessor. This gives unlabelled
+forward cycles of total winding $p$ since $m(t)+b(t)=p$.
+Every cycle contains a positive-length simple stretch, since distinct
+turns separate an exit from the next entry. A cycle without excursions
+is entirely simple. On a cycle of winding $w$ the collapsed intervals
+and intervening simple gaps partition its own lifted period $w\beta$,
+even if an interval is longer than $\beta$. Restoring the recorded
+pieces therefore restores exactly the original components of the
+backward ranges on that lift. In particular each reconstructed cycle
+is active, and collapsing again recovers the given continuations.
+This bijection gives weight $\zeta^p$ with no cycle-count factor.
+
+\paragraph{Operator bounds between and at prescribed hops.}
+On each interval between prescribed hops, sum the simple continuations
+as well as the unmarked evolution. Keep the unordered set of simple
+positions as a direct-sum register. The interval operator is exactly
+the semigroup of the $m(t)$-tag Hamiltonian on the complement of the
+prescribed sites, times the on-site exponential of the $n(t)+f(t)$
+prescribed strands. Indeed its block-diagonal evolution fixes also the
+simple marks, and its off-diagonal Duhamel insertions continue one
+such mark by the physical hop. The trace returns the \emph{set} to
+itself at the time seam, with no condition on individual labels.
+
+The bottom of this complement tag Hamiltonian is at least $T_{m(t)}$,
+where $T_0=G$. Extend by single spins on the removed sites, forbidding
+tags there in the trial vector. All crossing terms have zero mean.
+Ordering the removed modes first identifies the disjoint even
+operators with the same complement operators for any fixed occupations
+of the removed sites. By Lemma~\ref{lem:adjacent} the interval energy
+per unit time is therefore at least
+\begin{align*}
+ T_{m(t)}+\tfrac U2(n(t)+f(t))
+ &\ge T_p-(U/2+C_d)b(t)+\tfrac U2(n(t)+f(t))\\
+ &\ge T_p+\tfrac U4 n(t)+\tfrac U2 f(t)
+\end{align*}
+for large $U$, since $b(t)\le n(t)/3$.
+
+It remains essential to sum spatial translations of excursions without
+a volume factor per excursion. Fix the shape of each excursion, meaning
+its nearest-neighbor steps from the entering position in traversal
+order, its segment types and its lifted times relative to its start.
+For an excursion whose interval crosses the seam $0$ modulo $\beta$,
+fix its entrance site separately. There are at most $N$ such excursions,
+even counting those with $s\ge\beta$, because $b(0)\le p$. Summing
+these choices costs at most $N^N$ once. For any other excursion,
+carry its entrance position $x$ in an orthogonal register throughout
+its interval. All its strand positions are translations determined by
+$x$. Incompatible prescribed data give zero, implemented by projections
+onto legal occupations and disjoint positions.
+
+At the earliest hop, one of the simple holes becomes the prescribed
+entering strand. For each possible $x$, remove $x$ from the simple
+register if present, record it, and apply the projected creation hop.
+For fixed $x$ deletion from sets containing $x$ is injective.
+Consequently the squared output norm, summed over the orthogonal
+choices of $x$, is at most $4m(t-)$ times the squared input norm,
+since a set of size $m(t-)$ offers that many choices. At the latest
+hop use the adjoint argument with the exiting position $y$.
+The map from $x$ to $y$ is a fixed translation and hence injective.
+Thus this operator has norm at most $2\sqrt{m(t+)}$. With the
+translation fixed for a seam-crossing piece, each end costs at most
+$2$. The other hops preserve all current registers and cost at most
+$2$ each, even when their locations are controlled by a register.
+While several excursions overlap, unaffected registers simply index
+direct sums. The choices at one entrance do not require ordering the
+other simple holes. For $r$ prescribed hops in an excursion the total
+bound from these insertions is therefore $2^r p$.
+
+\paragraph{Integration and counting.}
+For one excursion with $r\ge2$ hops fix its earliest time and integrate
+the other $r-1$ relative times, including its duration $s$. Count at
+most $(2d)^r$ step lists and $2^{r+1}$ lists of segment types, with
+at most $r^2$ choices for the indices in traversal order of the earliest
+and latest hops. Use the $r-1$ successive signed differences of hop
+times in traversal order as coordinates. Fixing the earliest time
+at zero makes this a linear transformation of absolute determinant
+one, by recovering times recursively on both sides of that index.
+The sum of the absolute differences is at most $l$. Hence integrating
+$e^{-Ul/4}$ costs at most $(8/U)^{r-1}$ by extension to all of
+$\R^{r-1}$. The relative times determine the full ordering. In
+particular the bound on the shape integral, including the hop costs,
+is
+\[
+        p\sum_{r\ge2}2r^2(8d)^r(8/U)^{r-1}\ \le\ C_d p/U .
+\]
+The order of the excursions gives no further factor. Indeed, before
+summing simple motion one may order the excursions by the physical
+times of their earliest hops. On each fixed ordering and choice of
+lifts the change from physical hop times to starts and relative times
+is just translation by integer multiples of $\beta$, permutation and
+subtraction of a start, with unit Jacobian. The lifted data recover
+the physical times by reduction modulo $\beta$. Different possible
+lifts are thus included by integrating the relative times over their
+full range. The same reasoning permits interleaved prescribed hops
+from different pieces. After the operator estimates all compatibility
+restrictions may be dropped. For $j$ excursions the start times have
+ordered volume $\beta^j/j!$, giving an overall factor at most
+$\exp(C_d\beta p/U)$.
+
+For the frozen curves write $l_f=\int_0^\beta f(t)\,\dd t$. Retain
+$e^{-Ul_f/4}\le e^{-3Uq\beta/4}$ and spend the other $e^{-Ul_f/4}$
+on their walk integrals. Root each at its least site on the time-zero
+slice in a fixed site order. Follow it in traversal order, recording
+the initial type and, per hop, one step, the next type and the vertical
+length before that hop. The latter variables give the physical times by
+signed partial sums modulo $\beta$ with unit absolute Jacobian on
+each lift and ordering. The terminal hop-free segment is determined
+by return to the root. Dropping that length in the bound and extending
+the other lengths to $[0,\infty)$ gives at most
+$2N\sum_{r\ge0}(8d\cdot4/U)^r$ per curve, including hop norms.
+There are at most $N$ frozen curves. Their monomial or constant choices
+and the trace dimension also cost only a factor depending on $N$
+and $U$, independent of $\beta$.
+
+Combining the bounds, with such a factor denoted by $C(N,U)$, gives
+\[
+ \mathcal Z_h(\beta)\le C(N,U)
+ \sum_{\substack{0\le p,q\le N\\p+q\ge h}}
+ \exp\big\{-\beta\big[T_p-C_d p/U+3Uq/4\big]\big\}.
+\]
+By Lemma~\ref{lem:adjacent}, $T_p-C_d p/U$ is increasing for large
+$U$, with increments at most $3U/4$. Each bracket is therefore at
+least $T_h-C_d h/U$. Taking $-\beta^{-1}\log$ and sending $\beta$
+to infinity at fixed volume proves the proposition.
+\end{proof}
+
+\section{Proofs for Sections 2 and 4}\label{app:density}
+\paragraph{The gauge of Section~\ref{sec:exclusion}.}
+We number the sites in the order used for the fermion creation basis, writing $i(x)$
+for the index of $x$ and $\epsilon(x)$ for its bipartite parity. When a hole moves
+from $x$ to a singly occupied neighbor $y$ with $b$ intervening holes in this order,
+the hopping matrix element is
+\[
+ -(-1)^{|i(x)-i(y)|-1-b}.
+\]
+We now multiply each basis vector by the phase
+\[
+ \prod_{v}(-1)^{i(v)+\epsilon(v)},
+\]
+where $v$ runs over the hole positions, so that the sign relative to $-1$ reduces to
+$(-1)^b$. Next we extend the amplitudes to ordered lists of hole positions by
+antisymmetry and divide by the square root of the factorial of the number of holes.
+Because reordering on this move supplies the same factor $(-1)^b$, a move of one
+label acts as $-1$ times the unitary that transports the spin from $y$ to $x$, and
+this uses no choice of spin direction.
+
+\paragraph{Spectator holes.}
+If we hold all labels except one fixed, we can supply the spectator holes with fixed
+dummy spins and extend the resulting one-hole section by zero at every spectator
+position. Across any step into a spectator, the two directed differences with factor
+$1/2$ then reproduce the blocked cost exactly. By the same convention we extend an
+open graph to a larger lattice with dummy spins outside and zero amplitude there.
+When two labels move, we obtain an ordinary two-hole section on distinct pairs that
+vanishes whenever either label meets a spectator, while steps from one moving hole
+into the other still carry the blocked cost. All of these identities hold with any
+auxiliary Hilbert space tensored into the spin fibers.
+
+\begin{proof}[End of the proof of Lemma~\ref{lem:exclusion}]
+We scale the coordinate intervals of $B$ to $[0,1]$ and choose the five sites
+independently and uniformly inside product boxes, taking $[0.4,0.6]$ for every
+coordinate except
+\[
+ x_1\in[0.1,0.2],\quad y_1\in[0.8,0.9],\quad
+ z_2\in[0.7,0.8],\quad z'_2\in[0.05,0.15].
+\]
+For large $s$, each interval contains order $s$ lattice points. Starting from $x$ or
+$y$, we adjust the coordinates other than the first to those of $o$ one at a time in
+increasing order and then move along the first axis; from $z$ we apply the same rule
+with the second axis last. These arms meet only at $o$, and the same holds when we
+replace $z$ by $z'$. The arms from $z$ and $z'$ reach $o$ along the second axis, so
+\[
+ w=o+e_2,\qquad w'=o-e_2.
+\]
+
+Each leg of the exchange involves only the two active tips and the
+center, independently of the stationary hole at the third tip. For any given
+directed two-hole step, the stationary hole is at the required site with
+probability at most $C s^{-d}$. Along any straight segment the $d-1$ transverse
+coordinates are independent and each equals a prescribed coordinate of a tip or of
+$o$, so they agree with those of the given step with probability at most $C s^{1-d}$. Since each of the
+boundedly many segments traverses the step at most once, its expected multiplicity
+is at most
+\[
+ C s^{-d}\cdot s^{1-d}=C s^{1-2d}.
+\]
+Setting $g(x,y)=\|f(x,y)\|$ and $g(x,x)=0$, we have therefore shown that
+\[
+ \E_{x,y}\, g(x,y)^2 \le C s^{2-2d}\mathcal F
+\]
+under this product law for the first two tips.
+
+On all of $B^2$, the reverse triangle inequality and the blocked costs along the
+diagonal bound the scalar nearest-neighbor gradient form of $g$ by $\mathcal F$, so
+the box Poincar\'e inequality bounds the sum of squared deviations from the full
+mean by $C s^2\mathcal F$. Because the product of the first two tip boxes covers a
+fixed positive fraction of $B^2$, our mean-square estimate bounds the square of the
+full mean by $C s^{2-2d}\mathcal F$ as well, and we conclude that
+\[
+ \sum_{x,y}g(x,y)^2\le C s^2\mathcal F.
+\]
+When $s$ is bounded, we get the same bound directly from the connectedness of $B^2$
+and the vanishing of $g$ on the diagonal.
+\end{proof}
+
+\begin{proof}[Proof of $G(B)=E_0(B)$ for all $U>0$]
+Because $L$ is even, $B$ is bipartite, so the particle-hole map
+$c_{i\downarrow}\mapsto(-1)^{\sum_j i_j}c_{i\downarrow}^\dagger$ transforms $H$ into
+\[
+ V_{\rm hop}+\frac U2\sum_i(n_{i\uparrow}+n_{i\downarrow})
+ -U\sum_i n_{i\uparrow}n_{i\downarrow}
+\]
+and maps the electron numbers $(N_\uparrow,N_\downarrow)$ to
+$(N_\uparrow,|B|-N_\downarrow)$. We represent a normalized state by a matrix $W$
+from the down-spin sector to the up-spin sector, write $\mathfrak h$ for the real
+symmetric matrix given by the first two terms for one spin species and let $\nu_i$
+denote the diagonal occupation matrix at site $i$. The energy of $W$ then takes the
+form
+\[
+ \mathcal E(W)=\Tr W^*\mathfrak hW+\Tr W\mathfrak hW^*
+ -U\sum_i\Tr W^*\nu_iW\nu_i .
+\]
+We set $P=(WW^*)^{1/2}$ and $Q=(W^*W)^{1/2}$, so that the first two terms equal
+$\Tr P\mathfrak hP$ and $\Tr Q\mathfrak hQ$. Writing $W$ in a singular value
+decomposition and applying Cauchy--Schwarz, we obtain
+\[
+ |\Tr W^*\nu_iW\nu_i|\le\tfrac12\Tr P\nu_iP\nu_i+\tfrac12\Tr Q\nu_iQ\nu_i ,
+\]
+which gives
+\[
+ \mathcal E(W)\ge\tfrac12\mathcal E(P)+\tfrac12\mathcal E(Q).
+\]
+Both $P$ and $Q$ are normalized, and in the original variables they carry electron
+numbers $(N_\uparrow,|B|-N_\uparrow)$ and $(|B|-N_\downarrow,N_\downarrow)$, so
+both are half filled and therefore $\mathcal E(W)\ge E_0(B)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:density}]
+We continue with the notation introduced after the lemma. To obtain \eqref{eq:rotH},
+we expand the on-site term through second order and the hopping through first order.
+In the integral remainders every nested commutator comes from a connected tuple of
+at most three bonds; since there are $O(n)$ such tuples, each of norm $O(U^{-2})$,
+and unitary conjugation preserves the norm of the remainder integrands, the total
+remainder has norm $O(n/U^2)$. In the same way, when we integrate the first
+commutator with $S$, we bound the norm change of any fixed local spin observable by
+$C_{\mathrm{obs}}/U$.
+
+To prove \eqref{eq:rotation-errors}, we note that each commutator of overlapping
+bond terms preserves both the defect count and the marks in its support. When no
+unmarked defect lies in that support, a created pair can be removed only on its
+creation bond. On two single spins the hop kills the triplet and sends the
+normalized singlet to a vector of squared norm $4$, while bonds touching a mark
+cannot create a pair. This proves cancellation on the local sector with no unmarked
+defects. Because the remaining local errors are supported on both sides on a sector with
+at least one unmarked defect there, and because their norms and overlap multiplicities are
+bounded, we obtain \eqref{eq:rotation-errors}.
+
+Every term in $[S,V_0]$ changes $N_{\rm def}$ by two, and its higher side contains a
+doublon in its support. By local Cauchy--Schwarz and bounded overlap, in any state
+we have
+\[
+ |\langle[S,V_0]\rangle|
+ \le C U^{-1}\sqrt{n\langle N_{\rm dbl}\rangle}
+ \le (U/8)\langle N_{\rm dbl}\rangle+C n/U^3 ,
+\]
+where $N_{\rm dbl}\le N_{\rm def}$ in the tagged case, and this expectation vanishes
+on any state with no doublons.
+
+To get the upper bounds in \eqref{eq:densE} and \eqref{eq:densT}, we test
+\eqref{eq:rotH} on a projected ground state, marking every vacancy in the tagged
+case. On this subspace $V_0$ coincides with projected hopping, while $N_{\rm def}$
+equals $h$ in the physical realization and zero in the marked one.
+
+For the lower bounds we take a ground state conjugated by $e^S$. In the marked case
+we dephase in the positions and types of all unmarked defects, keeping only the
+diagonal blocks for those data; this preserves spin and exchange expectations as
+well as all moves of a tag. By the absolute row sums on each sector of fixed
+$N_{\rm def}$, the unmarked continuations discarded from $V_0$ cost at most
+$C\langle N_{\rm def}\rangle$. In each resulting component we replace all unmarked
+defects by single up spins, ordering the fixed sites first in the fermion basis on
+both sides so that all even hoppings on their complement stay unchanged. Because a
+replaced site has fixed occupation, any hop touching it has expectation zero after
+the replacement, while the added exchange terms can only lower the energy. Once we
+erase the marks, the resulting state is a projected trial with exactly $h$ holes,
+and since the on-site penalty $U\langle N_{\rm def}\rangle/2$ absorbs all errors
+proportional to $\langle N_{\rm def}\rangle$, we obtain \eqref{eq:densT}.
+
+In the physical case we dephase only in the doublon set and replace the $m$ doublons
+in each component by single up spins. As in the marked case, any hop touching a
+replaced site has zero expectation after the replacement and the added exchange only
+lowers the energy. From $V_0$ we lose only doublon motion, which costs at most
+$C\langle N_{\rm dbl}\rangle$ by the same row estimate. There are now $h+m$ holes.
+To fill one of $r>0$ holes, we apply the channel with Kraus operators $C_i/\sqrt r$,
+where $C_i$ creates an up electron on a vacant site and vanishes otherwise, so that
+$p_i=C_i^*C_i$ satisfies $\sum_i p_i=r$ on the input space. Every projected bond
+operator $B_{ij}$ in the Hamiltonian is even and commutes with $p_i+p_j$, so its
+change under the dual channel is
+\[
+ \frac{C_i^*B_{ij}C_i+C_j^*B_{ij}C_j-(p_i+p_j)B_{ij}}{r}.
+\]
+Because the absolute value of its expectation is bounded by
+\[
+ \frac{2\|B_{ij}\|\langle p_i+p_j\rangle}{r},
+\]
+summing over bonds costs at most a constant per fill. We apply this fill $m$ times
+and average the resulting states over the original components to form $\rho$. With
+$H_{tJ}(B)$ the projected Hamiltonian, these bounds yield
+\[
+ E_h(B)-Uh/2\ge
+ \Tr(\rho H_{tJ}(B))+(U/2)\langle N_{\rm dbl}\rangle-C(n/U^2+h/U).
+\]
+This proves \eqref{eq:densE} and the projected energy assertion. In the rotated
+ground state we therefore have
+\[
+ \langle N_{\rm dbl}\rangle\le C\Big(\frac{n}{U^3}+\frac{h}{U^2}\Big).
+\]
+On the torus, replacing doublons changes any translate average of a fixed local spin
+observable by at most $C_{\mathrm{obs}}\langle N_{\rm dbl}\rangle/N$, and by the
+same channel calculation with the sum of vacancy projections on the support each
+subsequent fill costs at most $C_{\mathrm{obs}}/N$ in that average. Combining these
+bounds with the initial rotation proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:adjacent}]
+We subtract the compulsory energy $U/2$ for each mark. To add a mark we pick an
+unmarked site uniformly and reset it to a marked vacancy, whereas to remove a mark
+we pick a marked site uniformly and reset it to a single up spin. Explicitly, with
+eligibility projections $p_i$ satisfying $\sum_i p_i=r$, the branch at $i$ applies
+$p_i/\sqrt r$ on both sides of the density matrix and then replaces site $i$ by the
+specified pure state. For the replacement we order site $i$ first in the fermionic
+basis and take its partial trace. Summing over $i$ preserves the trace, and the remaining on-site energy cannot
+increase. Because the output has fixed occupation at site $i$, selecting an endpoint
+of a bond kills the expectation of its hopping term $B_{xy}$, while every disjoint
+even observable is unaffected by the reset. The change on the bond is therefore
+$-\langle(p_x+p_y)B_{xy}\rangle/r$. Since the bond preserves the sum of its endpoint
+marks, we have
+\[
+ \frac{|\langle(p_x+p_y)B_{xy}\rangle|}{r}
+ \le\frac{\|B_{xy}\|\langle p_x+p_y\rangle}{r}.
+\]
+When we sum over all bonds, the total cost is $O(1)$ in either direction.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:cutG}]
+The left inequality follows from a fixed-number product trial. For the
+right inequality we take an unrestricted ground state and reset a site $i$ to a
+single up spin. If we write $\pi_i$ for its original defect probability and $K_i$
+for the sum of incident hopping terms, we get
+\[
+ U\pi_i/2\le -\langle K_i\rangle\le 2\|K_i\|\sqrt{\pi_i} .
+\]
+Indeed, the reset removes both the on-site penalty and the incident hopping, while
+each hop interchanges the two values of the defect indicator. From this we deduce
+\[
+ \pi_i\le\frac{C}{U^2},
+\]
+so each incident bond has expectation of magnitude at most $C/U$. We cut the bonds,
+and the variational principle gives \eqref{eq:cutG}. The same argument works
+in a ground state whose tag positions are restricted to a region $I$, for a site
+that lies neither in $I$ nor next to $I$, because such a reset preserves
+the tag restriction and needs no constraint on electron number.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sparse}]
+We set $\ell=\lceil U^{1/(d+1)}\rceil$. If $L<8\ell$, then $N/U^2\le C/U$ and
+Lemma~\ref{lem:density} on the whole torus already suffices, so we assume
+$L\ge8\ell$.
+
+We localize either the $h$ marks in the tagged model or the $h$ vacancies in the
+projected model. We take translates $\chi_z$ of a Lipschitz cutoff supported in a
+cube of side $\ell$, normalized so that for every site $x$ and neighbor $y$,
+\[
+ \sum_z\chi_z(x)^2=1,\qquad
+ \sum_z|\chi_z(x)-\chi_z(y)|^2\le\frac{C}{\ell^2}.
+\]
+For instance, we can rescale a nonzero smooth bump supported inside the unit cube
+and divide by the square root of the sum of squared translates, which is comparable
+to $\ell^{d/2}$. Given an enumeration of the set $X$ of marked sites or vacancies,
+we form the array $\prod_{j=1}^h\chi_{z_j}(x_j)$, group its entries by the set of
+distinct centers $\{z_1,\ldots,z_h\}$, allowing repetitions in the tuple, and
+take each group's Euclidean norm. This produces a quadratic partition by real
+multipliers $\xi_\alpha(X)$ that does not depend on the enumeration. When $Y$ arises
+from $X$ by a single allowed move, we enumerate $X$ and $Y$ in parallel so that only
+one coordinate changes, and contractivity of the grouped norms gives
+\[
+ \sum_\alpha|\xi_\alpha(X)-\xi_\alpha(Y)|^2\le\frac{C}{\ell^2}.
+\]
+
+When we sum the energies of the unnormalized localizations of a normalized ground
+vector, only the off-diagonal blocks between $X$ and $Y$ change, and their new
+multiplier minus one equals $-\frac12\sum_\alpha|\xi_\alpha(X)-\xi_\alpha(Y)|^2$.
+Because there are at most $2dh$ such blocks of bounded norm in each row, at least
+one normalized localization costs at most $Ch/\ell^2$ above the ground energy, with
+its sites $X$ contained in a union $I$ of at most $h$ cubes. We enlarge each cube by
+two layers and take their union $B$, which satisfies
+\[
+ |B|\le Ch\ell^d,\qquad |\partial B|\le Ch\ell^{d-1},
+\]
+allowing overlaps and the case $B=\Lambda$.
+
+For $T_h$ we take a ground state of the restriction to $X\subset I$. Its energy is at
+most that of the localized trial. Applying the reset estimate to the cut, letting the
+tags range over all of $B$ for a lower bound and using $G\le G(B)+G(B^c)$, we obtain
+\[
+ T_h-G\ge T_h(B)-G(B)-C(h/\ell^2+|\partial B|/U).
+\]
+We now apply Lemma~\ref{lem:density} on $B$. A projected product trial with
+all holes in $B$ and an undoped exterior has zero crossing kinetic expectation and
+nonpositive crossing exchange, and cutting the undoped exchange loses at most
+$J|\partial B|$. Together these two facts give
+\[
+ F_h(B)-F_0(B)\ge F_h-F_0-J|\partial B| .
+\]
+This proves the first assertion with an error of at most
+\[
+ Ch\Big(\frac{1}{\ell^2}+\frac{\ell^{d-1}}{U}+\frac{\ell^d}{U^2}\Big).
+\]
+
+For the physical upper bound we start instead from a localized projected state, which
+has no vacancies in $B^c$. Hopping across the cut has zero expectation, and cutting the
+exchange costs at most $J|\partial B|$, so
+\[
+ F_h(B)+F_0(B^c)\le F_h+Ch/\ell^2+J|\partial B| ,
+\]
+while a product trial gives $F_0\le F_0(B)+F_0(B^c)$. On the physical side we form a
+product state with $h$ holes in $B$ and a half-filled exterior, where
+$E_0(B^c)=G(B^c)$ by half filling; by \eqref{eq:cutG} we then have
+\[
+ E_h-E_0\le E_h(B)-E_0(B)+C|\partial B|/U .
+\]
+Applying Lemma~\ref{lem:density} on $B$ proves the upper bound with the same error
+plus $Ch/U$, and our choice of $\ell$ gives \eqref{eq:sparse}.
+\end{proof}
+
+\section{Proofs for Sections 6 and 8}\label{app:limits}
+\begin{proof}[Proof of Lemma~\ref{lem:measurement}]
+At each site $x$ we group all amplitudes of a moving label into a direct sum over
+labels and spectator lists, supplying zero entries with the dummy factors of
+Lemma~\ref{lem:plaquette}. Because the norm at $x$ equals $v_s(x)$, the reverse
+triangle inequality bounds the scalar difference by the transported vector
+difference, which proves the first inequality.
+
+Along any allowed step we identify the spin fibers through its transport. Since only
+bonds incident on the moving sites can contribute, only the cells containing the two
+endpoints change their operators $A_i$, and each norm change is $O(l^{-d})$. For
+self-adjoint matrices $B$ and $B'$ and any vector $\xi$, we use the unitary Fourier
+transform $\widehat g$ to write
+\[
+ g\Big(\frac{s-B}\eta\Big)\xi
+ =\frac1{\sqrt{2\pi}}\int \widehat g(t)\,e^{its/\eta}\,e^{-itB/\eta}\xi\,\dd t .
+\]
+By Plancherel's theorem in $s$ and the bound $\|e^{itB}-e^{itB'}\|\le |t|\|B-B'\|$,
+we obtain
+\[
+ \int\Big\|\eta^{-1/2}\Big[g\Big(\frac{s-B}\eta\Big)-g\Big(\frac{s-B'}\eta\Big)\Big]\xi\Big\|^2\,\dd s
+ \le \|g'\|_2^2\,\eta^{-2}\|B-B'\|^2\,\|\xi\|^2 .
+\]
+We telescope the at most two changed factors; after integration over their
+respective variables the remaining factors on either side are isometries. Because at
+most $2dh$ moves leave any configuration, the additional $L^2$ norm in the direct
+sum of step differences is at most
+\[
+ \frac{C\sqrt h}{\eta l^d}.
+\]
+After integration, the original differences with the common measurement retain their
+original norm and blocked diagonals stay unchanged, so the triangle inequality
+proves \eqref{eq:measuregrad}. The same unitary Fourier formula expresses the
+nonselective action of one factor as an average of conjugations by $e^{itA_i/\eta}$
+with probability density $|\widehat g(t)|^2$. For any fixed local test, only
+boundedly many cells enter and each commutator with $A_i$ has norm
+$O_{\rm test}(l^{-d})$, so integrating the commutator proves the last assertion.
+
+Finally, on the range of $M_s$ each $A_i$ differs from $s_i$ by at most $\eta$ in
+spectral support, so by commutation the left side of \eqref{eq:measurehole} is
+bounded by
+\[
+ \sum_x\langle p_x A_{i(x)}\rangle+\eta h.
+\]
+We then apply Lemma~\ref{lem:plaquette} with $b=2l$ and divide by $l^d$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:fields}]
+On each bounded window a bounded ball of $L^\infty$ is compact and metrizable in the
+weak-star topology. For $u_R$ the bound \eqref{eq:compact} controls the expected local
+squared $L^2$ norms and squared difference norms on increasing windows by the window
+volumes times a constant, so Markov bounds with summable exceptional probabilities
+and the translation argument of Proposition~\ref{prop:ball} give tightness. The gradient
+bound passes to the limit by lower semicontinuity, so $\E|\nabla u|^2\le Cc$
+per unit volume, and $u\in H^1_{\rm loc}$ almost surely. The readings lie in
+$[-\eta,a+C/l+\eta]$ and $u_R\ge0$, so almost surely we also have
+\[
+ 0\le s\le a,\qquad u\ge0.
+\]
+Here point evaluations of the limits mean Lebesgue values, which
+exist at the origin almost surely by stationarity. Because the squares converge
+strongly and the readings are bounded, products tested against bounded functions on
+fixed windows pass to the limit along convergent sequences, and \eqref{eq:seg}
+together with nonnegativity yields the first two statements in \eqref{eq:seg2}.
+
+We still have to show that no vacancies are lost in the limit, which could happen
+if rare places carried many vacancies. The bound \eqref{eq:excess} excludes this. To
+prove it, we bound the integral in \eqref{eq:excess} by the conditional mean number of
+holes on the intersecting mesh sites, and we apply Jensen's inequality and
+Lemma~\ref{lem:exclusion} to these sites. By the uniform translation, the expected internal kinetic
+cost is at most $C(bR+2)^d$ times the averaged output kinetic energy per site, and
+multiplying by $C(bR+2)^2$ gives \eqref{eq:excess}. We also obtain uniform
+integrability on any fixed cube when we partition it into small cubes of side $b$,
+truncate each mass at $1$ and let $b\downarrow 0$: for fixed $b$ the retained total
+is bounded while the limsup expected discarded mass is $O(b^2)$. Thus
+\[
+ \E u^2=c,
+\]
+and \eqref{eq:excess} holds for $u$ as well. With these facts we can also pass to
+the limit in mass expectations multiplied by bounded tests that are continuous
+almost surely under the limiting law.
+\end{proof}
+
+\section{Two proofs for the pinned droplet}\label{app:pin}
+\begin{proof}[Proof of Lemma~\ref{lem:pinhubbard}]
+We let $P$ be the projection onto configurations with at most one defect in $B$,
+where a defect means a vacancy or a doublon, and write $P^\perp=1-P$. By definition
+$H_{B^c}\ge G(B^c)$, while filling $B$ with single spins in a product trial gives
+$G(B^c)\ge G$. On the range of $P^\perp$ the on-site cost inside $B$ is at least
+$U$, and the combined norm of $V$ and the hopping touching $B$ is $O(n)$. Since
+$G=E_0$ by half filling, we have $e\le G+U/2+O(1)$. Together these bounds give
+\[
+ P^\perp (H'-e)P^\perp \ge (U/2-Cn)P^\perp ,\qquad \|P^\perp H'P\|\le C\sqrt n .
+\]
+To see the second estimate, we group the occupation basis by the exact defect sites
+and defect types in $B$. Each input block has $O(n)$ outgoing bonds, whereas each
+output block has two or three defects in $B$ and any contributing hop must create
+one of them, so only boundedly many incoming bonds and input blocks meet a given
+output block. Since every bond has bounded norm, the row and column sum bound on
+this matrix of block norms proves the estimate.
+
+From the eigenvalue equation we have
+\[
+ P^\perp (H'-e)P^\perp \psi=-P^\perp H'P\psi,
+\]
+and since $n=o(U)$ we obtain
+\begin{equation}\label{eq:pinQ}
+ \|P^\perp \psi\|\le C\sqrt n/U,\qquad
+ |\langle P^\perp  N_D\rangle_\psi|\le n\|P^\perp \psi\|^2=O(R^{-4}).
+\end{equation}
+On $P$ the operator $N_D$ has maximum $1$, attained only when $B$ contains a single
+vacancy in $D$ and no other defect. By \eqref{eq:trap} this event has probability
+$1-o(1)$, so
+\[
+ e=e_1-\lambda R^{-2}+o(R^{-2}).
+\]
+
+We next check \eqref{eq:pinIMS}. Because the double commutator multiplies each hop
+by minus the squared change in $W$, once we pull out a factor $O(R^{-2})$ the same
+block counts as in \eqref{eq:pinQ} bound the $P^\perp P^\perp$ and mixed blocks by
+\[
+ C\big(n\|P^\perp \psi\|^2+\sqrt n\|P^\perp \psi\|\big)=o(1).
+\]
+Indeed, $W$ is constant on each block and boundary hops do not change it. Within $P$
+only motion of a single defect in the transition region contributes, where the
+degree is bounded and the probability tends to zero as above.
+
+We now set $u=PW\psi$ and $v=P^\perp W\psi$. By construction of $W$, the vector $u$
+has a single vacancy strictly inside $B$, and all other sites of $B$ are singly
+occupied. Since $W=1$ whenever the only defect in $B$ is a vacancy in $D$, and this
+has probability $1-o(1)$, we have $\|u\|\to 1$. Writing $V_{\mathrm{pr}}(B)$ for projected
+hopping, we have
+\[
+ \langle u,(H'-e)u\rangle\ge
+ \langle u,(G(B^c)+U/2+V_{\mathrm{pr}}(B)+V-e)u\rangle.
+\]
+A hop across the boundary of $B$ creates a second defect in $B$, so it leads
+from $u$ to $P^\perp$ and does not appear here. To recover the exchange to the
+needed order we keep the mixed term with $v$. The source $P^\perp H'u$ splits
+orthogonally into boundary hops (which leave two defects in $B$) and internal pair
+creation (which leaves three), and the block estimate above restricted to boundary
+bonds gives a squared boundary-source norm of $O(|\partial B|)\|u\|^2$. With $N_B$
+counting the defects in $B$, the exterior lower bound and our norm estimates yield
+the diagonal bound
+\[
+ P^\perp (H'-e)P^\perp \ge
+ P^\perp \big((U/2)(N_B-1)-Cn\big)P^\perp .
+\]
+For any $m>0$ and any vector $w$, completing the square gives
+\[
+ m\|v\|^2+2\operatorname{Re}\langle v,w\rangle\ge-\frac{\|w\|^2}{m}.
+\]
+Applying this inequality with $m=U/2-Cn$ on the boundary source and $m=U-Cn$ on the
+internal source, we obtain
+\begin{align*}
+ \langle v,(H'-e)v\rangle+2\operatorname{Re}\langle v,H'u\rangle
+ &\ge -U^{-1}\|P^\perp  V_{\mathrm{int}}u\|^2\\
+ &\quad -C\big(n^2/U^2+|\partial B|/U\big)\|u\|^2 ,
+\end{align*}
+where $V_{\mathrm{int}}$ is the full internal hopping and we used that the squared
+internal source norm is $O(n)\|u\|^2$ together with $n/(U-Cn)-n/U=O(n^2/U^2)$. By
+\eqref{eq:rotation-errors} on $B$ with one unmarked vacancy,
+\[
+ \left|\|P^\perp  V_{\mathrm{int}}u\|^2-
+  4\sum_{\langle ij\rangle\subset B}\langle u,P_{ij}u\rangle
+ \right|\le C\|u\|^2,
+\]
+since the pair-annihilating operator kills $u$ while $P^\perp$ picks out the
+pair-creating part. The error in this estimate, divided by $U$, and the errors in
+the completed squares are $o(R^{-2})$. Using $G(B^c)\ge G-G(B)$,
+$G(B)=F_0(B)+O(n/U^2)$ from Lemma~\ref{lem:density} and $V\ge-\lambda R^{-2}$ on
+$u$, we deduce \eqref{eq:pinbox} from \eqref{eq:pinIMS} in the Hubbard model as
+well.
+
+Finally, on $P$ the total number of vacancies in $B$ is at most $1$ and a doublon
+has probability $o(1)$ by the first assertion of the lemma, while on $P^\perp$ the
+expected number of defects is bounded by $n\|P^\perp\psi\|^2=o(1)$. This controls
+the further vacancies and the doublons.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:loops}]
+We take a monotone lattice path from $p$ to $q$ within bounded distance of the
+straight segment, for example by rounding along the segment with ties resolved by
+axis index, and we slide the spin from $p$ along this path up to its penultimate
+vertex. At each step we bring the vacancy to the next vertex while avoiding both the
+current spin and $q$, and we then exchange it with the current spin. Whereas the
+first approach uses $O_d(R)$ moves, each subsequent approach takes only $O_d(1)$
+moves because the vacancy already starts at the previous vertex.
+
+We build these approaches by the same rounded-segment rule with bounded local
+detours. Whenever a path meets one forbidden vertex, we bypass it along its lattice
+unit sphere in maximum norm while avoiding the other forbidden vertex; this sphere
+stays connected after deleting one vertex, because in dimension two it is a cycle
+and in dimension three its square faces stay connected while adjacent faces still
+meet. When both forbidden vertices appear consecutively on the path, we instead
+follow the shell at maximum-norm distance $1$ from their bounding rectangle, which
+is connected by the same face description, so we avoid both forbidden sites even
+when they are adjacent. We fix every choice using only relative positions, and for
+large $R$ a bounded lattice thickening of the convex ball $\mathcal D'$ stays inside
+$D''$.
+
+Now the transported spin and the spin at $q$ form a bond. We choose a plaquette
+containing that bond, move the vacancy to another corner of the plaquette while
+avoiding the bond, circle the plaquette and reverse all preliminary vacancy moves.
+This conjugates the plaquette cycle to the stated three-cycle, and because every
+step uses only relative positions, all choices depend only on $p-x$ and $q-x$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{ABKR} D. P. Arovas, E. Berg, S. A. Kivelson and S. Raghu,
+\emph{The Hubbard model},
+\href{https://doi.org/10.1146/annurev-conmatphys-031620-102024}{Annu. Rev. Condens. Matter Phys. \textbf{13} (2022), 239--274}.
+\bibitem{CCK} S. Chakravarty, L. Chayes and S. A. Kivelson,
+\emph{Absence of pair binding in the $U=\infty$ Hubbard model},
+\href{https://doi.org/10.1007/BF00398823}{Lett. Math. Phys. \textbf{23} (1991), 265--270}.
+\bibitem{DW} B. Dou\c{c}ot and X. G. Wen,
+\emph{Instability of the Nagaoka state with more than one hole},
+\href{https://doi.org/10.1103/PhysRevB.40.2719}{Phys. Rev. B \textbf{40} (1989), 2719--2722}.
+\bibitem{EBHA} E. Eisenberg, R. Berkovits, D. A. Huse and B. L. Altshuler,
+\emph{Breakdown of the Nagaoka phase in the two-dimensional $t$-$J$ model},
+\href{https://doi.org/10.1103/PhysRevB.65.134437}{Phys. Rev. B \textbf{65} (2002), 134437}.
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin,
+\emph{Phase separation in the $t$-$J$ model},
+\href{https://doi.org/10.1103/PhysRevLett.64.475}{Phys. Rev. Lett. \textbf{64} (1990), 475--478}.
+\bibitem{Faber} G. Faber,
+\emph{Beweis, dass unter allen homogenen Membranen von gleicher Fl\"ache und gleicher Spannung die kreisf\"ormige den tiefsten Grundton gibt},
+Sitzungsber. Bayer. Akad. Wiss. M\"unchen, Math.-Phys. Kl. (1923), 169--172.
+\bibitem{FLU} J. K. Freericks, E. H. Lieb and D. Ueltschi,
+\emph{Segregation in the Falicov--Kimball model},
+\href{https://doi.org/10.1007/s002200200632}{Comm. Math. Phys. \textbf{227} (2002), 243--279}.
+\bibitem{Goel2026} D. Goel,
+\emph{N\'eel and superconducting pair order survive above absolute zero in the strong-coupling Hubbard model},
+preprint (2026),
+\href{https://hexagonmath.org/2612.04547}{hexagonmath.org/2612.04547} $\cdot$
+\href{https://doi.org/10.5281/zenodo.25349471}{doi:10.5281/zenodo.25349471}
+\bibitem{Grover} T. Grover,
+\emph{Rigorous lower bound on the Mott gap in the Hubbard model on arbitrary graphs},
+\href{https://arxiv.org/abs/2612.19847v1}{arXiv:2612.19847v1}
+\bibitem{HarrisLange} A. B. Harris and R. V. Lange,
+\emph{Single-particle excitations in narrow energy bands},
+\href{https://doi.org/10.1103/PhysRev.157.295}{Phys. Rev. \textbf{157} (1967), 295--314}.
+\bibitem{Krahn1925} E. Krahn,
+\emph{\"Uber eine von Rayleigh formulierte Minimaleigenschaft des Kreises},
+\href{https://doi.org/10.1007/BF01208645}{Math. Ann. \textbf{94} (1925), 97--100}.
+\bibitem{Krahn1926} E. Krahn,
+\emph{\"Uber Minimaleigenschaften der Kugel in drei und mehr Dimensionen},
+Acta Comm. Univ. Tartu (Dorpat) A \textbf{9} (1926), 1--44.
+\bibitem{LiYau} P. Li and S.-T. Yau,
+\emph{On the Schr\"odinger equation and the eigenvalue problem},
+\href{https://doi.org/10.1007/BF01213210}{Comm. Math. Phys. \textbf{88} (1983), 309--318}.
+\bibitem{Lieb} E. H. Lieb,
+\emph{Two theorems on the Hubbard model},
+\href{https://doi.org/10.1103/PhysRevLett.62.1201}{Phys. Rev. Lett. \textbf{62} (1989), 1201--1204}.
+\bibitem{LiebReview} E. H. Lieb,
+\emph{The Hubbard model: some rigorous results and open problems},
+\href{https://arxiv.org/abs/cond-mat/9311033}{arXiv:cond-mat/9311033}
+\bibitem{LiebLoss} E. H. Lieb and M. Loss,
+\emph{Analysis}, second edition,
+Graduate Studies in Mathematics \textbf{14}, American Mathematical Society, Providence, 2001.
+\bibitem{MGY} A. H. MacDonald, S. M. Girvin and D. Yoshioka,
+\emph{$t/U$ expansion for the Hubbard model},
+\href{https://doi.org/10.1103/PhysRevB.37.9753}{Phys. Rev. B \textbf{37} (1988), 9753--9756}.
+\bibitem{Maska} M. M. Ma\'ska, M. Mierzejewski, E. A. Kochetov,
+L. Vidmar, J. Bon\v{c}a and O. P. Sushkov,
+\emph{Effective approach to the Nagaoka regime of the two-dimensional $t$-$J$ model},
+\href{https://doi.org/10.1103/PhysRevB.85.245113}{Phys. Rev. B \textbf{85} (2012), 245113}.
+\bibitem{MTV} D. Mazzoleni, S. Terracini and B. Velichkov,
+\emph{Regularity of the optimal sets for some spectral functionals},
+\href{https://doi.org/10.1007/s00039-017-0402-2}{Geom. Funct. Anal. \textbf{27} (2017), 373--426}.
+\bibitem{MS} A. Mishra and A. Senthilkumar,
+\emph{N\'eel order at strong coupling in the half-filled Hubbard model},
+\href{https://arxiv.org/abs/2612.23527v2}{arXiv:2612.23527v2}
+\bibitem{Nagaoka} Y. Nagaoka,
+\emph{Ferromagnetism in a narrow, almost half-filled $s$ band},
+\href{https://doi.org/10.1103/PhysRev.147.392}{Phys. Rev. \textbf{147} (1966), 392}.
+\bibitem{Sandvik} A. W. Sandvik,
+\emph{Finite-size scaling of the ground-state parameters of the two-dimensional Heisenberg model},
+\href{https://doi.org/10.1103/PhysRevB.56.11678}{Phys. Rev. B \textbf{56} (1997), 11678--11690}.
+\bibitem{Simon} B. Simon,
+\emph{Fifteen problems in mathematical physics},
+in: Perspectives in Mathematics, Birkh\"auser, Basel, 1984, 423--454.
+\bibitem{Suto} A. S\"ut\H{o},
+\emph{Absence of highest-spin ground states in the Hubbard model},
+\href{https://doi.org/10.1007/BF02099289}{Comm. Math. Phys. \textbf{140} (1991), 43--62}.
+\bibitem{Tasaki} H. Tasaki,
+\emph{The Hubbard model -- an introduction and selected rigorous results},
+\href{https://doi.org/10.1088/0953-8984/10/20/004}{J. Phys.: Condens. Matter \textbf{10} (1998), 4353--4378}.
+\bibitem{Toth} B. T\'oth,
+\emph{Failure of saturated ferromagnetism for the Hubbard model with two holes},
+\href{https://doi.org/10.1007/BF00405607}{Lett. Math. Phys. \textbf{22} (1991), 321--333}.
+\bibitem{Trugman} S. A. Trugman,
+\emph{Exact results for the $U=\infty$ Hubbard model},
+\href{https://doi.org/10.1103/PhysRevB.42.6612}{Phys. Rev. B \textbf{42} (1990), 6612--6613}.
+\bibitem{Visscher} P. B. Visscher,
+\emph{Phase separation instability in the Hubbard model},
+\href{https://doi.org/10.1103/PhysRevB.10.943}{Phys. Rev. B \textbf{10} (1974), 943--945}.
+\bibitem{WA} S. R. White and I. Affleck,
+\emph{Density matrix renormalization group analysis of the Nagaoka polaron in the two-dimensional $t$-$J$ model},
+\href{https://doi.org/10.1103/PhysRevB.64.024411}{Phys. Rev. B \textbf{64} (2001), 024411}.
+\end{thebibliography}
+
+\end{document}
