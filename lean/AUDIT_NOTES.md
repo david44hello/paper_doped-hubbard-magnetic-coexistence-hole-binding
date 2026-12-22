@@ -1,46 +1,25 @@
-# Audit Notes and Scope Clarifications
+# Notes on scope
 
-This document records the scope of every explicit hypothesis bundle in `HubbardCoexistence/Defs/Inputs.lean`, how each input relates to the printed paper, and which core steps are proved unconditionally from Mathlib.
+## No outside input
 
-## 1. Conventions and Physical Scope
+No theorem in `Paper/` has an outside result as a hypothesis. The Faber–Krahn inequality (G. Faber 1923, E. Krahn 1925 and 1926) says that among bounded open sets of $\mathbb{R}^d$ with the same volume, the ball has the smallest first Dirichlet eigenvalue. It is not in Mathlib. It is stated as `FaberKrahn d` in `Defs/More.lean` and proved in `Phys/FaberKrahn.lean` (`section_6_2_faber_krahn` in `Paper/Lemmas.lean`). Theorem 1.3 and Proposition 6.2 use it.
 
-- **Lattice and couplings (Section 1.1):** Spatial dimension $d \in \{2, 3\}$ (`Dim.d2`, `Dim.d3`), even torus side length $L \ge 4$ (`IsEvenTorusSize`), volume $N = L^d$, unit hopping $t = 1$, centered repulsion $\frac{U}{2}\sum_i (n_i - 1)^2$, exchange coupling $J = 4/U$, polaron scale $R = J^{-1/(d+2)}$, and hole density $\delta = h/N$.
-- **Excess energies (Section 1.3):** $X_h = E_h - E_0 - h(U/2 - 2d)$, $Y_h = F_h - F_0 + 2dh$, and $b_h = Uh/2 + F_h - F_0$, obeying the exact identity $X_h - Y_h = (E_h - E_0) - b_h$.
-- **Continuum ball normalization (Section 1.4, Section 6.2):** $\mathcal{D} = B_{r_*}$ minimizes $\lambda_1(B_r) + a|B_r|$ over $r > 0$, $\phi$ is the positive $L^2$-normalized first Dirichlet eigenfunction on $\mathcal{D}$ extended by zero, and rescaled densities multiply discrete expectations by $R^d$ on mesh cells of side $1/R$.
-- **Order of limits:**
-  - Theorem 1.1 states both the **iterated limit** (thermodynamic limit $L \to \infty$ at fixed $\delta, U$ with $h_L/L^d \to \delta$ taken first, then $R \to \infty$ with $\delta R^d \to c \in (0, c_0(d))$) and the **joint limit** ($L/R \to \infty$, $\delta R^d \to c$). Lean proves `theorem_1_1_local_coexistence_iterated` from `theorem_1_1_local_coexistence_joint` by explicit diagonal selection over the countable basis of finite local spin windows.
-  - Theorem 1.3 states uniform joint limits $R \to \infty$ with $L/R \to \infty$, and `theorem_1_3_thermo_first_energy_limits` deduces the thermodynamic-limit-first one-hole asymptotics and unpinned two-hole binding for every sufficiently large finite $U$ on all sufficiently large even tori $L \ge L_0(U)$.
-- **Physical distinctions:** Local coexistence (Theorem 1.1) concerns translation-averaged local spin limits only and leaves open domain shapes, the exact function $p(c)$, and any preferred direction of magnetization; no ordered antiferromagnetic background is assumed. Two-hole binding (Theorem 1.3) is an unpinned ground-energy inequality and does not establish superconductivity. The droplet vacancy profile and total-spin saturation require the weak pin $-\lambda R^{-2}\sum_{i \in D}(1 - n_i)$ ($\lambda > 0$).
+## Conventions
 
-## 2. Explicit External and Analytic Inputs (`Defs/Inputs.lean`)
+- The torus has even side $L \ge 4$. The hopping amplitude is 1, $J = 4/U$ and $R = J^{-1/(d+2)}$.
+- `torusE d L U h` and `torusF d L U h` are ground energies at $N - h$ electrons, for $h \le N$.
+- Dirichlet eigenvalues are defined by the min-max principle over smooth functions with compact support. The first one is a genuine infimum for every nonempty open set, because such a set contains a small ball (`dirichletEig_genuine`).
+- The exchange density $a$ is defined as an upper limit along even tori. `section_1_1_exchange_density` proves that the limit exists and is positive.
+- A ground state is a positive operator of trace one on Fock space, carried by the sector, with the lowest energy. So mixed states are included.
+- A spin state on $\mathbb{Z}^d$ is a consistent family of density matrices on finite windows. Limits are limits of all matrix entries on every window.
+- Limits of the form "as $R \to \infty$ with $L/R \to \infty$" are written with thresholds: for every $\varepsilon > 0$ there are $R_0$ and $M_0$ such that the bound holds for all $R \ge R_0$ and $L \ge M_0 R$.
 
-Zero custom axioms appear in the repository. All unformalized Fock-space, many-body operator, functional-analytic, Sobolev, and compactness constructions enter as named fields of `PaperInputs`:
+## Reading Theorem 1.1
 
-1. **`GroverInputs` (external citation):**
-   - Attributes T. Grover, *Rigorous lower bound on the Mott gap in the Hubbard model on arbitrary graphs*, `arXiv:2612.19847v1`, Eq. (2) at zero field and $\mu = U/2$: for $U > 4(1 + \sqrt{2})d$ (since the hopping-magnitude matrix has norm at most $2d$), the unrestricted bottom equals the half-filled ground energy, $G = E_0$. This supplies only the half-filled charge reference.
-2. **`KineticExclusionInputs` (Sections 2–3):**
-   - Encodes the projected energy decomposition $Y_h = k + J D_{\mathrm{ex}}$ ($k, D_{\mathrm{ex}} \ge 0$), the Lemma 2.1 box-exclusion density bound $k \ge c_{\mathrm{excl}} h \delta^{2/d}$ for $h \ge 2$, the Lemma 3.1 + dimer-replacement lower bound $D_{\mathrm{ex}} \ge c_{\mathrm{dim}} R^d h - C_{\mathrm{plaq}} R^{d+2} k$, and the disjoint polarized-cube trial cost `polarized_cubes_trial`: $Y_h \le C_{\mathrm{upper}} h (s^{-2} + J s^d)$ for integer side $s \ge 1$ satisfying $h^{1/d} s \le L$.
-   - **Packing clarification for `polarized_cubes_trial`:** The hypothesis $h^{1/d} s \le L$ is a volume condition rather than an exact integer grid packing (for example, $L = 6, d = 2, h = 2, s = 4$ satisfies $\sqrt{2}\cdot 4 \le 6$ while two side-$4$ coordinate squares cannot be disjoint). The inequality remains valid because for $s \ge 2$, setting $t = \max(1, \lfloor s/2 \rfloor)$ yields $\lfloor L/t \rfloor \ge \lfloor 2L/s \rfloor \ge L/s \ge h^{1/d}$, so $h$ disjoint side-$t$ cubes pack literally in $\Lambda$, with $s/3 \le t \le s$, absorbing at most a factor of $9$ into $C_{\mathrm{upper}}$; for $s = 1$, $h \le N$ packs directly. From this trial cost, Lean chooses $s = \max(1, \lfloor\min(R, \delta^{-1/d}/3)\rfloor)$ and derives Proposition 3.2 (`prop_3_2_crossover`).
-3. **`LocalRotationInputs` (Section 4):**
-   - Encodes the adjacent-tag reset step bound Eq. (4.5) (`Lemma 4.2`: $|T_{j+1} - T_j - U/2| \le C_{\mathrm{adj}}$) and the localized subgraph reduction combining the quadratic partition of unity, the cut-bond reset bound Eq. (4.6), and the local Schrieffer–Wolff rotation (`Lemma 4.1`) at any length scale $\ell \ge 1$. Lean optimizes $\ell = \lceil U^{1/(d+1)} \rceil$ via unconditional `sec_4_3_sparse_scale_opt` to deduce Proposition 4.3 (`prop_4_3_sparse`, Eq. (4.7)).
-4. **`WindingExpansionInputs` (Section 5):**
-   - Encodes the paper's own many-vacancy marked-curve expansion and time-lift excursion integration, which uses Grover `arXiv:2612.19847v1` Eqs. (4)–(7) for the defect-curve conventions only (not for the many-vacancy coherent-propagation bound itself). Given this trace bound and Eq. (4.5), Lean proves Proposition 5.1 (`prop_5_1_winding`) via unconditional `sec_5_winding_exponent_min`, and then deduces both parts of Theorem 1.2 using Grover Eq. (2), Proposition 3.2, Proposition 4.3, and unconditional error dominance `sec_5_error_dominance_over_R`.
-5. **`ContinuumBallInputs` (Section 6):**
-   - Encodes separation of variables for Dirichlet eigenvalues on the unit ball $B_1 \subset \mathbb{R}^d$ (relating $\lambda_1(B_1), \lambda_2(B_1)$ to the zeros of $J_0, J_1$ in $d = 2$ and $\pi$ and $\sin x - x\cos x = 0$ in $d = 3$), the Lemma 6.1 + Proposition 6.2 + torus-localization one-hole lower bound for $t$–$J$, the $j = 1, 2$ polarized-ball upper trials, and bipartite particle–hole symmetry $E_{-1} = E_1$.
-   - The **unconditional** scalar Bessel and spherical-Bessel inequalities (`sec_6_3_bessel_2d_binding_strict`, `sec_6_3_spherical_bessel_3d_binding_strict`) are proved directly for the exact `tsum` Bessel functions $J_0, J_1$ and $\sin x - x\cos x$ without any spectral input; `sec_6_3_binding_gap_from_bessel` combines them with `ContinuumBallInputs` and unconditional `sec_6_3_binding_criterion_iff` to derive the conditional strict gap $C_2 < 2 C_1$, which drives unpinned two-hole binding in `theorem_1_3_two_hole_binding`.
-6. **`PinnedDropletInputs` (Section 7):**
-   - Separates localized projected box $L^1$ stability (`proj_box_stability`, from Eq. (7.4) and Proposition 6.2) from the vanishing physical-to-projected defect transfer error (`defect_transfer_vanishes`, from Eq. (7.2)) and triangle-inequality bounds for vacancy probability and net deficit, deriving both $L^1_{\mathrm{loc}}$ limits in `theorem_1_3_pinned_vacancy_density`.
-   - Separates the projected one-hole $O(1/|D|) = O(R^{-d})$ spin–singlet decomposition (`proj_total_spin_decomp`, with explicit chart-size thresholds `R_spin`, `M_spin`) and loop-3-cycle pair-singlet vanishing (`pinned_singlet_vanishes`) from the vanishing physical-to-projected transfer (`spin_physical_transfer`) at fixed $\lambda > 0$, deriving `theorem_1_3_pinned_total_spin`.
-7. **`LocalPhaseInputs` (Section 8):**
-   - `SpinStateTheory.SpinState` models local window expectations on finite tori (where configurations may include vacancies or doublons) as well as defect-free limiting spin-$1/2$ states on $\mathbb{Z}^d$ (where single-occupancy probability tends to $1$). Convex combination `eval_mix` is restricted to $0 \le p \le 1$, and `zero_singlet_implies_saturated` encodes the nearest-neighbour zero-singlet criterion for saturation.
-   - `joint_field_extraction` supplies only the two translation-invariant conditional limit states $\omega_{\mathrm{lo}}, \omega_{\mathrm{hi}}$, their pointwise weighted evaluation identity, their nearest-neighbour singlet sums ($0$ and $a$), and the Section 8 inequalities $a p \le C_{\mathrm{seg}} c$ and $c b^d \le C_{\mathrm{poinc}} c b^{d+2} + 2p$. Lean derives `IsSaturated ω_lo`, `IsAFMinimizer M.a ω_hi`, literal equality $\omega = \mathrm{mix}\,p\,\omega_{\mathrm{lo}}\,\omega_{\mathrm{hi}}$ via `eval_ext`, and $c_d c \le p \le C_d c < 1$ via unconditional `sec_8_positive_fraction_algebra`.
+The constants $c_0(d)$, $c_d$ and $C_d$ depend on the dimension only and are the same for both Hamiltonians. The mixture is an equality of all window matrices. The theorem does not say which domains occur at fixed coupling, and it does not give the volume fraction as a function of $c$.
 
-## 3. Unconditional Mathematical Cores and Consistency Check
+## Differences between the proofs
 
-Twenty concrete theorems across Sections 2–8 are proved from Mathlib and Lean's three standard axioms alone (no `HubbardTheory` or `PaperInputs`):
-- Three-spin-$1/2$ algebra on $(\mathbb{C}^2)^{\otimes 3}$ (`lem_2_1_alt_proj_zero`, `lem_2_1_three_spin_transposition_bound`, `lem_3_1_three_cycle_singlet_bound`), pair-summation algebra (`lem_2_1_pair_summation_bound`), and angular transport nonnegativity (`sec_7_3_angular_transport_identity`).
-- Exact continuum ball minimization (`sec_6_2_ball_energy_unique_min`), scaling equivalence (`sec_6_3_binding_criterion_iff`), and exact alternating-series / IVT certificates for 2D Bessel $J_0, J_1$ (`sec_6_3_bessel_2d_binding_strict`) and 3D $\sin x - x\cos x$ (`sec_6_3_spherical_bessel_3d_binding_strict`).
-- Section 4–5–7–8 analytic inequalities (`sec_4_1_commutator_cs_absorb`, `sec_4_2_reset_defect_bound`, `sec_4_3_sparse_scale_opt`, `sec_5_interval_energy_bound`, `sec_5_excursion_series_bound`, `sec_5_winding_exponent_min`, `sec_5_error_dominance_over_R`, `sec_7_1_projected_eigenvalue_bound`, `sec_8_arccos_cos_lipschitz`, `sec_8_prod_cos_sq_bound`, `sec_8_positive_fraction_algebra`).
-- `hubbard_theory_nonvacuous` constructs an explicit concrete `HubbardTheory d` with inhabited `GroundState` and `PinnedGroundState` families satisfying every field of `PaperInputs` for both $d = 2$ and $d = 3$. This attests consistency of the abstract hypothesis record, not existence of the physical Hubbard or $t$–$J$ Hamiltonians.
+The main statements are those of the paper. Some proofs are different; see the last section of [WHAT_TO_READ.md](WHAT_TO_READ.md).
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.

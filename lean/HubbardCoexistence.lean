@@ -2,3 +2,6 @@
 module
 
 public import HubbardCoexistence.Paper.Statements
+public import HubbardCoexistence.Paper.Lemmas
+public import HubbardCoexistence.Paper.Satisfiable
+public import HubbardCoexistence.Paper.WellDefined
