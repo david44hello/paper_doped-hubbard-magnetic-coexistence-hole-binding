@@ -124,7 +124,7 @@ def electronSector (ι : Type*) [Fintype ι] (n : ℕ) : Submodule ℂ (Fock ι)
 
 /-- The infimum of the real part of `⟨ψ, A ψ⟩` over unit vectors of `K`. For a self-adjoint `A`, like the
 Hamiltonians below, `⟨ψ, A ψ⟩` is real, and this is the ground energy of `A` on the subspace `K`. By the
-convention for `sInf ∅` the value is `0` when `K` is the zero space, which does not occur below. -/
+convention for `sInf ∅` the value is `0` when `K` is the zero space. -/
 def groundEnergy (A : Module.End ℂ (Fock ι)) (K : Submodule ℂ (Fock ι)) : ℝ :=
   sInf {r : ℝ | ∃ ψ : Fock ι, ψ ∈ K ∧ ‖ψ‖ = 1 ∧ r = (⟪ψ, A ψ⟫_ℂ).re}
 

@@ -21,7 +21,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 # Phase coexistence and hole binding for the Hubbard and projected `t-J` models
 
 The compared statements of *Two Holes Bind and Magnetic Phases Coexist in the Repulsive Hubbard Model* by Dave Goel:
-Theorems 1.1, 1.2 and 1.3 with their corollaries, and five supporting facts. The file imports Mathlib only.
+Theorems 1.1, 1.2 and 1.3 with the remarks on the order of limits and on fixed coupling, and five supporting facts. The file imports Mathlib only.
 
 * First come the definitions: the fermionic Fock space of the torus `(ℤ / Lℤ)^d` with two spin states per site,
   `d = 2` or `3`, the two Hamiltonians, their ground energies and ground states.
@@ -137,7 +137,7 @@ def electronSector (ι : Type*) [Fintype ι] (n : ℕ) : Submodule ℂ (Fock ι)
 
 /-- The infimum of the real part of `⟨ψ, A ψ⟩` over unit vectors of `K`. For a self-adjoint `A`, like the
 Hamiltonians below, `⟨ψ, A ψ⟩` is real, and this is the ground energy of `A` on the subspace `K`. By the
-convention for `sInf ∅` the value is `0` when `K` is the zero space, which does not occur below. -/
+convention for `sInf ∅` the value is `0` when `K` is the zero space. -/
 def groundEnergy (A : Module.End ℂ (Fock ι)) (K : Submodule ℂ (Fock ι)) : ℝ :=
   sInf {r : ℝ | ∃ ψ : Fock ι, ψ ∈ K ∧ ‖ψ‖ = 1 ∧ r = (⟪ψ, A ψ⟫_ℂ).re}
 
@@ -528,10 +528,10 @@ section Theorems
 
 open Filter MeasureTheory
 
-/-- **Theorem 1.1 (local coexistence)**, thermodynamic limit first, then `R → ∞` with `δ R^d → c`, for
-`0 < c < c₀`. Every such limit of translation-averaged local spin states of ground states, pure or mixed, of either
-Hamiltonian is a coexistence mixture with weight `p`, where `cl c ≤ p ≤ Ch c < 1`. The constants `c₀`, `cl`, `Ch`
-depend on the dimension only. -/
+/-- **Theorem 1.1 (local coexistence)**, thermodynamic limit first, then `R → ∞` with hole densities `δ > 0` and
+`δ R^d → c`, for `0 < c < c₀`. Every such limit of translation-averaged local spin states of ground states, pure or
+mixed, of either Hamiltonian is a coexistence mixture with weight `p`, where `cl c ≤ p ≤ Ch c < 1`. The constants
+`c₀`, `cl`, `Ch` depend on the dimension only. -/
 theorem theorem_1_1_local_coexistence_iterated (d : Dim) : ∃ c₀ cl Ch : ℝ, 0 < c₀ ∧ 0 < cl ∧ 0 < Ch ∧
     ∀ (m : Model) (c : ℝ) (δ U : ℕ → ℝ) (ω : ℕ → LocalFamily d.toNat) (ω' : LocalFamily d.toNat),
       0 < c → c < c₀ → (∀ k, 0 < U k ∧ 0 < δ k ∧ IsThermoLimit d m (δ k) (U k) (ω k)) →
@@ -572,7 +572,8 @@ theorem theorem_1_2_crossover_bounds (d : Dim) : ∃ U₀ C' c C : ℝ, 0 < U₀
         Z / h ≤ C * max (polaronR d U ^ (-(2 : ℝ))) (holeDensity d L h ^ ((2 : ℝ) / d.toReal)) := by
   sorry
 
-/-- **Theorem 1.3 (one-hole asymptotics)**, as `R → ∞` with `L / R → ∞`, uniformly in `L` and `U`. -/
+/-- **Theorem 1.3 (one-hole asymptotics)**, as `R → ∞` with `L / R → ∞`, on even tori with `L ≥ 4` and for `U > 0`,
+uniformly in `L` and `U`. -/
 theorem theorem_1_3_one_hole_asymptotic (d : Dim) (ε : ℝ) (hε : 0 < ε) :
     ∃ R₀ M₀ : ℝ, 0 < R₀ ∧ 0 < M₀ ∧
     ∀ (L : ℕ) [NeZero L] (U : ℝ), IsEvenTorusSize L → 0 < U → R₀ ≤ polaronR d U →
@@ -581,7 +582,8 @@ theorem theorem_1_3_one_hole_asymptotic (d : Dim) (ε : ℝ) (hε : 0 < ε) :
       |polaronR d U ^ 2 * torusY d L U 1 - oneHoleConst d.toNat| < ε := by
   sorry
 
-/-- **Theorem 1.3 (two-hole binding)**, as `R → ∞` with `L / R → ∞`, uniformly in `L` and `U`. -/
+/-- **Theorem 1.3 (two-hole binding)**, as `R → ∞` with `L / R → ∞`, on even tori with `L ≥ 4` and for `U > 0`,
+uniformly in `L` and `U`. -/
 theorem theorem_1_3_two_hole_binding (d : Dim) :
     ∃ c C R₀ M₀ : ℝ, 0 < c ∧ 0 < C ∧ 0 < R₀ ∧ 0 < M₀ ∧
     ∀ (L : ℕ) [NeZero L] (U : ℝ), IsEvenTorusSize L → 0 < U → R₀ ≤ polaronR d U →
@@ -592,7 +594,8 @@ theorem theorem_1_3_two_hole_binding (d : Dim) :
       2 * torusF d L U 1 - torusF d L U 2 - torusF d L U 0 ≤ C * polaronR d U ^ (-(2 : ℝ)) := by
   sorry
 
-/-- **Theorem 1.3 (charge gap)**, as `R → ∞` with `L / R → ∞`, uniformly in `L` and `U`. -/
+/-- **Theorem 1.3 (charge gap)**, as `R → ∞` with `L / R → ∞`, on even tori with `L ≥ 4` and for `U > 0`, uniformly
+in `L` and `U`. -/
 theorem theorem_1_3_charge_gap (d : Dim) (ε : ℝ) (hε : 0 < ε) :
     ∃ R₀ M₀ : ℝ, 0 < R₀ ∧ 0 < M₀ ∧
     ∀ (L : ℕ) [NeZero L] (U : ℝ), IsEvenTorusSize L → 0 < U → R₀ ≤ polaronR d U →
@@ -631,13 +634,13 @@ theorem section_1_4_optimal_radius (d : Dim) :
     ∃! r : ℝ, 0 < r ∧ dropletEnergy d.toNat r = oneHoleConst d.toNat := by
   sorry
 
-/-- **Theorem 1.3 (pinned droplet)**. Let `r` be the optimal radius, which
-exists and is unique by `section_1_4_optimal_radius`, and let the pin strength `lam > 0` be fixed. As `R → ∞` with
-`L / R → ∞`, the vacancy probability and the expected net deficit of every ground state, pure or mixed, of
-either pinned model, multiplied by `R^d` as densities on mesh cells of side `1 / R`, converge to `φ²` in
-`L¹_loc`, uniformly in the state. The integrands are bounded and measurable on the cube, so these are finite
-integrals. The expectation of the squared total spin of the lattice
-ball, divided by the square of its number of sites, converges to `1 / 4`. -/
+/-- **Theorem 1.3 (pinned droplet)**. Let `r` be the optimal radius, which exists and is unique by
+`section_1_4_optimal_radius`, and let the pin strength `lam > 0` be fixed. As `R → ∞` with `L / R → ∞` on even tori
+with `L ≥ 4`, the vacancy probability and the expected net deficit of every ground state, pure or mixed, of either
+pinned model, multiplied by `R^d` as densities on mesh cells of side `1 / R`, converge to `φ²` in `L¹_loc`,
+uniformly in the state. The integrands are bounded and measurable on the cube, so these are finite integrals. The
+expectation of the squared total spin of the lattice ball, divided by the square of its number of sites, converges
+to `1 / 4`. -/
 theorem theorem_1_3_pinned_droplet (d : Dim) (r : ℝ) (hr : 0 < r)
     (hopt : dropletEnergy d.toNat r = oneHoleConst d.toNat) (lam : ℝ) (hlam : 0 < lam) :
     ∃ φ : Space d.toNat → ℝ, IsGroundMode r φ ∧

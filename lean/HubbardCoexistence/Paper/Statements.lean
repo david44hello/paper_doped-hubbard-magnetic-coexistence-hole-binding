@@ -25,10 +25,10 @@ open Filter MeasureTheory
 private lemma faberKrahn (d : Dim) : FaberKrahn d.toNat :=
   Phys.FaberKrahn.faber_krahn (by cases d <;> simp [Dim.toNat])
 
-/-- **Theorem 1.1 (local coexistence)**, thermodynamic limit first, then `R → ∞` with `δ R^d → c`, for
-`0 < c < c₀`. Every such limit of translation-averaged local spin states of ground states, pure or mixed, of either
-Hamiltonian is a coexistence mixture with weight `p`, where `cl c ≤ p ≤ Ch c < 1`. The constants `c₀`, `cl`, `Ch`
-depend on the dimension only. -/
+/-- **Theorem 1.1 (local coexistence)**, thermodynamic limit first, then `R → ∞` with hole densities `δ > 0` and
+`δ R^d → c`, for `0 < c < c₀`. Every such limit of translation-averaged local spin states of ground states, pure or
+mixed, of either Hamiltonian is a coexistence mixture with weight `p`, where `cl c ≤ p ≤ Ch c < 1`. The constants
+`c₀`, `cl`, `Ch` depend on the dimension only. -/
 theorem theorem_1_1_local_coexistence_iterated (d : Dim) : ∃ c₀ cl Ch : ℝ, 0 < c₀ ∧ 0 < cl ∧ 0 < Ch ∧
     ∀ (m : Model) (c : ℝ) (δ U : ℕ → ℝ) (ω : ℕ → LocalFamily d.toNat) (ω' : LocalFamily d.toNat),
       0 < c → c < c₀ → (∀ k, 0 < U k ∧ 0 < δ k ∧ IsThermoLimit d m (δ k) (U k) (ω k)) →
@@ -69,7 +69,8 @@ theorem theorem_1_2_crossover_bounds (d : Dim) : ∃ U₀ C' c C : ℝ, 0 < U₀
         Z / h ≤ C * max (polaronR d U ^ (-(2 : ℝ))) (holeDensity d L h ^ ((2 : ℝ) / d.toReal)) :=
   Phys.crossover_bounds d
 
-/-- **Theorem 1.3 (one-hole asymptotics)**, as `R → ∞` with `L / R → ∞`, uniformly in `L` and `U`. -/
+/-- **Theorem 1.3 (one-hole asymptotics)**, as `R → ∞` with `L / R → ∞`, on even tori with `L ≥ 4` and for `U > 0`,
+uniformly in `L` and `U`. -/
 theorem theorem_1_3_one_hole_asymptotic (d : Dim) (ε : ℝ) (hε : 0 < ε) :
     ∃ R₀ M₀ : ℝ, 0 < R₀ ∧ 0 < M₀ ∧
     ∀ (L : ℕ) [NeZero L] (U : ℝ), IsEvenTorusSize L → 0 < U → R₀ ≤ polaronR d U →
@@ -78,7 +79,8 @@ theorem theorem_1_3_one_hole_asymptotic (d : Dim) (ε : ℝ) (hε : 0 < ε) :
       |polaronR d U ^ 2 * torusY d L U 1 - oneHoleConst d.toNat| < ε :=
   Phys.one_hole_asymptotic d (faberKrahn d) ε hε
 
-/-- **Theorem 1.3 (two-hole binding)**, as `R → ∞` with `L / R → ∞`, uniformly in `L` and `U`. -/
+/-- **Theorem 1.3 (two-hole binding)**, as `R → ∞` with `L / R → ∞`, on even tori with `L ≥ 4` and for `U > 0`,
+uniformly in `L` and `U`. -/
 theorem theorem_1_3_two_hole_binding (d : Dim) :
     ∃ c C R₀ M₀ : ℝ, 0 < c ∧ 0 < C ∧ 0 < R₀ ∧ 0 < M₀ ∧
     ∀ (L : ℕ) [NeZero L] (U : ℝ), IsEvenTorusSize L → 0 < U → R₀ ≤ polaronR d U →
@@ -89,7 +91,8 @@ theorem theorem_1_3_two_hole_binding (d : Dim) :
       2 * torusF d L U 1 - torusF d L U 2 - torusF d L U 0 ≤ C * polaronR d U ^ (-(2 : ℝ)) :=
   Phys.two_hole_binding d (faberKrahn d)
 
-/-- **Theorem 1.3 (charge gap)**, as `R → ∞` with `L / R → ∞`, uniformly in `L` and `U`. -/
+/-- **Theorem 1.3 (charge gap)**, as `R → ∞` with `L / R → ∞`, on even tori with `L ≥ 4` and for `U > 0`, uniformly
+in `L` and `U`. -/
 theorem theorem_1_3_charge_gap (d : Dim) (ε : ℝ) (hε : 0 < ε) :
     ∃ R₀ M₀ : ℝ, 0 < R₀ ∧ 0 < M₀ ∧
     ∀ (L : ℕ) [NeZero L] (U : ℝ), IsEvenTorusSize L → 0 < U → R₀ ≤ polaronR d U →

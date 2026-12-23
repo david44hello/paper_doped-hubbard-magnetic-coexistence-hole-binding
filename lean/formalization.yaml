@@ -8,7 +8,8 @@ project:
     site and at strong repulsion U. The Hamiltonians, ground energies and ground states are
     defined concretely on the fermionic Fock space of the even torus of side L >= 4. With
     R = (U/4)^(1/(d+2)) the theorems state the following. (1) Let R tend
-    to infinity and let the hole density times R^d tend to a small positive c. Then every translation-averaged local spin limit of ground states,
+    to infinity and let the hole density, positive at every stage, times R^d tend to a small
+    positive c. Then every translation-averaged local spin limit of ground states,
     pure or mixed, is a mixture of a saturated state and an antiferromagnetic energy minimizer,
     and the weight of the saturated part lies between positive constants times c. This holds
     with the thermodynamic limit first and along joint limits with L/R to infinity. (2) The
@@ -112,11 +113,12 @@ summary:
     exact leading one-hole energy and charge gap, two-hole binding, and the profile and total
     spin of a pinned one-hole droplet.
 status:
-  completeness: complete
   scope: >-
     The fifteen compared theorems state all three main theorems of the paper with the remarks on the
-    order of limits and on fixed coupling, for all ground states, pure or mixed. Corollary 5.2 and
-    the explicit lower bound (1.1) are not formalized. The library also proves the numbered lemmas
+    order of limits and on fixed coupling, for all ground states, pure or mixed. Not formalized are Corollary
+    5.2, the explicit lower bound (1.1), half filling for small U (the library proves it for large U, the case
+    that the main theorems use), numerical values of constants such as C_1, and the remarks in Sections 1.6 and
+    9. The library also proves the numbered lemmas
     and propositions of Sections 2 to 6, which are not compared. Lemma 6.1 is proved there in a
     weaker form, and the stability part of Proposition 6.2 for centred cubes. Both suffice for the
     main theorems. CLAIM_MAP.tsv lists the differences.
@@ -126,8 +128,8 @@ status:
 automation:
   methods:
   - method: agent
-    models: []
-    tool_setup: Written with the help of AI.
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
 fidelity:
   divergences: >-
     The compared statements are those of the paper. The remark that the exchange density is the same
@@ -140,10 +142,8 @@ fidelity:
     Prekopa-Leindler inequality and a sup-convolution. WHAT_TO_READ.md has the details.
 review:
   status: agent-reviewed
-  reviewers: []
-  notes: >-
-    The statements were compared with the paper, and the proofs were checked with Lean's kernel
-    and lake comparator.
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
 alignment:
   namespace: HubbardCoexistence
   statements:
