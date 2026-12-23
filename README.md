@@ -3,12 +3,12 @@
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
 - **Master record & proofs (MathPreprints):** https://mathpreprints.org/RHELZ.ZPOBT
-- **Current public version:** v5 (December 22, 2026; original v1: December 20, 2026)
+- **Current public version:** v6 (December 23, 2026; original v1: December 20, 2026)
 - **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25442552
-- **Zenodo v5 DOI:** https://doi.org/10.5281/zenodo.25544586
+- **Zenodo v6 DOI:** https://doi.org/10.5281/zenodo.25548352
 - **Cryptographic timestamp proofs:** https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/main/timestamps
 
-[Read the `v5` paper](paper/doped_hubbard_magnetic_coexistence_hole_binding_v5.pdf) · [`v5` LaTeX source](paper/doped_hubbard_magnetic_coexistence_hole_binding_v5.tex)
+[Read the `v6` paper](paper/doped_hubbard_magnetic_coexistence_hole_binding_v6.pdf) · [`v6` LaTeX source](paper/doped_hubbard_magnetic_coexistence_hole_binding_v6.tex)
 
 ## Abstract
 
@@ -16,15 +16,15 @@ By Nagaoka's theorem, one hole at infinite repulsion turns the Hubbard model int
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/v5/lean (checked with `lake comparator` using `nanoda 0.4.32`; registered on Palomar at https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000105&version=1 ). All 15 checked statements (both limit orders of Theorem 1.1, both parts of Theorem 1.2, the one-hole asymptotics, two-hole binding, charge gap, and pinned droplet of Theorem 1.3, its two remarks on the thermodynamic limit taken first and on binding at fixed coupling, the existence and uniqueness of the optimal radius, the existence of the exchange density a, the existence, for every c > 0, of ground states with joint and with iterated limits as in Theorem 1.1, and the existence of the pinned ground states) are proved unconditionally using only Lean's three standard axioms. Corollary 5.2, the explicit lower bound (1.1) and Lemmas 7.1, 7.2 and 8.1–8.3 are not formalized in Lean as stated. The Lean proofs of Theorem 1.1, of Proposition 5.1, of half filling (for large U), of the Faber–Krahn inequality (cited in the paper), and of some steps in the proofs for Sections 4–7 differ from the printed ones. Lemma 6.1 (finitely many outcomes, pure states, real in the open cube; width <= 1 and constant C(d) in (6.2) and in the reading error; on the torus, mean absolute reading error; in the open cube, one vacancy, mean reading only, no bound on E⟨K⟩_s in (6.1), no local spin-matrix statement) and the stability part of Proposition 6.2 (cubes centered on the ball) are formalized in restricted forms.
+Lean 4 source: https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/v6/lean (checked with `lake comparator` using `nanoda 0.4.32`; registered on Palomar at https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000105&version=1 ). All 15 checked statements (both limit orders of Theorem 1.1, both parts of Theorem 1.2, the one-hole asymptotics, two-hole binding, charge gap, and pinned droplet of Theorem 1.3, its two remarks on the thermodynamic limit taken first and on binding at fixed coupling, the existence and uniqueness of the optimal radius, the existence of the exchange density a, the existence, for every c > 0, of ground states with joint and with iterated limits as in Theorem 1.1, and the existence of the pinned ground states) are proved unconditionally using only Lean's three standard axioms. Corollary 5.2, the explicit lower bound (1.1) and Lemmas 7.1, 7.2 and 8.1–8.3 are not formalized in Lean as stated. The Lean proofs of Theorem 1.1, of Proposition 5.1, of half filling (for large U), of the Faber–Krahn inequality (cited in the paper), and of some steps in the proofs for Sections 4–7 differ from the printed ones. Lemma 6.1 (finitely many outcomes, pure states, real in the open cube; width <= 1 and constant C(d) in (6.2) and in the reading error; on the torus, mean absolute reading error; in the open cube, one vacancy, mean reading only, no bound on E⟨K⟩_s in (6.1), no local spin-matrix statement) and the stability part of Proposition 6.2 (cubes centered on the ball) are formalized in restricted forms.
 
 ## Contents
 
-- `paper/doped_hubbard_magnetic_coexistence_hole_binding_v5.pdf` — Preprint PDF (`v5`, 36 pages; MD5 `08dc09663ad73fbe82f883048068822c`)
-- `paper/doped_hubbard_magnetic_coexistence_hole_binding_v5.tex` — Standalone LaTeX source (`v5`; MD5 `346e5aa8f2e62e4f94d84e964d8087c4`)
+- `paper/doped_hubbard_magnetic_coexistence_hole_binding_v6.pdf` — Preprint PDF (`v6`, 36 pages; MD5 `89e1d755cae1fbb931d48fe5c347b025`)
+- `paper/doped_hubbard_magnetic_coexistence_hole_binding_v6.tex` — Standalone LaTeX source (`v6`; MD5 `ad23a675f016004fd2fa1bde42934209`)
 - `lean/` — Lean 4 formalization (`15` compared statements, all `15` proved unconditionally using only Lean's three standard axioms; includes `RegistryChallenge.lean`, `comparator.json`, and verification guide)
 - `CITATION.cff` — Citation metadata
-- `SHA256SUMS` — SHA-256 checksums for the `v5` release files (excluding `timestamps/`)
+- `SHA256SUMS` — SHA-256 checksums for the `v6` release files (excluding `timestamps/`)
 
 ## License
 
