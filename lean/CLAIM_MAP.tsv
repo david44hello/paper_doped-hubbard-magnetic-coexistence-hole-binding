@@ -1,0 +1,38 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1 (local coexistence, thermodynamic limit first)	Section 1.2	HubbardCoexistence.theorem_1_1_local_coexistence_iterated	PROVED	Both Hamiltonians, all ground states, pure or mixed. The proof differs from the paper: it is a finite-volume argument with explicit estimates in place of the limit fields of Section 8.	yes
+Theorem 1.1 (local coexistence, joint limits)	Section 1.2	HubbardCoexistence.theorem_1_1_local_coexistence_joint	PROVED	Limits with R -> infinity, L/R -> infinity and delta R^d -> c, 0 < c < c_0(d).	yes
+Theorem 1.2 (uniform comparison)	Section 1.3	HubbardCoexistence.theorem_1_2_uniform_comparison	PROVED	Every even L >= 4, U >= U_0(d) and 1 <= h <= N. The proof uses half filling for large U, which follows in Lean from Lemma 4.2 and Proposition 5.1. The paper proves half filling for every U > 0.	yes
+Theorem 1.2 (crossover)	Section 1.3	HubbardCoexistence.theorem_1_2_crossover_bounds	PROVED	For X_h and Y_h, for U >= U_0(d), even L >= 4 with L >= C'_d R, and 1 <= h <= N.	yes
+Theorem 1.3 (one-hole asymptotics)	Section 1.4	HubbardCoexistence.theorem_1_3_one_hole_asymptotic	PROVED	Uniform joint limit R -> infinity, L/R -> infinity.	yes
+Theorem 1.3 (two-hole binding)	Section 1.4	HubbardCoexistence.theorem_1_3_two_hole_binding	PROVED	Both models, all sufficiently large R and L/R. The constants are positive and have no stated value. The explicit lower bound (1.1) is not formalized.	yes
+Theorem 1.3 (charge gap)	Section 1.4	HubbardCoexistence.theorem_1_3_charge_gap	PROVED	As R and L/R tend to infinity: E_1 + E_{-1} - 2 E_0 = U - 4d + 2 C_1 R^{-2} + o(R^{-2}).	yes
+Theorem 1.3 (thermodynamic limit first)	Section 1.4	HubbardCoexistence.theorem_1_3_thermodynamic_first	PROVED	The remark after Theorem 1.3 for the one-hole asymptotics and the charge gap.	yes
+Theorem 1.3 (binding at fixed coupling)	Section 1.4	HubbardCoexistence.theorem_1_3_binding_fixed_coupling	PROVED	The remark after Theorem 1.3: every large finite U and all sufficiently large even L at each such U.	yes
+Section 1.4 (optimal radius)	Section 1.4	HubbardCoexistence.section_1_4_optimal_radius	PROVED	The minimizing radius r_* exists and is unique.	yes
+Theorem 1.3 (pinned droplet)	Section 1.4	HubbardCoexistence.theorem_1_3_pinned_droplet	PROVED	Vacancy probability, expected net deficit and total spin of the ball, for all pinned ground states, pure or mixed, of both models.	yes
+Lemma 2.1	Section 2	HubbardCoexistence.lemma_2_1_exclusion	PROVED	Free-boundary boxes on the torus with bounded aspect ratio. The constant depends on d and the aspect ratio only.	no
+Lemma 3.1 (torus)	Section 3	HubbardCoexistence.lemma_3_1_plaquette	PROVED		no
+Lemma 3.1 (open set)	Section 3	HubbardCoexistence.lemma_3_1_open_set	PROVED	Every finite set of lattice sites and any number of vacancies.	no
+Proposition 3.2	Section 3	HubbardCoexistence.prop_3_2_crossover	PROVED		no
+Lemma 4.1 (energies)	Section 4.1	HubbardCoexistence.lemma_4_1_density	PROVED	Equations (4.1) and (4.2) on every finite bipartite graph of bounded degree, for U >= U_0 and h <= |V|.	no
+Lemma 4.1 (ground states)	Section 4.1	HubbardCoexistence.lemma_4_1_ground_states	PROVED	For all ground states of the Hubbard model on the torus with U >= U_0(d), pure or mixed, and all products of matrix units on a window that embeds into the torus.	no
+Lemma 4.2	Section 4.2	HubbardCoexistence.lemma_4_2_adjacent	PROVED	Every finite graph of bounded degree, for U >= 0.	no
+Proposition 4.3	Section 4.3	HubbardCoexistence.prop_4_3_sparse	PROVED		no
+Proposition 5.1	Section 5	HubbardCoexistence.prop_5_1_charge_sector	PROVED	Every finite graph of bounded degree, for U >= U_0 and h <= |V|. The proof is algebraic and does not use the expansion in defect curves.	no
+Lemma 6.1 (torus)	Section 6.1	HubbardCoexistence.lemma_6_1_measurement	PROVED	Finitely many outcomes in place of the smooth measurement, with any width w, 0 < w <= 1. Difference: the reading error is bounded on average over the outcomes, in the paper for every single reading. The reading error and the width term in (6.2) have a constant C(d) where the paper has 1.	no
+Lemma 6.1 (open cube)	Section 6.1	HubbardCoexistence.lemma_6_1_open_cube	PROVED	Partial: one vacancy, which is the case that is used, no bound for the kinetic energy after the measurement in (6.1), and no statement about local spin matrices. Bounds the error of the weighted mean of the readings and the mean excess over the exchange density. This is weaker than the mean absolute error in the torus case.	no
+The Faber-Krahn inequality, used for Equation (6.3)	Section 6.2	HubbardCoexistence.section_6_2_faber_krahn	PROVED	Bounded open sets in every dimension d >= 1. The paper cites this inequality.	no
+Proposition 6.2 (lower bound)	Section 6.2	HubbardCoexistence.prop_6_2_lower	PROVED		no
+Proposition 6.2 (stability)	Section 6.2	HubbardCoexistence.prop_6_2_stability	PROVED	The cube is centred at the centre of the ball. The paper allows every cube that contains the ball with positive clearance. For centred cubes no clearance is needed.	no
+Section 1.1 (the exchange density a exists)	Section 1.1	HubbardCoexistence.section_1_1_exchange_density	PROVED	The limit along even tori exists and is positive.	yes
+Not in the paper: the hypotheses of Theorem 1.1 can be satisfied (joint limits)	Section 1.2	HubbardCoexistence.joint_limits_exist	PROVED	For every c > 0 there are ground states along a joint limit with a local spin limit.	yes
+Not in the paper: the hypotheses of Theorem 1.1 can be satisfied (iterated limits)	Section 1.2	HubbardCoexistence.iterated_limits_exist	PROVED		yes
+Not in the paper: the pinned models have ground states	Section 1.4	HubbardCoexistence.pinned_ground_state_exists	PROVED		yes
+Not in the paper: the integrands of the pinned part of Theorem 1.3 are integrable	Section 1.4	HubbardCoexistence.pinned_integrand_integrable	PROVED	The integrals over the cube are finite.	no
+Not in the paper: values in the definitions are genuine	Section 1.1	HubbardCoexistence.groundEnergy_isLeast	PROVED	On a nonzero subspace the ground energy is a minimum, attained by a unit vector.	no
+Not in the paper: values in the definitions are genuine	Section 1.1	HubbardCoexistence.sectors_nonzero	PROVED	The electron sectors of the main theorems are nonzero.	no
+Not in the paper: values in the definitions are genuine	Section 1.4	HubbardCoexistence.test_integrable	PROVED	Energy and mass of test functions are finite integrals.	no
+Not in the paper: values in the definitions are genuine	Section 1.4	HubbardCoexistence.dirichletEig_genuine	PROVED	The first Dirichlet eigenvalue of every nonempty open set is a genuine infimum.	no
+Not in the paper: values in the definitions are genuine	Section 1.4	HubbardCoexistence.faberKrahn_sets_nonempty	PROVED	The sets in the Faber-Krahn inequality are nonempty.	no
+Not in the paper: values in the definitions are genuine	Section 1.4	HubbardCoexistence.oneHoleConst_isLeast	PROVED	C_1 is a minimum over all positive radii.	no
+Not in the paper: values in the definitions are genuine	Section 1.4	HubbardCoexistence.ball_volume_and_mode_finite	PROVED	Volumes of balls are finite and ground modes are square integrable.	no
