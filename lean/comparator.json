@@ -1,0 +1,28 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HubbardCoexistence.theorem_1_1_local_coexistence_iterated",
+    "HubbardCoexistence.theorem_1_1_local_coexistence_joint",
+    "HubbardCoexistence.theorem_1_2_uniform_comparison",
+    "HubbardCoexistence.theorem_1_2_crossover_bounds",
+    "HubbardCoexistence.theorem_1_3_one_hole_asymptotic",
+    "HubbardCoexistence.theorem_1_3_two_hole_binding",
+    "HubbardCoexistence.theorem_1_3_charge_gap",
+    "HubbardCoexistence.theorem_1_3_thermodynamic_first",
+    "HubbardCoexistence.theorem_1_3_binding_fixed_coupling",
+    "HubbardCoexistence.section_1_4_optimal_radius",
+    "HubbardCoexistence.theorem_1_3_pinned_droplet",
+    "HubbardCoexistence.section_1_1_exchange_density",
+    "HubbardCoexistence.joint_limits_exist",
+    "HubbardCoexistence.iterated_limits_exist",
+    "HubbardCoexistence.pinned_ground_state_exists"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

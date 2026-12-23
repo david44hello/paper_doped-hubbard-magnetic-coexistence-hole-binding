@@ -1,0 +1,208 @@
+version: v0.4
+project:
+  name: >-
+    Magnetic phase coexistence and two-hole binding in the strongly repulsive Hubbard model
+  description: >-
+    Fifteen compared theorems on the ground states of the repulsive Hubbard model and of the
+    projected t-J model on the square and the simple cubic lattice, close to one electron per
+    site and at strong repulsion U. The Hamiltonians, ground energies and ground states are
+    defined concretely on the fermionic Fock space of the even torus of side L >= 4. With
+    R = (U/4)^(1/(d+2)) the theorems state the following. (1) Let R tend
+    to infinity and let the hole density times R^d tend to a small positive c. Then every translation-averaged local spin limit of ground states,
+    pure or mixed, is a mixture of a saturated state and an antiferromagnetic energy minimizer,
+    and the weight of the saturated part lies between positive constants times c. This holds
+    with the thermodynamic limit first and along joint limits with L/R to infinity. (2) The
+    excess energies of h holes in the two models differ by at most C h U^(-2/(d+1)) for all
+    U >= U_0(d) and 1 <= h <= N, and for L >= C' R they lie between multiples of
+    h max(R^(-2), (h/N)^(2/d)). (3) As R and L/R tend to infinity, the one-hole excess energy
+    times R^2 converges to an explicit variational constant C_1, the Hubbard charge gap is
+    U - 4d + 2 C_1 R^(-2) + o(R^(-2)), and two holes bind with a binding energy between
+    positive multiples of R^(-2). (4) With a weak pin on the optimal ball, the rescaled
+    vacancy density and net deficit of the one-hole ground states converge in L^1_loc to the
+    square of the first Dirichlet eigenfunction of the ball as R and L/R tend to infinity, and the total spin of the ball is asymptotically maximal. Supporting theorems
+    show that the exchange density exists and is positive, that the optimal radius is unique,
+    and that the states in (1) and (4) exist. No theorem assumes an outside result.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el]
+  msc2020: [82B10, 82B20, 82D40, 81V74]
+sources:
+- title: "Two Holes Bind and Magnetic Phases Coexist in the Repulsive Hubbard Model"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25442552
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25442552
+  relationship: formalizes
+  note: >-
+    Preprint, December 20, 2026. The formalization follows version 3 (doi:10.5281/zenodo.25452179).
+    It covers Theorems 1.1, 1.2 and 1.3 with the remarks on the order of limits, the exchange
+    density of Section 1.1 and the optimal radius of Section 1.4. The notes on the proofs refer to
+    version 5 of the paper.
+- title: "Ferromagnetism in a narrow, almost half-filled s band"
+  authors: [Y. Nagaoka]
+  id: 10.1103/PhysRev.147.392
+  type: paper
+  location: https://doi.org/10.1103/PhysRev.147.392
+  relationship: background
+  note: "Phys. Rev. 147 (1966), 392. The one-hole result at infinite repulsion."
+- title: "On the Nagaoka polaron in the t-J model"
+  authors: [S. R. White, I. Affleck]
+  id: "arXiv:cond-mat/0011098"
+  type: paper
+  location: https://arxiv.org/abs/cond-mat/0011098
+  relationship: background
+  note: "Numerical study of the predicted one-hole droplet in two dimensions."
+- title: "The breakdown of the Nagaoka phase in the 2D t-J model"
+  authors: [E. Eisenberg, R. Berkovits, D. A. Huse, B. L. Altshuler]
+  id: "arXiv:cond-mat/0108523"
+  type: paper
+  location: https://arxiv.org/abs/cond-mat/0108523
+  relationship: background
+  note: "Phase separation by small-cluster diagonalization and semiclassical arguments."
+- title: "Über eine von Rayleigh formulierte Minimaleigenschaft des Kreises"
+  authors: [E. Krahn]
+  id: 10.1007/BF01208645
+  type: paper
+  location: https://doi.org/10.1007/BF01208645
+  relationship: background
+  note: >-
+    Math. Ann. 94 (1925), 97-100. The Faber-Krahn inequality in the plane, found independently
+    by G. Faber (1923). E. Krahn treated higher dimensions in 1926. The library proves the
+    inequality in every dimension and uses it for Theorem 1.3. It is not a hypothesis.
+related_formalizations:
+- id: https://github.com/david44hello/paper_doped-hubbard-magnetic-coexistence-hole-binding/tree/494ca8ff34820f783c52ec7d30ca73d6d99b5846/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 2 of the same paper. They deduce the main statements
+    for an abstract record of functions from explicit many-body hypotheses. The present library
+    reuses elementary definitions of that version (dimension, torus size, exchange coupling,
+    length scale R, hole density, excess energies) and seven scalar lemmas about R and U. It
+    adds the Hamiltonians and ground states on Fock space, and it proves the fifteen compared
+    statements for them without such hypotheses.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Magnetic phase coexistence and two-hole binding in the strongly repulsive Hubbard model
+  abstract: >-
+    Machine-checked proofs of the three main theorems of the source paper for the Hubbard and
+    projected t-J Hamiltonians on even tori in dimensions two and three: local coexistence of
+    a saturated and an antiferromagnetic phase at small positive scaled hole density, a uniform
+    comparison of the doping energies of the two models with two-sided crossover bounds, the
+    exact leading one-hole energy and charge gap, two-hole binding, and the profile and total
+    spin of a pinned one-hole droplet.
+status:
+  scope: >-
+    The fifteen compared theorems state all three main theorems of the paper with the remarks on the
+    order of limits and on fixed coupling, for all ground states, pure or mixed. Not formalized are Corollary
+    5.2, the explicit lower bound (1.1), half filling for small U (the library proves it for large U, the case
+    that the main theorems use), numerical values of constants such as C_1, and the remarks in Sections 1.6 and
+    9. The library also proves the numbered lemmas
+    and propositions of Sections 2 to 6, which are not compared. Lemma 6.1 is proved there in a
+    weaker form, and the stability part of Proposition 6.2 for centred cubes. Both suffice for the
+    main theorems. CLAIM_MAP.tsv lists the differences.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The compared statements are those of the paper. The remark that the exchange density is the same
+    for balls and boxes is not compared. Limits as R and L/R tend to infinity are written with
+    thresholds. Several proofs differ from the printed ones. Theorem 1.1 is proved by a
+    finite-volume argument with explicit estimates instead of limit fields. The charge sector
+    estimate of Section 5 uses a lifted ground vector instead of an expansion in curves. Half
+    filling is proved for large U, from Lemma 4.2 and Proposition 5.1. The paper proves it for every
+    positive U. The Faber-Krahn inequality, which the paper cites, is derived from the
+    Prekopa-Leindler inequality and a sup-convolution. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HubbardCoexistence
+  statements:
+  - source: "Theorem 1.1, thermodynamic limit first, for 0 < c < c_0(d) and both Hamiltonians."
+    lean: HubbardCoexistence.theorem_1_1_local_coexistence_iterated
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, joint limits with L/R to infinity, for 0 < c < c_0(d) and both Hamiltonians."
+    lean: HubbardCoexistence.theorem_1_1_local_coexistence_joint
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, uniform comparison, for even L >= 4, U >= U_0(d) and 1 <= h <= N."
+    lean: HubbardCoexistence.theorem_1_2_uniform_comparison
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, crossover bounds, for even L >= 4 with L >= C' R, U >= U_0(d) and 1 <= h <= N."
+    lean: HubbardCoexistence.theorem_1_2_crossover_bounds
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, one-hole asymptotics of R^2 X_1 and R^2 Y_1."
+    lean: HubbardCoexistence.theorem_1_3_one_hole_asymptotic
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, two-hole binding in both models, for large R and L/R."
+    lean: HubbardCoexistence.theorem_1_3_two_hole_binding
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, the Hubbard charge gap up to o(R^(-2))."
+    lean: HubbardCoexistence.theorem_1_3_charge_gap
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark after Theorem 1.3: the one-hole energies and the charge gap with the thermodynamic limit first."
+    lean: HubbardCoexistence.theorem_1_3_thermodynamic_first
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark after Theorem 1.3: binding at every large finite U on all sufficiently large even tori."
+    lean: HubbardCoexistence.theorem_1_3_binding_fixed_coupling
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1.4: the optimal radius exists and is unique."
+    lean: HubbardCoexistence.section_1_4_optimal_radius
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, the pinned droplet: vacancy density, net deficit and total spin, for every pin strength lambda > 0 and both models."
+    lean: HubbardCoexistence.theorem_1_3_pinned_droplet
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1.1: the exchange density is a limit along even tori and is positive."
+    lean: HubbardCoexistence.section_1_1_exchange_density
+    module: RegistryChallenge
+    status: proved
+  - source: "Added: ground states along joint limits as in Theorem 1.1 exist, for every c > 0 and both models."
+    lean: HubbardCoexistence.joint_limits_exist
+    module: RegistryChallenge
+    status: proved
+  - source: "Added: iterated limits as in Theorem 1.1 exist, for every c > 0 and both models."
+    lean: HubbardCoexistence.iterated_limits_exist
+    module: RegistryChallenge
+    status: proved
+  - source: "Added: both pinned models have ground states on every even torus with L >= 4. It covers all real U, r and lam, for the operators that the same formulas give. The physical pin is the case U > 0, r > 0 and lam > 0."
+    lean: HubbardCoexistence.pinned_ground_state_exists
+    module: RegistryChallenge
+    status: proved

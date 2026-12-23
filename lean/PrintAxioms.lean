@@ -1,0 +1,79 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import HubbardCoexistence
+
+#check @HubbardCoexistence.theorem_1_1_local_coexistence_iterated
+#print axioms HubbardCoexistence.theorem_1_1_local_coexistence_iterated
+#check @HubbardCoexistence.theorem_1_1_local_coexistence_joint
+#print axioms HubbardCoexistence.theorem_1_1_local_coexistence_joint
+#check @HubbardCoexistence.theorem_1_2_uniform_comparison
+#print axioms HubbardCoexistence.theorem_1_2_uniform_comparison
+#check @HubbardCoexistence.theorem_1_2_crossover_bounds
+#print axioms HubbardCoexistence.theorem_1_2_crossover_bounds
+#check @HubbardCoexistence.theorem_1_3_one_hole_asymptotic
+#print axioms HubbardCoexistence.theorem_1_3_one_hole_asymptotic
+#check @HubbardCoexistence.theorem_1_3_two_hole_binding
+#print axioms HubbardCoexistence.theorem_1_3_two_hole_binding
+#check @HubbardCoexistence.theorem_1_3_charge_gap
+#print axioms HubbardCoexistence.theorem_1_3_charge_gap
+#check @HubbardCoexistence.theorem_1_3_thermodynamic_first
+#print axioms HubbardCoexistence.theorem_1_3_thermodynamic_first
+#check @HubbardCoexistence.theorem_1_3_binding_fixed_coupling
+#print axioms HubbardCoexistence.theorem_1_3_binding_fixed_coupling
+#check @HubbardCoexistence.section_1_4_optimal_radius
+#print axioms HubbardCoexistence.section_1_4_optimal_radius
+#check @HubbardCoexistence.theorem_1_3_pinned_droplet
+#print axioms HubbardCoexistence.theorem_1_3_pinned_droplet
+#check @HubbardCoexistence.lemma_2_1_exclusion
+#print axioms HubbardCoexistence.lemma_2_1_exclusion
+#check @HubbardCoexistence.lemma_3_1_plaquette
+#print axioms HubbardCoexistence.lemma_3_1_plaquette
+#check @HubbardCoexistence.lemma_3_1_open_set
+#print axioms HubbardCoexistence.lemma_3_1_open_set
+#check @HubbardCoexistence.prop_3_2_crossover
+#print axioms HubbardCoexistence.prop_3_2_crossover
+#check @HubbardCoexistence.lemma_4_1_density
+#print axioms HubbardCoexistence.lemma_4_1_density
+#check @HubbardCoexistence.lemma_4_1_ground_states
+#print axioms HubbardCoexistence.lemma_4_1_ground_states
+#check @HubbardCoexistence.lemma_4_2_adjacent
+#print axioms HubbardCoexistence.lemma_4_2_adjacent
+#check @HubbardCoexistence.prop_4_3_sparse
+#print axioms HubbardCoexistence.prop_4_3_sparse
+#check @HubbardCoexistence.prop_5_1_charge_sector
+#print axioms HubbardCoexistence.prop_5_1_charge_sector
+#check @HubbardCoexistence.lemma_6_1_measurement
+#print axioms HubbardCoexistence.lemma_6_1_measurement
+#check @HubbardCoexistence.lemma_6_1_open_cube
+#print axioms HubbardCoexistence.lemma_6_1_open_cube
+#check @HubbardCoexistence.section_6_2_faber_krahn
+#print axioms HubbardCoexistence.section_6_2_faber_krahn
+#check @HubbardCoexistence.prop_6_2_lower
+#print axioms HubbardCoexistence.prop_6_2_lower
+#check @HubbardCoexistence.prop_6_2_stability
+#print axioms HubbardCoexistence.prop_6_2_stability
+#check @HubbardCoexistence.joint_limits_exist
+#print axioms HubbardCoexistence.joint_limits_exist
+#check @HubbardCoexistence.iterated_limits_exist
+#print axioms HubbardCoexistence.iterated_limits_exist
+#check @HubbardCoexistence.pinned_ground_state_exists
+#print axioms HubbardCoexistence.pinned_ground_state_exists
+#check @HubbardCoexistence.section_1_1_exchange_density
+#print axioms HubbardCoexistence.section_1_1_exchange_density
+#check @HubbardCoexistence.pinned_integrand_integrable
+#print axioms HubbardCoexistence.pinned_integrand_integrable
+#check @HubbardCoexistence.groundEnergy_isLeast
+#print axioms HubbardCoexistence.groundEnergy_isLeast
+#check @HubbardCoexistence.sectors_nonzero
+#print axioms HubbardCoexistence.sectors_nonzero
+#check @HubbardCoexistence.test_integrable
+#print axioms HubbardCoexistence.test_integrable
+#check @HubbardCoexistence.dirichletEig_genuine
+#print axioms HubbardCoexistence.dirichletEig_genuine
+#check @HubbardCoexistence.faberKrahn_sets_nonempty
+#print axioms HubbardCoexistence.faberKrahn_sets_nonempty
+#check @HubbardCoexistence.oneHoleConst_isLeast
+#print axioms HubbardCoexistence.oneHoleConst_isLeast
+#check @HubbardCoexistence.ball_volume_and_mode_finite
+#print axioms HubbardCoexistence.ball_volume_and_mode_finite
